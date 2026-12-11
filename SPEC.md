@@ -1,0 +1,80 @@
+# PaskoWish — Product Spec
+
+## Pitch
+
+PaskoWish lets anyone create a Christmas message and optional wishlist, share it by link, and browse all wishes on a public wall.
+The sharing loop: create a wish → send or post it → recipient opens it → recipient creates their own.
+
+## Modes (only two in v1)
+
+### Secret Wish
+
+- Real sender name is not asked for and not stored (`sender_name` is null).
+- Displayed under an auto-generated codename (e.g. `Silent Reindeer #241`) on the wall and wish page.
+- Always shown on the public wall.
+- Share-link button is controlled by an optional toggle, default off. If on, copy-link appears.
+- Honest wording: "Your name won't be displayed" — never promise total untraceability.
+
+### Open Wish
+
+- Sender enters a From name, displayed with the wish everywhere.
+- Always shown on the public wall.
+- Share and copy-link buttons are always shown.
+
+There is no Direct/private mode in v1. Every wish appears on the wall.
+
+## Create form (common)
+
+- **To**: recipient name (required)
+- **Message**: required, max 500 characters
+- **Hint/clue**: optional, max 80 characters, shown on the sealed card
+- **Wishlist items**: optional, up to 5; item name required per row, link and price note optional
+- **Theme**: one named card theme (see `DESIGN.md`)
+- **Mode**: Secret or Open, chosen with radio cards
+
+Secret mode adds a live codename preview with regenerate. Open mode adds the required From field.
+
+## User flows
+
+1. **Create** at `/create` → success screen.
+   - Secret: confirms posting to the wall under the codename; copy button only if the toggle is on.
+   - Open: shows share buttons and notes the wish is also on the wall.
+2. **Open a wish** at `/w/:slug`: card starts sealed; tap/click to reveal message and wishlist.
+3. **Browse the wall**: newest public wishes first, searchable by recipient name.
+4. **Surprise Me**: button on the wall opens a random public wish.
+5. **Countdown**: homepage shows time remaining until Dec 25.
+
+## MVP features
+
+- Anonymous creation, no login or accounts
+- Secret and Open modes as above
+- Sealed gift reveal on wall cards and wish pages
+- Public wall with recipient-name search
+- Optional wishlist items, copy-link and native share where enabled
+- Christmas countdown and Surprise Me
+
+## Explicit non-goals (v1)
+
+- User accounts, editing, or deleting wishes
+- Image uploads, comments, likes/reactions, payments
+- Private/link-only wishes
+- Guaranteed anonymity beyond hiding the sender name
+
+## Acceptance criteria
+
+- [ ] A wish created in either mode appears on the wall and at `/w/:slug`.
+- [ ] Secret wishes never display a real sender name anywhere, including page source responses from the API.
+- [ ] Secret codename is shown before submission and is the name displayed after posting.
+- [ ] Open wishes show the From name and always show copy/share controls.
+- [ ] Wishlist renders only items the creator added; empty wishlists render cleanly.
+- [ ] Wall search finds wishes by recipient name; private data of other users is never exposed.
+
+## Parked decisions (do not block MVP)
+
+- Exact share-toggle label/placement for Secret mode (default: off)
+- Final codename word lists
+- What the countdown shows after Dec 25
+
+## Later (v2 candidates, not MVP)
+
+- Thank-you reaction button, PNG download of a wish card, rich Messenger/Facebook link previews

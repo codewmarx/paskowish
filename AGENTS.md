@@ -1,0 +1,58 @@
+# PaskoWish — Agent Instructions
+
+## Read first
+
+Read in this order before writing code: `SPEC.md` → `ARCHITECTURE.md` → `DESIGN.md`.
+This file (`AGENTS.md`) is the rulebook; the other three are the sources of truth for their topics.
+
+## Project facts
+
+- Folder: `paskowish` inside the user's `React Projects` folder.
+- Product: anonymous Christmas message/wishlist sharing with a public wall. Two modes only: Secret and Open.
+- Git and Supabase setup are deferred until the build phase — do not assume credentials exist.
+
+## Locked stack decisions
+
+- Vite + React **JavaScript/JSX** — no TypeScript, no `tsconfig.json` (keep `jsconfig.json` without `baseUrl`).
+- React Router for routing; Tailwind CSS v4 via the Vite plugin.
+- shadcn/ui: **Base UI** component library, **Vega** preset, restyled neo-brutalist per `DESIGN.md`.
+- Supabase Postgres only (no other services); only `wishes` and `wishlist_items` tables.
+- **OxLint**, not ESLint. No ESLint config or dependencies.
+- No user accounts/auth in v1. No image uploads, comments, likes, or payments.
+
+## Commands
+
+```bash
+npm run dev      # local development (Vite)
+npm run build    # production build check
+npm run lint     # oxlint src
+```
+
+## Code conventions
+
+- Pages in `src/pages/`, shared components in `src/components/`, shadcn components in `src/components/ui/`.
+- Single Supabase client in `src/lib/supabaseClient.js`, initialized from `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+- Import alias `@` → `src/` (Vite alias + `jsconfig.json` paths, no `baseUrl`).
+- Store theme keys (`classic`, `candy`, `pine`, `gold`), never raw user-supplied colors.
+- Keep changes small and scoped; prefer editing existing files over new abstractions.
+
+## Security rules (non-negotiable)
+
+- Never put the Supabase `service_role` key in frontend code or commits.
+- Never disable Row Level Security. Anon role: insert + read only, no update/delete.
+- Secret mode: `sender_name` must be null in the database — hiding it in UI is not enough.
+- Enforce message/hint/item limits in DB constraints as well as form validation.
+
+## Done criteria
+
+- `npm run lint` passes with no OxLint errors.
+- `npm run build` succeeds.
+- Manual check: create Secret wish (codename only, no real name anywhere), create Open wish (name + share buttons), open `/w/:slug`, reveal sealed gift, search wall by recipient, Surprise Me works.
+- `.env.local` is not committed; no secrets in code or docs.
+
+## Documentation rules
+
+- Update a `.md` file only when a product, architecture, or design decision actually changes.
+- Keep each doc brief — target under 100 lines. Cut detail instead of adding sections.
+- Each fact lives in exactly one doc; link to it instead of repeating it.
+- `README.md` has an interim version (pitch, setup, status); expand it after the app builds and deploys so setup steps stay accurate.
