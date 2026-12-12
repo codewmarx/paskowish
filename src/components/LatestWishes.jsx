@@ -41,7 +41,7 @@ const previewWishes = [
 export default function LatestWishes() {
   return (
     <section id="wall" className="border-t-2 border-[#141414] bg-white/40">
-      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-display text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">
             Fresh on the Wall

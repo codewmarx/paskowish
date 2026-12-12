@@ -34,7 +34,7 @@ function HeroCard({ bg, to, label, className }) {
 
 export default function Hero() {
   return (
-    <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-2 lg:pt-20">
+    <section className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-2 lg:pt-20">
       <div>
         <Badge
           className={`rounded-full bg-[#FFC300] px-3 py-1 text-xs font-black tracking-widest text-[#141414] uppercase ${brutalBorder} ${brutalShadow}`}

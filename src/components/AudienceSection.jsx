@@ -82,9 +82,9 @@ export default function AudienceSection() {
   return (
     <section id="audience" className="border-[#141414]">
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
-        <div className="rounded-[20px]  p-5 sm:p-8 lg:p-10">
+        <div className="rounded-[20px] p-0 sm:p-8 lg:p-10">
           <div className="grid items-end gap-6 lg:grid-cols-2">
-            <div className="lg:col-start-2 lg:text-right">
+            <div className="text-right lg:col-start-2">
               <p className="text-xs font-black tracking-[0.2em] text-[#141414]/60 uppercase">
                 Who it&apos;s for
               </p>
@@ -98,7 +98,7 @@ export default function AudienceSection() {
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             <article
-              className={`flex flex-col rounded-[20px] bg-[#141414] p-6 text-[#FFF6E5] sm:col-span-2 sm:p-8 lg:row-span-2 ${brutalBorder} shadow-[6px_6px_0_#141414]`}
+              className={`flex min-w-0 flex-col rounded-[20px] bg-[#141414] p-6 text-[#FFF6E5] sm:col-span-2 sm:p-8 lg:row-span-2 ${brutalBorder} shadow-[6px_6px_0_#141414]`}
             >
               <p className="text-xs font-black tracking-[0.2em] text-[#FFF6E5]/60 uppercase">
                 Ways to wish
@@ -119,11 +119,11 @@ export default function AudienceSection() {
                     >
                       <way.icon className="size-4.5" />
                     </span>
-                    <span className="min-w-0">
+                    <span className="min-w-0 flex-1">
                       <span className="block text-[15px] leading-tight font-bold">
                         {way.title}
                       </span>
-                      <span className="mt-0.5 block truncate text-sm text-[#FFF6E5]/60">
+                      <span className="mt-0.5 line-clamp-2 text-sm text-[#FFF6E5]/60">
                         {way.sub}
                       </span>
                     </span>
@@ -140,7 +140,7 @@ export default function AudienceSection() {
             {highlights.map((tile) => (
               <article
                 key={tile.word}
-                className={`flex min-h-48 flex-col rounded-[20px] p-6 ${tile.tileClass} ${brutalBorder} ${tileShadow}`}
+                className={`flex min-h-48 min-w-0 flex-col rounded-[20px] p-6 ${tile.tileClass} ${brutalBorder} ${tileShadow}`}
               >
                 <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#141414] px-3 py-1 text-[11px] font-black tracking-[0.18em] text-[#FFF6E5] uppercase">
                   <span className={`size-1.5 rounded-full ${tile.dotClass}`} />

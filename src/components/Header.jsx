@@ -5,7 +5,7 @@ import { brutalBorder, brutalShadow, pressEffect } from "@/lib/brutalStyles";
 export default function Header() {
   return (
     <header className={`border-b-2 border-[#141414] bg-[#FFF6E5]`}>
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <a href="/" className="flex items-center gap-3">
           <span
             className={`grid size-10 -rotate-3 place-items-center rounded-lg bg-[#E63946] text-sm font-black text-white ${brutalBorder} ${brutalShadow}`}
