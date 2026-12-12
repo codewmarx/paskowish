@@ -35,6 +35,7 @@ npm run lint     # oxlint src
 - Import alias `@` → `src/` (Vite alias + `jsconfig.json` paths, no `baseUrl`).
 - Store theme keys (`classic`, `candy`, `pine`, `gold`), never raw user-supplied colors.
 - Keep changes small and scoped; prefer editing existing files over new abstractions.
+- UI copy in English only in v1 (existing Tagalog marquee text is a known exception until revisited).
 
 ## Security rules (non-negotiable)
 

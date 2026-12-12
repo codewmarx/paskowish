@@ -13,7 +13,7 @@
 
 | Route      | Purpose                                          |
 | ---------- | ------------------------------------------------ |
-| `/`        | Home: hero, countdown, create CTA, latest wishes |
+| `/`        | Home: hero, countdown, latest wishes, how it works, audience, FAQ, footer CTA |
 | `/create`  | Create Secret or Open wish                       |
 | `/w/:slug` | Single shareable wish page (sealed gift reveal)  |
 | `/wall`    | All wishes, recipient-name search, Surprise Me   |
@@ -69,7 +69,7 @@ No `is_public` column: in v1 every wish is on the wall (there is no private mode
 ```text
 src/main.jsx (Router), src/App.jsx (layout/routes)
 src/pages/ (Home, CreateWish, WishPage, Wall)
-src/components/ (WishCard, GiftReveal, Countdown, Snowfall, ui/ shadcn)
+src/components/ (WishCard, GiftReveal, Countdown, Snowfall, AudienceSection, FaqSection, ui/ shadcn)
 src/lib/ (supabaseClient.js, slug/codename helpers, themes)
 ```
 

@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import LatestWishes from "@/components/LatestWishes";
 import HowItWorks from "@/components/HowItWorks";
+import AudienceSection from "@/components/AudienceSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
         <Hero />
         <LatestWishes />
         <HowItWorks />
+        <AudienceSection />
       </main>
       <Footer />
     </div>

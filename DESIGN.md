@@ -23,14 +23,15 @@ Keep contrast high: ink on cream/gold/pink for text; white only on red/green.
 
 - Borders: `2px` solid ink on cards, buttons, inputs, badges.
 - Shadows: hard offset, no blur — `shadow-[4px_4px_0_#141414]` (small elements: `2px 2px 0`; How It Works showcase cards: `6px`).
-- Radius: small only (`rounded-lg` / 8px max) on UI surfaces. Pills allowed for sticker-like badges. Exception: How It Works showcase cards use `rounded-2xl` (16px).
+- Radius: small only (`rounded-lg` / 8px max) on UI surfaces. Pills allowed for sticker-like badges. Exceptions: How It Works showcase cards use `rounded-2xl` (16px); Audience bento tiles use `rounded-[20px]`.
 - Slight rotations (`-1deg`–`2deg`) on stickers/badges for playfulness; content stays straight. Exception: How It Works showcase cards tilt as a whole (`-2deg` to `+1.5deg`).
 
 ## Typography
 
-- Font: Inter (from the Vega preset) for v1. Display headings: weight 800–900, `tracking-[-0.04em]`, `leading-[0.95]`; body/UI: Inter regular/medium.
-- Headings: bold/black, tight leading, uppercase kickers sparingly.
-- No extra font downloads in v1.
+- Fonts: Sora (display/headings/numbers/logo) + Inter (body/UI/user-generated text). Display: Sora 700–800, `tracking-[-0.04em]`, `leading-[0.95]`; body/UI: Inter regular/medium.
+- Headings: Sora extrabold, tight leading, uppercase kickers sparingly.
+- One extra font family (Sora) allowed in v1; no others.
+- UI copy: English only in v1. Known exception: existing Tagalog marquee text (revisit later; do not change incidentally).
 
 ## Wish card themes (stored as keys, mapped here)
 
@@ -50,6 +51,9 @@ Themes change card colors only — never layout or text color safety.
 - `Countdown`: days/hrs/min/sec to Dec 25, 00:00 local time.
 - `Snowfall`: lightweight CSS/JS snow overlay, `pointer-events-none`, low opacity.
 - Marquee strip on home: "Merry Christmas • Share a wish • PaskoWish •" repeated.
+- `AudienceSection` ("Say It Out Loud. Or Keep It Secret."): use-case cards by recipient type with Secret/Open/Either badges; static in v1, no fake testimonials/stats.
+- `FaqSection`: dark ink section with cream cards (ink text, hard gold/red shadows) for readability; native `<details>/<summary>` in v1, 4 FAQs max.
+- Footer: ink background, brand blurb, anchor links to existing sections only, Create CTA, copyright bar; no legal/social links until real pages/accounts exist.
 
 ## Interaction details
 

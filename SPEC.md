@@ -44,6 +44,13 @@ Secret mode adds a live codename preview with regenerate. Open mode adds the req
 4. **Surprise Me**: button on the wall opens a random public wish.
 5. **Countdown**: homepage shows time remaining until Dec 25.
 
+## Homepage sections (in order)
+
+Hero + marquee → Fresh on the Wall → How It Works → "Say It Out Loud. Or Keep It Secret." → FAQ → footer with Create CTA.
+- **Audience section**: 5-tile mosaic (1 list tile + 4 highlight tiles) by recipient type (crush, best friend, family & teachers, Secret Santa exchange, yourself), each showing a one-line example and a Secret/Open/Either badge. Static in v1 — no fake testimonials or stats.
+- **FAQ**: dark section, English only, 4 questions — account needed? Secret vs Open (incl. "don't put your real name in the message/hint"), wishlist up to 5 items, opening via link or wall search.
+- **Footer**: brand blurb, anchor links to existing sections, Create CTA, copyright bar. No legal/social links until real pages/accounts exist.
+
 ## MVP features
 
 - Anonymous creation, no login or accounts
@@ -52,6 +59,7 @@ Secret mode adds a live codename preview with regenerate. Open mode adds the req
 - Public wall with recipient-name search
 - Optional wishlist items, copy-link and native share where enabled
 - Christmas countdown and Surprise Me
+- Homepage audience section ("Say It Out Loud. Or Keep It Secret.") and dark FAQ section
 
 ## Explicit non-goals (v1)
 
