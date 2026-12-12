@@ -10,7 +10,7 @@ export default function Marquee() {
 
   return (
     <div className="overflow-hidden border-b-2 border-[#141414] bg-[#141414] text-[#FFF6E5]">
-      <div className="marquee-track flex w-max py-2 text-xs font-bold tracking-[0.2em] uppercase">
+      <div className="marquee-track font-display flex w-max py-2 text-xs font-extrabold tracking-[0.2em] uppercase">
         <div className="flex">{items}</div>
         <div className="flex" aria-hidden="true">
           {items}

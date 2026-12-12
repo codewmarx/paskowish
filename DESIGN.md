@@ -23,7 +23,7 @@ Keep contrast high: ink on cream/gold/pink for text; white only on red/green.
 
 - Borders: `2px` solid ink on cards, buttons, inputs, badges.
 - Shadows: hard offset, no blur — `shadow-[4px_4px_0_#141414]` (small elements: `2px 2px 0`; How It Works showcase cards: `6px`).
-- Radius: small only (`rounded-lg` / 8px max) on UI surfaces. Pills allowed for sticker-like badges. Exceptions: How It Works showcase cards use `rounded-2xl` (16px); Audience bento tiles use `rounded-[20px]`.
+- Radius: small only (`rounded-lg` / 8px max) on UI surfaces. Pills allowed for sticker-like badges. Exceptions: How It Works showcase cards use `rounded-2xl` (16px); Audience bento tiles use `rounded-[20px]`; CTA panel uses `rounded-[28px]`.
 - Slight rotations (`-1deg`–`2deg`) on stickers/badges for playfulness; content stays straight. Exception: How It Works showcase cards tilt as a whole (`-2deg` to `+1.5deg`).
 
 ## Typography
@@ -46,13 +46,14 @@ Themes change card colors only — never layout or text color safety.
 
 ## Components
 
+- Page container: `mx-auto w-full max-w-7xl px-4 sm:px-6` on every section — do not vary width per section. Dark section backgrounds (FAQ) may span full viewport width; content column stays 7xl.
 - shadcn/ui: Button, Card, Input, Textarea, Label, Badge — all restyled with tokens above.
 - `WishCard`: sealed state shows To name, hint, and a gift/seal affordance; open state reveals message + wishlist.
 - `Countdown`: days/hrs/min/sec to Dec 25, 00:00 local time.
 - `Snowfall`: lightweight CSS/JS snow overlay, `pointer-events-none`, low opacity.
 - Marquee strip on home: "Merry Christmas • Share a wish • PaskoWish •" repeated.
 - `AudienceSection` ("Say It Out Loud. Or Keep It Secret."): use-case cards by recipient type with Secret/Open/Either badges; static in v1, no fake testimonials/stats.
-- `FaqSection`: dark ink section with cream cards (ink text, hard gold/red shadows) for readability; native `<details>/<summary>` in v1, 4 FAQs max.
+- `FaqSection`: full-bleed ink section (background spans viewport width; content stays in the 7xl container) with shadcn Accordion rows — cream text, gold chevron/focus ring, heading at `text-4xl` (below showcase headings), 6 FAQs max.
 - Footer: ink background, brand blurb, anchor links to existing sections only, Create CTA, copyright bar; no legal/social links until real pages/accounts exist.
 
 ## Interaction details
