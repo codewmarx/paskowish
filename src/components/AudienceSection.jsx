@@ -80,8 +80,8 @@ const tileShadow = "shadow-[5px_5px_0_#141414]";
 
 export default function AudienceSection() {
   return (
-    <section id="audience" className="border-t-2 border-[#141414]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+    <section id="audience" className="border-[#141414]">
+      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
         <div className="rounded-[20px]  p-5 sm:p-8 lg:p-10">
           <div className="grid items-end gap-6 lg:grid-cols-2">
             <div className="lg:col-start-2 lg:text-right">

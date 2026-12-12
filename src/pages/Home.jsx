@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import LatestWishes from "@/components/LatestWishes";
 import HowItWorks from "@/components/HowItWorks";
 import AudienceSection from "@/components/AudienceSection";
+import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <LatestWishes />
         <HowItWorks />
         <AudienceSection />
+        <CtaSection />
       </main>
       <Footer />
     </div>

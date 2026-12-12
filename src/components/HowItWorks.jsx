@@ -124,11 +124,11 @@ function MiniVisual({ kind }) {
 export default function HowItWorks() {
   return (
     <section className="overflow-x-clip border-t-2 border-[#141414]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
         <h2 className="font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-5xl">
           How it works
           <br />
-          in three steps
+          in three steps.
         </h2>
 
         <div className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-6 lg:gap-8">
@@ -142,7 +142,7 @@ export default function HowItWorks() {
             >
               <span
                 aria-hidden="true"
-                className={`font-display block text-7xl leading-none font-extrabold tracking-[-0.05em] ${step.numberClass}`}
+                className={`font-display block text-7xl leading-none font-extrabold tracking-tighter ${step.numberClass}`}
               >
                 {step.number}
               </span>
