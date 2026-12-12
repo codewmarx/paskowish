@@ -12,7 +12,9 @@ export default function Header() {
           >
             PW
           </span>
-          <span className="text-xl font-black tracking-tight">PaskoWish</span>
+          <span className="font-display text-xl font-extrabold tracking-tight">
+            PaskoWish
+          </span>
         </a>
         <nav className="flex items-center gap-2 sm:gap-4">
           <a

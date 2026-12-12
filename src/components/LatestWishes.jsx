@@ -43,12 +43,9 @@ export default function LatestWishes() {
     <section id="wall" className="border-t-2 border-[#141414] bg-white/40">
       <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+          <h2 className="font-display text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">
             Fresh on the Wall
           </h2>
-          <Badge className="border-2 border-[#141414] bg-[#1D7874] font-bold text-white">
-            Mockup Preview
-          </Badge>
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {previewWishes.map((wish) => (

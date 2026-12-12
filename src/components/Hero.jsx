@@ -42,7 +42,7 @@ export default function Hero() {
           <Sparkles className="size-3.5" />
           Paskong Wish Board
         </Badge>
-        <h1 className="mt-6 text-5xl leading-[0.95] font-black tracking-tight sm:text-6xl lg:text-7xl">
+        <h1 className="font-display mt-6 text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-6xl lg:text-7xl">
           Send a Christmas{" "}
           <span
             className={`inline-block -rotate-2 rounded-lg bg-[#FFC300] px-3 ${brutalBorder} ${brutalShadow}`}

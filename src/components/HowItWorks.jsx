@@ -125,7 +125,7 @@ export default function HowItWorks() {
   return (
     <section className="overflow-x-clip border-t-2 border-[#141414]">
       <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="text-4xl leading-[0.95] font-black tracking-[-0.04em] sm:text-5xl">
+        <h2 className="font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-5xl">
           How it works
           <br />
           in three steps
@@ -142,11 +142,11 @@ export default function HowItWorks() {
             >
               <span
                 aria-hidden="true"
-                className={`block text-7xl leading-none font-black tracking-[-0.05em] ${step.numberClass}`}
+                className={`font-display block text-7xl leading-none font-extrabold tracking-[-0.05em] ${step.numberClass}`}
               >
                 {step.number}
               </span>
-              <h3 className="mt-4 text-2xl font-black tracking-[-0.02em]">
+              <h3 className="font-display mt-4 text-2xl font-extrabold tracking-[-0.02em]">
                 <span className="sr-only">Step {i + 1}: </span>
                 {step.title}
               </h3>

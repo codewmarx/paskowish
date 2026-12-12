@@ -12,8 +12,8 @@ export default function Home() {
         <Hero />
         <LatestWishes />
         <HowItWorks />
-        <Footer />
       </main>
+      <Footer />
     </div>
   );
 }
