@@ -53,3 +53,7 @@ src/lib/         Supabase client, style constants, helpers
 ```
 
 See `SPEC.md` (product), `ARCHITECTURE.md` (technical), and `DESIGN.md` (visual) for the full plan.
+
+## Credits
+
+- Illustrations in the Still Pasko section (`src/assets/illustrations/`) are from [unDraw](https://undraw.co) by Katerina Limpitsouni — free to use with no attribution required. Two are recolored to the PaskoWish palette (`gifts.svg`, `better-days.svg`).

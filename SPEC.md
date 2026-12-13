@@ -46,7 +46,8 @@ Secret mode adds a live codename preview with regenerate. Open mode adds the req
 
 ## Homepage sections (in order)
 
-Hero + marquee → Fresh on the Wall → How It Works → "Say It Out Loud. Or Keep It Secret." → FAQ → CTA panel → footer.
+Hero + marquee → Still Pasko story → How It Works → "Say It Out Loud. Or Keep It Secret." → FAQ → CTA panel → footer.
+- **Still Pasko**: manifesto + 3 vignette cards (the table, a small gift, across distances) on why Christmas still gathers Filipinos despite harder times and distance; static story beat between Hero and How It Works.
 - **Audience section**: 5-tile mosaic (1 list tile + 4 highlight tiles) by recipient type (crush, best friend, family & teachers, Secret Santa exchange, yourself), each showing a one-line example and a Secret/Open/Either badge. Static in v1 — no fake testimonials or stats.
 - **FAQ**: dark section, English only, 6 questions — account needed? Secret vs Open (incl. "don't put your real name in the message/hint"), public visibility, wishlist up to 5 items, edit/delete limits, opening via link or wall search.
 - **Footer**: brand blurb, anchor links to existing sections, Create CTA, copyright bar. No legal/social links until real pages/accounts exist.

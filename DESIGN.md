@@ -9,15 +9,17 @@ Bold and friendly — never corporate, glossy, or glassy.
 
 | Token            | Hex       | Use                     |
 | ---------------- | --------- | ----------------------- |
-| Cream background | `#FFF6E5` | Page background         |
-| Ink              | `#141414` | Borders, text, shadows  |
+| Cream background | `#FFF6E5` | Page background, Hero/HowItWorks/CTA frame |
+| Mint Mist        | `#E8F5EF` | Fresh on the Wall band        |
+| Blush Mist       | `#FFF0F3` | Audience band                 |
+| Ink              | `#141414` | Borders, text, shadows        |
 | Christmas red    | `#E63946` | Primary accents, CTAs   |
 | Pine green       | `#1D7874` | Secondary accents       |
 | Gold             | `#FFC300` | Highlights, badges      |
 | Candy pink       | `#FF8FA3` | Soft accents, theme use |
 | Sky              | `#7FDBFF` | Sparing accent only     |
 
-Keep contrast high: ink on cream/gold/pink for text; white only on red/green.
+Keep contrast high: ink on cream/gold/pink for text; white on ink/red/green (white/70 for secondary text on ink).
 
 ## Shape and shadow rules
 
@@ -46,14 +48,15 @@ Themes change card colors only — never layout or text color safety.
 
 ## Components
 
-- Page container: `mx-auto w-full max-w-7xl px-4 sm:px-6` on every section — do not vary width per section. Dark section backgrounds (FAQ) may span full viewport width; content column stays 7xl.
+- Page container: `mx-auto w-full max-w-7xl px-4 sm:px-6` on every section — do not vary width per section (exception: Still Pasko story uses `max-w-6xl` as a deliberate editorial inset). Section surfaces: cream base (Hero, How It Works, CTA frame), Blush Mist (Still Pasko, Audience), Mint Mist reserved for the future `/wall` page, ink anchors (FAQ full-bleed, CTA panel, Footer); separate sections with surface color, not top borders.
 - shadcn/ui: Button, Card, Input, Textarea, Label, Badge — all restyled with tokens above.
 - `WishCard`: sealed state shows To name, hint, and a gift/seal affordance; open state reveals message + wishlist.
 - `Countdown`: days/hrs/min/sec to Dec 25, 00:00 local time.
 - `Snowfall`: lightweight CSS/JS snow overlay, `pointer-events-none`, low opacity.
 - Marquee strip on home: "Merry Christmas • Share a wish • PaskoWish •" repeated.
+- `StillPaskoSection`: centered manifesto + 4 illustrated vignette cards (table, small gift, across distances, better days) using unDraw illustrations (see README credits); static story beat between Hero and How It Works, no photos/testimonials.
 - `AudienceSection` ("Say It Out Loud. Or Keep It Secret."): use-case cards by recipient type with Secret/Open/Either badges; static in v1, no fake testimonials/stats.
-- `FaqSection`: full-bleed ink section (background spans viewport width; content stays in the 7xl container) with shadcn Accordion rows — cream text, gold chevron/focus ring, heading at `text-4xl` (below showcase headings), 6 FAQs max.
+- `FaqSection`: full-bleed ink section (background spans viewport width; content stays in the 7xl container) with shadcn Accordion rows — white text and chevrons, gold focus ring, heading at `text-4xl` (below showcase headings), 6 FAQs max.
 - Footer: ink background, brand blurb, anchor links to existing sections only, Create CTA, copyright bar; no legal/social links until real pages/accounts exist.
 
 ## Interaction details
