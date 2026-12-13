@@ -10,6 +10,7 @@ Bold and friendly — never corporate, glossy, or glassy.
 | Token            | Hex       | Use                     |
 | ---------------- | --------- | ----------------------- |
 | Cream background | `#FFF6E5` | Page background, Hero/HowItWorks/CTA frame |
+| Paper white      | `#FFFBF0` | Cards, panels, header — warm off-white     |
 | Mint Mist        | `#E8F5EF` | Fresh on the Wall band        |
 | Blush Mist       | `#FFF0F3` | Audience band                 |
 | Ink              | `#141414` | Borders, text, shadows        |
