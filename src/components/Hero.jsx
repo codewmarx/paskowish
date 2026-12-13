@@ -5,6 +5,7 @@ import { brutalShadow, brutalBorder, pressEffect } from "@/lib/brutalStyles.js";
 import decorateImg from "@/assets/illustrations/decorate.svg";
 import catHumanImg from "@/assets/illustrations/cat-human.svg";
 import santaImg from "@/assets/illustrations/santa-claus.svg";
+import Countdown from "@/components/Countdown.jsx";
 
 // (Hero right side: layered unDraw illustrations, no card panel.)
 
@@ -49,25 +50,25 @@ export default function Hero() {
         </div>
       </div>
 
-      <div
-        className="relative mx-auto aspect-[448/420] w-full max-w-md"
-        aria-hidden="true"
-      >
-        <img
-          src={decorateImg}
-          alt=""
-          className="absolute top-[-3%] left-[37%] w-[94%] -translate-x-1/2 -rotate-1"
-        />
-        <img
-          src={santaImg}
-          alt=""
-          className="absolute right-[-4%] bottom-[15%] z-20 w-[44%] rotate-4"
-        />
-        <img
-          src={catHumanImg}
-          alt=""
-          className="absolute right-[12%] bottom-[-6%] z-10 w-[56%] rotate-2"
-        />
+      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-4">
+        <div className="relative aspect-[448/420] w-full" aria-hidden="true">
+          <img
+            src={decorateImg}
+            alt=""
+            className="absolute top-[-3%] left-[37%] w-[94%] -translate-x-1/2 -rotate-1"
+          />
+          <img
+            src={santaImg}
+            alt=""
+            className="absolute right-[-4%] bottom-[15%] z-20 w-[44%] rotate-4"
+          />
+          <img
+            src={catHumanImg}
+            alt=""
+            className="absolute right-[12%] bottom-[-6%] z-10 w-[56%] rotate-2"
+          />
+        </div>
+        <Countdown />
       </div>
     </section>
   );
