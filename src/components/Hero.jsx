@@ -10,7 +10,7 @@ import santaImg from "@/assets/illustrations/santa-claus.svg";
 
 export default function Hero() {
   return (
-    <section className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-2 lg:pt-20">
+    <section className="mx-auto grid w-full max-w-7xl items-center gap-10 overflow-x-clip px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-2 lg:pt-20">
       <div>
         <Badge
           className={`rounded-full bg-[#FFC300] px-3 py-1 text-xs font-black tracking-widest text-[#141414] uppercase ${brutalBorder} ${brutalShadow}`}
@@ -50,23 +50,23 @@ export default function Hero() {
       </div>
 
       <div
-        className="relative mx-auto h-95 w-full max-w-md sm:h-105"
+        className="relative mx-auto aspect-[448/420] w-full max-w-md"
         aria-hidden="true"
       >
         <img
           src={decorateImg}
           alt=""
-          className="absolute top-[-3%] left-[42%] h-[100%] w-auto -translate-x-1/2 -rotate-1"
+          className="absolute top-[-3%] left-[37%] w-[94%] -translate-x-1/2 -rotate-1"
         />
         <img
           src={santaImg}
           alt=""
-          className="absolute right-[-5%] bottom-[10%] z-20 w-[44%] -rotate-2"
+          className="absolute right-[-4%] bottom-[15%] z-20 w-[44%] rotate-4"
         />
         <img
           src={catHumanImg}
           alt=""
-          className="absolute right-[16%] bottom-0 z-10 w-[56%] rotate-2"
+          className="absolute right-[12%] bottom-[-6%] z-10 w-[56%] rotate-2"
         />
       </div>
     </section>
