@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { brutalShadow, brutalBorder, pressEffect } from "@/lib/brutalStyles.js";
 import decorateImg from "@/assets/illustrations/decorate.svg";
 import catHumanImg from "@/assets/illustrations/cat-human.svg";
+import santaImg from "@/assets/illustrations/santa-claus.svg";
 
 // (Hero right side: layered unDraw illustrations, no card panel.)
 
@@ -18,16 +19,15 @@ export default function Hero() {
           Paskong Wish Board
         </Badge>
         <h1 className="font-display mt-6 text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-6xl lg:text-7xl">
-          Send a Christmas{" "}
-          <span
-            className={`inline-block -rotate-2 rounded-lg bg-[#FFC300] px-3 ${brutalBorder} ${brutalShadow}`}
-          >
-            Wish.
-          </span>
+          Send a
+          <br />
+          Christmas
+          <br />
+          Wish<span className="text-[#E63946]">.</span>
         </h1>
         <p className="mt-6 max-w-md text-lg leading-relaxed font-medium text-[#141414]/80">
           Pin a secret wish under a codename, or sign it with your name. No
-          login needed — just create, share the link, and spread the cheer.
+          login needed, just create, share the link, and spread the cheer.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button
@@ -47,9 +47,6 @@ export default function Hero() {
             See the Wall
           </Button>
         </div>
-        <p className="mt-5 flex items-center gap-2 text-sm font-bold text-[#141414]/70">
-          Free to pin · Your name stays hidden on Secret Wishes
-        </p>
       </div>
 
       <div
@@ -59,12 +56,17 @@ export default function Hero() {
         <img
           src={decorateImg}
           alt=""
-          className="absolute top-0 left-1/2 h-[95%] w-auto -translate-x-1/2 -rotate-1"
+          className="absolute top-[-3%] left-[42%] h-[100%] w-auto -translate-x-1/2 -rotate-1"
+        />
+        <img
+          src={santaImg}
+          alt=""
+          className="absolute right-[-5%] bottom-[10%] z-20 w-[44%] -rotate-2"
         />
         <img
           src={catHumanImg}
           alt=""
-          className="absolute right-0 bottom-0 z-10 w-[54%] rotate-2"
+          className="absolute right-[16%] bottom-0 z-10 w-[56%] rotate-2"
         />
       </div>
     </section>
