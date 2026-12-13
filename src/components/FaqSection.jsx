@@ -46,13 +46,13 @@ const faqs = [
 
 export default function FaqSection() {
   return (
-    <section id="faq" className="w-full bg-[#141414] text-[#FFF6E5]">
+    <section id="faq" className="w-full bg-[#141414] text-white">
       <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="max-w-2xl text-center lg:text-left">
           <h2 className="text-center lg:text-left font-display mt-3 text-4xl leading-[0.95] font-extrabold tracking-[-0.04em]">
             Frequently asked questions
           </h2>
-          <p className="text-center lg:text-left mt-3 leading-relaxed font-medium text-[#FFF6E5]/70">
+          <p className="text-center lg:text-left mt-3 leading-relaxed font-medium text-white/70">
             Quick answers before you pin your first wish.
           </p>
         </div>
@@ -62,12 +62,12 @@ export default function FaqSection() {
             <AccordionItem
               key={faq.value}
               value={faq.value}
-              className="border-[#FFF6E5]/20"
+              className="border-white/20"
             >
-              <AccordionTrigger className="py-5 text-base font-bold text-[#FFF6E5] hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-[#FFC300]">
+              <AccordionTrigger className="py-5 text-base font-bold text-white hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-white">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-[15px] leading-relaxed text-[#FFF6E5]/70">
+              <AccordionContent className="text-[15px] leading-relaxed text-white/70">
                 <p className="max-w-3xl">{faq.answer}</p>
               </AccordionContent>
             </AccordionItem>
