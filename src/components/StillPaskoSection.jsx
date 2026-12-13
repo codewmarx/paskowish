@@ -1,4 +1,3 @@
-// Illustrations: unDraw (undraw.co) — free to use; see README "Credits".
 import { brutalBorder, brutalShadow } from "@/lib/brutalStyles";
 import tableImg from "@/assets/illustrations/table.svg";
 import giftImg from "@/assets/illustrations/gifts.svg";
@@ -50,7 +49,7 @@ export default function StillPaskoSection() {
           {scenes.map((scene) => (
             <article
               key={scene.title}
-              className={`flex flex-col items-center rounded-[20px] bg-white p-6 text-center ${brutalBorder} ${brutalShadow} sm:p-8 `}
+              className={`flex flex-col items-center rounded-[20px] bg-[#FFFBF0] p-6 text-center ${brutalBorder} ${brutalShadow} sm:p-8 `}
             >
               <div className="relative flex h-44 w-full items-center justify-center sm:h-48">
                 <span

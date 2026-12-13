@@ -169,6 +169,8 @@
   }
 }
 
+/* Hero right side is the static collage (see Hero.jsx). */
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;

@@ -72,7 +72,7 @@ const highlights = [
     dotClass: "bg-[#7FDBFF]",
     word: "My list.",
     sub: "Your own wishlist, pinned.",
-    tileClass: "bg-white text-[#141414]",
+    tileClass: "bg-[#FFFBF0] text-[#141414]",
   },
 ];
 

@@ -6,7 +6,7 @@ const steps = [
     number: "01",
     title: "Write a wish",
     text: "Add a message and an optional wishlist for someone you love.",
-    cardClass: "bg-[#FFF6E5] text-[#141414]",
+    cardClass: "bg-[#FFFBF0] text-[#141414]",
     numberClass: "text-[#141414]",
     positionClass: "-rotate-2 md:translate-y-6",
     mini: "wish",
