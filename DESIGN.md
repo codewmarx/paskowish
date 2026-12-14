@@ -26,7 +26,7 @@ Keep contrast high: ink on cream/gold/pink for text; white on ink/red/green (whi
 
 - Borders: `2px` solid ink on cards, buttons, inputs, badges.
 - Shadows: hard offset, no blur — `shadow-[4px_4px_0_#141414]` (small elements: `2px 2px 0`; How It Works showcase cards: `6px`).
-- Radius: small only (`rounded-lg` / 8px max) on UI surfaces. Pills allowed for sticker-like badges. Exceptions: How It Works showcase cards use `rounded-2xl` (16px); Audience bento tiles use `rounded-[20px]`; CTA panel uses `rounded-[28px]`.
+- Radius: small only (`rounded-lg` / 8px max) on UI surfaces. Pills allowed for sticker-like badges and main CTA buttons (Header, Hero, CTA panel). Exceptions: How It Works showcase cards use `rounded-2xl` (16px); Audience bento tiles use `rounded-[20px]`; CTA panel uses `rounded-[28px]`.
 - Slight rotations (`-1deg`–`2deg`) on stickers/badges for playfulness; content stays straight. Exception: How It Works showcase cards tilt as a whole (`-2deg` to `+1.5deg`).
 
 ## Typography
@@ -50,6 +50,7 @@ Themes change card colors only — never layout or text color safety.
 ## Components
 
 - Page container: `mx-auto w-full max-w-7xl px-4 sm:px-6` on every section — do not vary width per section (exception: Still Pasko story uses `max-w-6xl` as a deliberate editorial inset). Section surfaces: cream base (Hero, How It Works, CTA frame), Blush Mist (Still Pasko, Audience), Mint Mist reserved for the future `/wall` page, ink anchors (FAQ full-bleed, CTA panel, Footer); separate sections with surface color, not top borders.
+- Header: Paper bar with ink PW mark and anchor nav to existing sections (How It Works, Audience, FAQ); no CTA button — Hero owns the primary action.
 - shadcn/ui: Button, Card, Input, Textarea, Label, Badge — all restyled with tokens above.
 - `WishCard`: sealed state shows To name, hint, and a gift/seal affordance; open state reveals message + wishlist.
 - `Countdown`: days/hrs/min/sec to Dec 25, 00:00 local time.

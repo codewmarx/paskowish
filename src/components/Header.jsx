@@ -1,6 +1,4 @@
-import { Gift } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { brutalBorder, brutalShadow, pressEffect } from "@/lib/brutalStyles";
+import { brutalBorder, brutalShadow } from "@/lib/brutalStyles";
 
 export default function Header() {
   return (
@@ -8,7 +6,7 @@ export default function Header() {
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <a href="/" className="flex items-center gap-3">
           <span
-            className={`grid size-10 -rotate-3 place-items-center rounded-lg bg-[#E63946] text-sm font-black text-white ${brutalBorder} ${brutalShadow}`}
+            className={`grid size-10 -rotate-3 place-items-center rounded-lg bg-[#141414] text-sm font-black text-[#FFF6E5] ${brutalBorder} ${brutalShadow}`}
           >
             PW
           </span>
@@ -16,19 +14,25 @@ export default function Header() {
             PaskoWish
           </span>
         </a>
-        <nav className="flex items-center gap-2 sm:gap-4">
+        <nav className="flex items-center gap-4 sm:gap-6">
           <a
-            href="#wall"
+            href="#how-it-works"
             className="hidden text-sm font-bold underline-offset-4 hover:underline sm:block"
           >
-            See the Wall
+            How It Works
           </a>
-          <Button
-            className={`h-11 rounded-lg px-4 text-sm font-bold text-white ${brutalBorder} ${brutalShadow} ${pressEffect}`}
+          <a
+            href="#audience"
+            className="hidden text-sm font-bold underline-offset-4 hover:underline sm:block"
           >
-            <Gift className="size-4" />
-            Create a Wish
-          </Button>
+            Who It&apos;s For
+          </a>
+          <a
+            href="#faq"
+            className="hidden text-sm font-bold underline-offset-4 hover:underline sm:block"
+          >
+            FAQ
+          </a>
         </nav>
       </div>
     </header>

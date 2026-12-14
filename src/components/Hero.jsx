@@ -33,7 +33,8 @@ export default function Hero() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Button
             size="lg"
-            className={`h-12 rounded-lg px-6 text-base font-bold text-white ${brutalBorder} ${brutalShadow} ${pressEffect}`}
+            className={`h-12 rounded-full bg-[#E63946] px-6 text-base font-bold text-white hover:bg-[#E63946] ${brutalBorder} ${brutalShadow} ${pressEffect}`}
+            render={<a href="#create"></a>}
           >
             <Gift className="size-5" />
             Create a Wish
@@ -42,7 +43,7 @@ export default function Hero() {
           <Button
             variant="outline"
             size="lg"
-            className={`h-12 rounded-lg bg-white px-6 text-base font-bold text-[#141414] ${brutalBorder} ${brutalShadow} ${pressEffect}`}
+            className={`h-12 rounded-full bg-[#FFFBF0] px-6 text-base font-bold text-[#141414] hover:bg-[#FFFBF0] ${brutalBorder} ${brutalShadow} ${pressEffect}`}
             render={<a href="#wall" />}
           >
             See the Wall

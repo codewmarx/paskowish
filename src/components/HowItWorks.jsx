@@ -123,7 +123,7 @@ function MiniVisual({ kind }) {
 
 export default function HowItWorks() {
   return (
-    <section className="overflow-x-clip bg-[#FFF6E5]">
+    <section id="how-it-works" className="overflow-x-clip bg-[#FFF6E5]">
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
         <h2 className="font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-5xl">
           How it works

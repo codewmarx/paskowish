@@ -15,7 +15,7 @@ const scenes = [
     image: giftImg,
     backdropClass: "bg-[#FFE9A8]",
     title: "A wish costs nothing and means everything.",
-    text: "When money is tight, “good health,” “rest,” and “more time together” are gifts too.",
+    text: "When money is tight, good health, rest, and more time together are gifts too.",
   },
   {
     image: linkImg,
