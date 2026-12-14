@@ -22,7 +22,7 @@ export default function CtaSection() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button className="h-10 rounded-full border-2 border-white bg-white px-5 text-base font-bold text-[#141414] transition-transform hover:bg-white hover:text-[#141414] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none">
+            <Button className="h-10 rounded-full border-2 border-white bg-white px-5 text-base font-bold text-[#141414] transition-transform hover:bg-white hover:text-[#141414] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none">
               Create a Wish
             </Button>
             <Button

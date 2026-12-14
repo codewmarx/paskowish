@@ -52,7 +52,7 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto flex w-full max-w-md flex-col items-center gap-4">
-        <div className="relative aspect-[448/420] w-full" aria-hidden="true">
+        <div className="relative aspect-448/420 w-full" aria-hidden="true">
           <img
             src={decorateImg}
             alt=""
