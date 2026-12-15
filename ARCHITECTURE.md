@@ -8,6 +8,7 @@
 - Supabase: Postgres + Row Level Security (setup deferred until build phase)
 - OxLint for linting (no ESLint)
 - Deploy target: Vercel free tier
+- Vercel SPA rewrite to `index.html` for deep links (`vercel.json`)
 
 ## Routes
 
@@ -67,16 +68,16 @@ No `is_public` column: in v1 every wish is on the wall (there is no private mode
 ## Frontend structure
 
 ```text
-src/main.jsx (Router), src/App.jsx (layout/routes)
-src/pages/ (Home, CreateWish, WishPage, Wall)
-src/components/ (WishCard, GiftReveal, Countdown, Snowfall, StillPaskoSection, AudienceSection, FaqSection, CtaSection, ui/ shadcn)
-src/lib/ (supabaseClient.js, slug/codename helpers, themes)
+src/main.jsx (BrowserRouter), src/App.jsx (routes)
+src/pages/ (Home, CreateWish, Wall; WishPage next)
+src/components/ (HomeLayout, create/, Countdown, sections, ui/ shadcn)
+src/lib/ (supabaseClient.js, codename.js, themes.js)
 ```
 
 Rules:
 
-- One Supabase client in `lib/supabaseClient.js` (from env vars); creation inserts the wish, then its items.
-- Sealed/open state is browser-only UI state; nothing extra stored in DB.
+- Home uses `HomeLayout` (Header nav). Every other page renders bare: no header, no footer, its own Home button.
+- One Supabase client in `lib/supabaseClient.js` (from env vars); creation inserts the wish, then its items. Sealed/open state is browser-only, nothing extra stored.
 
 ## Environment variables (names only, no secrets in repo)
 
