@@ -13,7 +13,7 @@ Bold and friendly — never corporate, glossy, or glassy.
 | Paper white      | `#FFFBF0` | Cards, panels, header — warm off-white     |
 | Olive Night      | `#1E2115` | `/create` and `/wall` page background |
 | Olive Surface    | `#272B1C` | Fields, segmented track, flat panels  |
-| Olive Selected   | `#3A3F2C` | Selected rows and theme pills         |
+| Olive Selected   | `#3A3F2C` | Selected rows and active theme option |
 | Olive Text       | `#E9EBDB` | Primary text on olive                 |
 | Olive Muted      | `#A6AA94` | Secondary text, placeholders on olive |
 | Olive Lime       | `#B9C27E` | Accent on olive, title period         |
@@ -59,9 +59,9 @@ Themes change card colors only — never layout or text color safety.
 - Page container, forms: one narrow centered column, `mx-auto w-full max-w-xl px-4 sm:px-6`. Create sits directly on the olive canvas. Nothing sits beside the form.
 - Header: Paper bar with ink PW mark and anchor nav to existing sections (How It Works, Audience, FAQ); no CTA button. Hero owns the primary action.
 - Subpages: no header bar and no footer. A ghost Home button sits at the top of the column, then a real page `h1`.
-- Create page: full dark olive form with no card. Fields sit on Olive Night with an Olive Surface fill and no resting border, soft ivory focus ring only. Mode is a segmented pill track with a near-black selected pill. To and From share one row from `sm` up, stacked on mobile; in Secret mode the codename panel takes the second half with a Shuffle regenerate button. Hint shares one row with the Wishlist label and its Add item button on desktop, items full width below, capped at 3. No share toggle. Hairline dividers between groups. Errors `#FF9AA5`. Title in Sora 20px with an Olive Lime period. Type scale: 11px meta, 12px helpers, 13px labels, 14px typed text and submit. Submit stays red, the single loud element. Every rectangle uses one 8px radius. Fields are 40px tall, submit 44px.
+- Create page: full dark olive form with no card. Fields sit on Olive Night with an Olive Surface fill and no resting border, soft ivory focus ring only. Mode is a segmented pill track with a near-black selected pill. To and From share one row from `sm` up, stacked on mobile; in Secret mode the codename panel takes the second half with a Shuffle regenerate button. Hint is full width. Every text field shows its limit inside on the right, 11px muted numerals. Wishlist is a full-width section with its label and Add item or remove action on one row; one optional item's name, link, and price sit directly below, with link and price side by side from `sm` up. Price takes digits only. Card theme is inline on one row: label plus a compact trigger with a three-dot swatch and the current name. Clicking opens a centered searchable dialog listing themes with swatches; picking one applies it and closes. No share toggle. Groups separated by spacing only, no rules. Errors `#FF9AA5`. Title in Sora 24px with an Olive Lime period. Type scale: 11px meta, 12px helpers, 13px labels, 14px typed text and submit. Submit stays red, the single loud element, with a small line-art gift mark. Every rectangle uses one 8px radius. Fields are 40px tall, submit 44px.
 - Wall: Olive Night surface, Paper wish cards, paper buttons only. No red on the wall.
-- shadcn/ui: Button, Input, Textarea, Label, Badge, Field, RadioGroup, Toast, InputGroup, Spinner, Separator, Accordion — default styling first, tokens above only where a brand color is needed.
+- shadcn/ui: Button, Input, Textarea, Label, Badge, Field, RadioGroup, Toast, InputGroup, Spinner, Separator, Accordion, Dialog — default styling first, tokens above only where a brand color is needed.
 - `Countdown`: days/hrs/min/sec to Dec 25, 00:00 local time.
 - `Snowfall`: lightweight CSS/JS snow overlay, `pointer-events-none`, low opacity.
 - `StillPaskoSection`: centered manifesto + 4 illustrated vignette cards (table, small gift, across distances, better days) using unDraw illustrations (see README credits); static story beat between Hero and How It Works, no photos/testimonials.

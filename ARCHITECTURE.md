@@ -45,15 +45,15 @@
 | `wish_id`    | uuid FK → `wishes.id` on delete cascade |                                        |
 | `item_name`  | text                                    | Required                               |
 | `item_link`  | text null                               | Optional                               |
-| `price_note` | text null                               | Optional free text, e.g. "around ₱500" |
-| `sort_order` | int                                     | Display order                          |
+| `price_note` | text null                               | Optional digits only, e.g. "500"       |
+| `sort_order` | int                                     | Display order; max one item (form now, DB trigger later) |
 
 No `is_public` column: in v1 every wish is on the wall (there is no private mode).
 
 ## Identity and slugs
 
 - Slug: short random alphanumeric (8–10 chars), unique constraint; retry generation on collision.
-- Codename (Secret only): generated adjective + noun + number, e.g. `Silent Reindeer #241`. Display label only, not a unique key.
+- Codename (Secret only): random name from the curated Tagalog, English, or Gen Z list plus a two-digit number, e.g. `Simbang Gabi #07`. Display label only, not a unique key.
 - Secret rule: `sender_name` must be null in the database, not merely hidden in UI.
 
 ## Security (Supabase RLS)
@@ -70,13 +70,17 @@ No `is_public` column: in v1 every wish is on the wall (there is no private mode
 ```text
 src/main.jsx (BrowserRouter), src/App.jsx (routes)
 src/pages/ (Home, CreateWish, Wall; WishPage next)
-src/components/ (HomeLayout, create/, Countdown, sections, ui/ shadcn)
-src/lib/ (supabaseClient.js, codename.js, themes.js)
+src/components/home/ (Hero, sections, Countdown)
+src/components/layout/ (Header, Footer, HomeLayout, ScrollToTop, SubpageShell)
+src/components/create/ (create form, fields, theme picker)
+src/components/ui/ (shadcn primitives)
+src/hooks/ (useCreateWishForm)
+src/lib/ (supabaseClient.js, codename.js, countdown.js, themes.js, wishValidation.js)
 ```
 
 Rules:
 
-- Home uses `HomeLayout` (Header nav). Every other page renders bare: no header, no footer, its own Home button.
+- Home uses `HomeLayout` (Header nav). Every other page renders bare inside `SubpageShell`: no header, no footer, its own Home button.
 - One Supabase client in `lib/supabaseClient.js` (from env vars); creation inserts the wish, then its items. Sealed/open state is browser-only, nothing extra stored.
 
 ## Environment variables (names only, no secrets in repo)

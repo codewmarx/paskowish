@@ -10,7 +10,7 @@ The sharing loop: create a wish → send or post it → recipient opens it → r
 ### Secret Wish
 
 - Real sender name is not asked for and not stored (`sender_name` is null).
-- Displayed under an auto-generated codename (e.g. `Silent Reindeer #241`) on the wall and wish page.
+- Displayed under an auto-generated codename (e.g. `Simbang Gabi #07`) on the wall and wish page.
 - Always shown on the public wall.
 - Share-link button is controlled by an optional toggle, default off. If on, copy-link appears.
 - Honest wording: "Your name won't be displayed" — never promise total untraceability.
@@ -25,14 +25,14 @@ There is no Direct/private mode in v1. Every wish appears on the wall.
 
 ## Create form (common)
 
-- **To**: recipient name (required, max 60)
+- **To**: recipient name (required, max 20)
 - **Message**: required, max 150 characters
 - **Hint/clue**: optional, max 80 characters, shown on the sealed card
-- **Wishlist items**: optional, up to 3; item name required per row (max 80), link and price note optional (price note max 40)
+- **Wishlist item**: optional, one per wish; item name required (max 80), link optional, price note optional and digits only (max 20)
 - **Theme**: one named card theme (see `DESIGN.md`)
 - **Mode**: Open or Secret, chosen with segmented pills; Open is the default. No share toggle: copy and share are always available after posting.
 
-Secret mode adds a live codename preview with regenerate. Open mode adds the required From field (max 60).
+Secret mode adds a live codename preview with regenerate. Open mode adds the required From field (max 20).
 
 ## User flows
 
@@ -49,7 +49,7 @@ Secret mode adds a live codename preview with regenerate. Open mode adds the req
 Hero → Still Pasko story → How It Works → "Say It Out Loud. Or Keep It Secret." → FAQ → CTA panel → footer.
 - **Still Pasko**: manifesto + 4 vignette cards (the table, a small gift, across distances, better days) on why Christmas still gathers Filipinos despite harder times and distance; static story beat between Hero and How It Works.
 - **Audience section**: 5-tile mosaic (1 list tile + 4 highlight tiles) by recipient type (crush, best friend, family & teachers, Secret Santa exchange, yourself), each showing a one-line example and a Secret/Open/Either badge. Static in v1 — no fake testimonials or stats.
-- **FAQ**: dark section, English only, 6 questions — account needed? Secret vs Open (incl. "don't put your real name in the message/hint"), public visibility, wishlist up to 3 items, edit/delete limits, opening via link or wall search.
+- **FAQ**: dark section, English only, 6 questions: account needed, Secret vs Open (include "don't put your real name in the message/hint"), public visibility, wishlist one item, edit/delete limits, opening via link or wall search.
 - **Footer**: brand blurb, anchor links to existing sections, Create CTA, copyright bar. No legal/social links until real pages/accounts exist.
 
 ## MVP features
@@ -58,7 +58,7 @@ Hero → Still Pasko story → How It Works → "Say It Out Loud. Or Keep It Sec
 - Secret and Open modes as above
 - Sealed gift reveal on wall cards and wish pages
 - Public wall with recipient-name search
-- Optional wishlist items, copy-link and native share always available
+- Optional wishlist item, copy-link and native share always available
 - Christmas countdown and Surprise Me
 - Homepage audience section ("Say It Out Loud. Or Keep It Secret.") and dark FAQ section
 
