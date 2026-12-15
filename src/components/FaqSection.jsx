@@ -16,7 +16,7 @@ const faqs = [
     value: "secret-open",
     question: "Difference between Secret and Open wishes?",
     answer:
-      "Secret hides your real name behind a codename — it's never asked for or stored. Open signs your name and always shows share buttons. One caution: don't put your real name inside the message or hint itself if you want to stay secret.",
+      "Secret hides your real name behind a codename. Your name is never asked for or stored. Open signs your name and always shows share buttons. One caution: don't put your real name inside the message or hint itself if you want to stay secret.",
   },
   {
     value: "visibility",
@@ -28,19 +28,19 @@ const faqs = [
     value: "wishlist",
     question: "Can I add a wishlist to my wish?",
     answer:
-      'Yes, you can add up to 5 items, each with an optional link and price note (e.g. "around \u20B1500").',
+      'Yes, you can add up to 3 items, each with an optional link and price note (e.g. "around \u20B1500").',
   },
   {
     value: "edit-delete",
     question: "Can I edit or delete my wish after posting?",
     answer:
-      "Since there are no accounts, wishes can't be edited or deleted after posting — so double-check the recipient name, message, and wishlist before you pin it.",
+      "Since there are no accounts, wishes can't be edited or deleted after posting, so double-check the recipient name, message, and wishlist before you pin it.",
   },
   {
     value: "opening",
     question: "How does my recipient open my wish?",
     answer:
-      "Send them the wish link, or they can find it on the wall by searching their name. The card starts sealed — one tap reveals the message and wishlist.",
+      "Send them the wish link, or they can find it on the wall by searching their name. The card starts sealed. One tap reveals the message and wishlist.",
   },
 ];
 
