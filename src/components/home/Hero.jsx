@@ -1,11 +1,12 @@
 import { ArrowRight, Gift, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { brutalShadow, brutalBorder, pressEffect } from "@/lib/brutalStyles.js";
+import { brutalShadow, brutalBorder, pressEffect } from "@/lib/brutalStyles";
 import decorateImg from "@/assets/illustrations/decorate.svg";
 import catHumanImg from "@/assets/illustrations/cat-human.svg";
 import santaImg from "@/assets/illustrations/santa-claus.svg";
-import Countdown from "@/components/Countdown.jsx";
+import Countdown from "@/components/home/Countdown";
 
 // (Hero right side: layered unDraw illustrations, no card panel.)
 
@@ -34,7 +35,7 @@ export default function Hero() {
           <Button
             size="lg"
             className={`h-12 rounded-full bg-[#E63946] px-6 text-base font-bold text-white hover:bg-[#E63946] ${brutalBorder} ${brutalShadow} ${pressEffect}`}
-            render={<a href="#create"></a>}
+            render={<Link to="/create" />}
           >
             <Gift className="size-5" />
             Create a Wish
@@ -44,7 +45,7 @@ export default function Hero() {
             variant="outline"
             size="lg"
             className={`h-12 rounded-full bg-[#FFFBF0] px-6 text-base font-bold text-[#141414] hover:bg-[#FFFBF0] ${brutalBorder} ${brutalShadow} ${pressEffect}`}
-            render={<a href="#wall" />}
+            render={<Link to="/wall" />}
           >
             See the Wall
           </Button>

@@ -1,23 +1,5 @@
 import { useEffect, useState } from "react";
-
-function getTarget() {
-  const now = new Date();
-  const thisYear = new Date(now.getFullYear(), 11, 25);
-  if (now < thisYear) return { target: thisYear, isChristmasDay: false };
-  const christmasEnd = new Date(now.getFullYear(), 11, 26);
-  if (now < christmasEnd) return { target: thisYear, isChristmasDay: true };
-  return {
-    target: new Date(now.getFullYear() + 1, 11, 25),
-    isChristmasDay: false,
-  };
-}
-
-function getRemaining() {
-  const { target, isChristmasDay } = getTarget();
-  return { target, isChristmasDay, ms: Math.max(0, target - Date.now()) };
-}
-
-const pad2 = (n) => String(n).padStart(2, "0");
+import { getRemaining, pad2 } from "@/lib/countdown";
 
 export default function Countdown() {
   const [state, setState] = useState(getRemaining);

@@ -28,7 +28,7 @@ const faqs = [
     value: "wishlist",
     question: "Can I add a wishlist to my wish?",
     answer:
-      'Yes, you can add up to 3 items, each with an optional link and price note (e.g. "around \u20B1500").',
+      'Yes, you can add one item with an optional link and price note (e.g. "around \u20B1500").',
   },
   {
     value: "edit-delete",
