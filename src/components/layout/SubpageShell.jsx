@@ -1,0 +1,33 @@
+import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "cn";
+
+export default function SubpageShell({
+  children,
+  className = "pt-4 pb-8 sm:pt-6 sm:pb-10",
+}) {
+  return (
+    <div className="flex min-h-dvh flex-col bg-[#1E2115] text-[#E9EBDB]">
+      <div
+        className={cn(
+          "mx-auto flex w-full max-w-xl flex-1 flex-col px-4 sm:px-6",
+          className,
+        )}
+      >
+        <div className="flex items-center gap-3">
+          <Button
+            variant="ghost"
+            size="sm"
+            render={<Link to="/" />}
+            className="-ml-2 h-10 text-[13px] text-[#A6AA94] hover:bg-[#272B1C] hover:text-[#E9EBDB]"
+          >
+            <ArrowLeft />
+            Home
+          </Button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}

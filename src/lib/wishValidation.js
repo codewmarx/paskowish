@@ -1,0 +1,67 @@
+export const WISH_LIMITS = {
+  recipient: 20,
+  sender: 20,
+  message: 150,
+  hint: 80,
+  items: 1,
+  itemName: 80,
+  itemLink: 300,
+  itemPrice: 20,
+};
+
+export function validateWish({ mode, recipient, sender, message, hint, items }) {
+  const errors = {};
+
+  if (!recipient.trim()) {
+    errors.recipient = "Add who this wish is for.";
+  } else if (recipient.trim().length > WISH_LIMITS.recipient) {
+    errors.recipient = `Use ${WISH_LIMITS.recipient} characters or less.`;
+  }
+
+  if (mode === "open") {
+    if (!sender.trim()) {
+      errors.sender = "Add your name, or switch to Secret.";
+    } else if (sender.trim().length > WISH_LIMITS.sender) {
+      errors.sender = `Use ${WISH_LIMITS.sender} characters or less.`;
+    }
+  }
+
+  if (!message.trim()) {
+    errors.message = "Write a short message.";
+  } else if (message.trim().length > WISH_LIMITS.message) {
+    errors.message = `Keep the message to ${WISH_LIMITS.message} characters.`;
+  }
+
+  if (hint.trim().length > WISH_LIMITS.hint) {
+    errors.hint = `Keep the hint to ${WISH_LIMITS.hint} characters.`;
+  }
+
+  const itemErrors = {};
+  items.forEach((item) => {
+    const next = {};
+
+    if (!item.name.trim()) {
+      next.name = "Add a name for this item.";
+    } else if (item.name.trim().length > WISH_LIMITS.itemName) {
+      next.name = `Use ${WISH_LIMITS.itemName} characters or less.`;
+    }
+
+    if (item.link.trim() && !/^https?:\/\/\S+$/i.test(item.link.trim())) {
+      next.link = "Use a full link that starts with https://";
+    }
+
+    if (item.price.trim() && !/^\d+$/.test(item.price.trim())) {
+      next.price = "Use numbers only.";
+    } else if (item.price.trim().length > WISH_LIMITS.itemPrice) {
+      next.price = `Keep the price to ${WISH_LIMITS.itemPrice} digits.`;
+    }
+
+    if (Object.keys(next).length > 0) itemErrors[item.id] = next;
+  });
+
+  if (Object.keys(itemErrors).length > 0) {
+    errors.items = itemErrors;
+  }
+
+  return errors;
+}
