@@ -9,6 +9,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { THEMES } from "@/lib/themes";
+import { rowButtonClass } from "@/components/create/formStyles";
 
 function ThemeSwatch({ theme }) {
   return (
@@ -91,8 +92,9 @@ export default function ThemePicker({ value, onChange }) {
           <Button
             type="button"
             variant="ghost"
+            size="sm"
             aria-label={`Card theme: ${current.label}`}
-            className="-my-1.5 h-10 shrink-0 gap-2 rounded-lg bg-[#272B1C] px-2.5 text-[13px] font-normal text-[#E9EBDB] hover:bg-[#2E3322] hover:text-[#E9EBDB] aria-expanded:bg-[#2E3322] aria-expanded:text-[#E9EBDB] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/30"
+            className={rowButtonClass}
           />
         }
       >

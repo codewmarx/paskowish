@@ -9,7 +9,12 @@ import {
 } from "@/components/ui/input-group";
 import { WISH_LIMITS } from "@/lib/wishValidation";
 import FieldCounter from "@/components/create/FieldCounter";
-import { errorClass, inputClass } from "@/components/create/formStyles";
+import {
+  errorClass,
+  inputClass,
+  inputGroupClass,
+  rowButtonClass,
+} from "@/components/create/formStyles";
 
 export default function WishlistEditor({ items, onChange, errors = {} }) {
   function updateItem(id, patch) {
@@ -41,7 +46,7 @@ export default function WishlistEditor({ items, onChange, errors = {} }) {
             variant="outline"
             size="sm"
             onClick={addItem}
-            className="-my-1 h-8 shrink-0 border-transparent bg-[#272B1C] px-3 text-xs text-[#E9EBDB] hover:bg-[#2E3322] hover:text-[#E9EBDB]"
+            className={rowButtonClass}
           >
             <Plus className="size-3.5" />
             Add item
@@ -83,7 +88,7 @@ export default function WishlistEditor({ items, onChange, errors = {} }) {
 
             <div className="grid gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:items-start">
               <div className="space-y-2">
-                <InputGroup className="h-10 rounded-lg border-transparent bg-[#272B1C] shadow-none has-[[data-slot=input-group-control]:focus-visible]:border-[#E9EBDB]/30 has-[[data-slot=input-group-control]:focus-visible]:ring-[#E9EBDB]/15">
+                <InputGroup className={inputGroupClass}>
                   <InputGroupAddon className="text-[#A6AA94]">
                     <Link2 aria-hidden="true" />
                   </InputGroupAddon>
