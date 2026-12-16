@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import ThemePicker from "@/components/create/ThemePicker";
 import FieldCounter from "@/components/create/FieldCounter";
+import SongPicker from "@/components/create/SongPicker";
 import WishlistEditor from "@/components/create/WishlistEditor";
 import {
   errorClass,
@@ -29,12 +30,14 @@ export default function WishFields({ form }) {
     message,
     hint,
     items,
+    song,
     themeKey,
     errors,
     setRecipient,
     setSender,
     setMessage,
     setHint,
+    setSong,
     setThemeKey,
     clearError,
     handleItemsChange,
@@ -178,7 +181,9 @@ export default function WishFields({ form }) {
         errors={errors.items ?? {}}
       />
 
-      <div className="flex items-center justify-between gap-3 sm:justify-start">
+      <SongPicker value={song} onChange={setSong} />
+
+      <div className="flex items-center justify-between gap-3">
         <p className="text-[13px] font-medium">Card theme</p>
         <ThemePicker value={themeKey} onChange={setThemeKey} />
       </div>

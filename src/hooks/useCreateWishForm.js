@@ -11,6 +11,7 @@ export default function useCreateWishForm() {
   const [message, setMessage] = useState("");
   const [hint, setHint] = useState("");
   const [items, setItems] = useState([]);
+  const [song, setSong] = useState(null);
   const [themeKey, setThemeKey] = useState("classic");
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -81,6 +82,7 @@ export default function useCreateWishForm() {
     message,
     hint,
     items,
+    song,
     themeKey,
     errors,
     isSubmitting,
@@ -89,6 +91,7 @@ export default function useCreateWishForm() {
     setSender,
     setMessage,
     setHint,
+    setSong,
     setThemeKey,
     handleModeChange,
     clearError,
