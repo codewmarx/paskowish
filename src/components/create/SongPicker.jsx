@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from "react";
-import { Disc3, Check, Search } from "lucide-react";
+import { Check, Music2, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -189,7 +189,7 @@ export default function SongPicker({ value, onChange }) {
             </>
           ) : (
             <>
-              <Disc3 className="size-4" aria-hidden="true" />
+              <Music2 className="size-4" aria-hidden="true" />
               Add song
             </>
           )}
