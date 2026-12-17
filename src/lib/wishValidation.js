@@ -5,9 +5,8 @@ export const WISH_LIMITS = {
   hint: 20,
   items: 1,
   itemName: 20,
-  itemLink: 300,
   itemPriceDigits: 10,
-  itemPriceMax: 1_000_000_000,
+  textMin: 4,
 };
 
 export function validateWish({ mode, recipient, sender, message, hint, items }) {
@@ -27,9 +26,13 @@ export function validateWish({ mode, recipient, sender, message, hint, items }) 
     }
   }
 
-  if (!message.trim()) {
+  const trimmedMessage = message.trim();
+
+  if (!trimmedMessage) {
     errors.message = "Write a short message.";
-  } else if (message.trim().length > WISH_LIMITS.message) {
+  } else if (trimmedMessage.length < WISH_LIMITS.textMin) {
+    errors.message = `Write at least ${WISH_LIMITS.textMin} characters.`;
+  } else if (trimmedMessage.length > WISH_LIMITS.message) {
     errors.message = `Keep the message to ${WISH_LIMITS.message} characters.`;
   }
 
@@ -43,18 +46,14 @@ export function validateWish({ mode, recipient, sender, message, hint, items }) 
 
     if (!item.name.trim()) {
       next.name = "Add a name for this item.";
+    } else if (item.name.trim().length < WISH_LIMITS.textMin) {
+      next.name = `Use at least ${WISH_LIMITS.textMin} characters.`;
     } else if (item.name.trim().length > WISH_LIMITS.itemName) {
       next.name = `Use ${WISH_LIMITS.itemName} characters or less.`;
     }
 
     if (item.link.trim() && !/^https?:\/\/\S+$/i.test(item.link.trim())) {
       next.link = "Use a full link that starts with https://";
-    }
-
-    if (item.price.trim() && !/^\d+$/.test(item.price.trim())) {
-      next.price = "Use numbers only.";
-    } else if (Number(item.price) > WISH_LIMITS.itemPriceMax) {
-      next.price = "Keep the price to ₱1 billion or less.";
     }
 
     if (Object.keys(next).length > 0) itemErrors[item.id] = next;

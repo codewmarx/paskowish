@@ -23,7 +23,7 @@ export default function SubpageShell({
             size="sm"
             nativeButton={false}
             render={<Link to="/" />}
-            className="relative -ml-2 h-10 text-[13px] text-[#A6AA94] after:absolute after:inset-x-0 after:-inset-y-0.5 after:content-[''] hover:bg-[#272B1C] hover:text-[#E9EBDB]"
+            className="relative -ml-6 h-10 text-[13px] text-[#A6AA94] after:absolute after:inset-x-0 after:-inset-y-0.5 after:content-[''] hover:bg-[#272B1C] hover:text-[#E9EBDB]"
           >
             <ArrowLeft />
             Home

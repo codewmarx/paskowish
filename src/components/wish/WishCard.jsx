@@ -1,5 +1,6 @@
 import { Gift, Link2, Play, Share2 } from "lucide-react";
 import { getTheme } from "@/lib/themes";
+import { formatPeso } from "@/lib/format";
 
 function formatCardDate(value) {
   const date = value ? new Date(value) : new Date();
@@ -50,7 +51,7 @@ export default function WishCard({ wish, className = "" }) {
         </div>
         <span
           className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] leading-tight font-bold ${
-            isSecret ? "bg-[#141414] text-[#FFFBF0]" : "bg-[#FF8FA3] text-[#141414]"
+            isSecret ? "bg-[#141414] text-[#FFFBF0]" : "bg-white text-[#141414]"
           }`}
           aria-hidden="true"
         >
@@ -87,7 +88,7 @@ export default function WishCard({ wish, className = "" }) {
             </p>
             {price && (
               <span className="shrink-0 text-[13px] font-semibold">
-                ₱{price}
+                {formatPeso(price)}
               </span>
             )}
           </div>

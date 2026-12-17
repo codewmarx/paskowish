@@ -10,7 +10,7 @@ export default function FieldCounter({ value, max, align = "center", id, srText 
           align === "top" ? "top-2.5" : "top-1/2 -translate-y-1/2",
         )}
       >
-        {value}/{max}
+        {max == null ? value : `${value}/${max}`}
       </span>
       {id && (
         <span id={id} className="sr-only">
