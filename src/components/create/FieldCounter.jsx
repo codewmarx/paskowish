@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-export default function FieldCounter({ value, max, align = "center", id }) {
+export default function FieldCounter({ value, max, align = "center", id, srText }) {
   return (
     <>
       <span
@@ -14,7 +14,7 @@ export default function FieldCounter({ value, max, align = "center", id }) {
       </span>
       {id && (
         <span id={id} className="sr-only">
-          {value} of {max} characters
+          {srText ?? `${value} of ${max} characters`}
         </span>
       )}
     </>

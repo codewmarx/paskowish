@@ -68,6 +68,7 @@ export default function LimitedField({
             value={counter.value}
             max={counter.max}
             align={counter.align}
+            srText={counter.srText}
           />
         )}
       </div>

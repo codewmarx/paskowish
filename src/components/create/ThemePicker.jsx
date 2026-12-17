@@ -10,7 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { THEMES } from "@/lib/themes";
+import { getTheme, THEMES } from "@/lib/themes";
 import ThemeSwatch from "@/components/create/ThemeSwatch";
 import useListboxNavigation from "@/hooks/useListboxNavigation";
 import {
@@ -27,7 +27,7 @@ export default function ThemePicker({ value, onChange }) {
   const { activeIndex, setActiveIndex, handleKeyDown } =
     useListboxNavigation();
 
-  const current = THEMES.find((theme) => theme.key === value) ?? THEMES[0];
+  const current = getTheme(value);
   const needle = query.trim().toLowerCase();
   const filtered = needle
     ? THEMES.filter((theme) => theme.label.toLowerCase().includes(needle))

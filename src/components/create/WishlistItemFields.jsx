@@ -13,6 +13,11 @@ import {
   microLabelClass,
 } from "@/components/create/formStyles";
 
+const compactPeso = new Intl.NumberFormat("en-PH", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
 export default function WishlistItemFields({ item, errors, onUpdate }) {
   return (
     <div className="space-y-2">
@@ -22,12 +27,14 @@ export default function WishlistItemFields({ item, errors, onUpdate }) {
         required
         useFieldLabel={false}
         labelClassName={microLabelClass}
+        counter={{ value: item.name.length, max: WISH_LIMITS.itemName }}
+        counterId={`item-name-count-${item.id}`}
         error={errors.name}
         errorId={`item-name-error-${item.id}`}
       >
         {({ describedby, invalid }) => (
           <Input
-            className={inputClass}
+            className={`${inputClass} pr-14`}
             id={`item-name-${item.id}`}
             value={item.name}
             onChange={(event) => onUpdate({ name: event.target.value })}
@@ -74,7 +81,11 @@ export default function WishlistItemFields({ item, errors, onUpdate }) {
           label="Price (digits, optional)"
           useFieldLabel={false}
           labelClassName={microLabelClass}
-          counter={{ value: item.price.length, max: WISH_LIMITS.itemPrice }}
+          counter={{
+            value: `₱${compactPeso.format(Number(item.price || 0))}`,
+            max: "₱1B",
+            srText: `₱${Number(item.price || 0).toLocaleString("en-PH")} of ₱1 billion`,
+          }}
           counterId={`item-price-count-${item.id}`}
           error={errors.price}
           errorId={`item-price-error-${item.id}`}
@@ -82,7 +93,7 @@ export default function WishlistItemFields({ item, errors, onUpdate }) {
           {({ describedby, invalid }) => (
             <Input
               id={`item-price-${item.id}`}
-              className={`${inputClass} pr-16`}
+              className={`${inputClass} pr-[4.5rem]`}
               value={item.price}
               onChange={(event) =>
                 onUpdate({ price: event.target.value.replace(/\D/g, "") })
@@ -92,7 +103,7 @@ export default function WishlistItemFields({ item, errors, onUpdate }) {
               aria-describedby={describedby}
               inputMode="numeric"
               autoComplete="off"
-              maxLength={WISH_LIMITS.itemPrice}
+              maxLength={WISH_LIMITS.itemPriceDigits}
             />
           )}
         </LimitedField>

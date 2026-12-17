@@ -4,9 +4,10 @@ export const WISH_LIMITS = {
   message: 150,
   hint: 20,
   items: 1,
-  itemName: 80,
+  itemName: 20,
   itemLink: 300,
-  itemPrice: 20,
+  itemPriceDigits: 10,
+  itemPriceMax: 1_000_000_000,
 };
 
 export function validateWish({ mode, recipient, sender, message, hint, items }) {
@@ -52,8 +53,8 @@ export function validateWish({ mode, recipient, sender, message, hint, items }) 
 
     if (item.price.trim() && !/^\d+$/.test(item.price.trim())) {
       next.price = "Use numbers only.";
-    } else if (item.price.trim().length > WISH_LIMITS.itemPrice) {
-      next.price = `Keep the price to ${WISH_LIMITS.itemPrice} digits.`;
+    } else if (Number(item.price) > WISH_LIMITS.itemPriceMax) {
+      next.price = "Keep the price to ₱1 billion or less.";
     }
 
     if (Object.keys(next).length > 0) itemErrors[item.id] = next;

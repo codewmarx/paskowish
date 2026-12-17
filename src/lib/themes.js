@@ -29,3 +29,7 @@ export const THEMES = [
     swatches: ["#FFE9A8", "#FFC300", "#141414"],
   },
 ];
+
+export function getTheme(key) {
+  return THEMES.find((theme) => theme.key === key) ?? THEMES[0];
+}
