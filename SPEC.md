@@ -27,7 +27,7 @@ There is no Direct/private mode in v1. Every wish appears on the wall.
 
 - **To**: recipient name (required, max 20)
 - **Message**: required, max 150 characters
-- **Hint/clue**: optional, max 80 characters, shown on the sealed card
+- **Hint/clue**: optional, max 20 characters, shown on the sealed card
 - **Wishlist item**: optional, one per wish; item name required (max 80), link optional, price note optional and digits only (max 20)
 - **Theme**: one named card theme (see `DESIGN.md`)
 - **Mode**: Open or Secret, chosen with segmented pills; Open is the default. No share toggle: copy and share are always available after posting.

@@ -1,88 +1,94 @@
-# PaskoWish — Design
+---
+name: PaskoWish
+description: Anonymous Christmas wish sharing with Secret and Open modes and a public wall.
+colors:
+  cream-bg: "#FFF6E5"
+  paper-white: "#FFFBF0"
+  olive-night: "#1E2115"
+  olive-surface: "#272B1C"
+  olive-selected: "#3A3F2C"
+  olive-text: "#E9EBDB"
+  olive-muted: "#A6AA94"
+  olive-lime: "#B9C27E"
+  blush-mist: "#FFF0F3"
+  ink: "#141414"
+  christmas-red: "#E63946"
+  pine-green: "#1D7874"
+  gold: "#FFC300"
+  candy-pink: "#FF8FA3"
+  sky: "#7FDBFF"
+  error-on-olive: "#FF9AA5"
+typography:
+  display:
+    fontFamily: "Sora, sans-serif"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.04em"
+  title:
+    fontFamily: "Sora, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 800
+    lineHeight: 1.25
+    letterSpacing: "-0.025em"
+  body:
+    fontFamily: "Inter, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+  label:
+    fontFamily: "Inter, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 600
+  meta:
+    fontFamily: "Inter, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 400
+---
 
-## Mood
+# Design System: PaskoWish
 
-Neo-brutalism meets Christmas: flat colors, thick black borders, hard offset shadows, playful stickers.
-Bold and friendly — never corporate, glossy, or glassy.
+## Overview
+**Creative North Star: "Pasko Sticker Sheet"** — Neo-brutalism meets Christmas: flat colors, thick black borders, hard offset shadows, playful stickers; bold and friendly, never corporate, glossy, or glassy. A cut-paper sticker sheet on a dark board: warm cream story rooms, dark olive make/browse rooms, one loud red action per screen. Key traits: flat fills, 2px ink borders, hard offset shadows, 8px radius, Sora + Inter, red as the only loud element.
 
-## Color tokens
-
-| Token            | Hex       | Use                     |
-| ---------------- | --------- | ----------------------- |
-| Cream background | `#FFF6E5` | Page background, Hero/HowItWorks/CTA frame |
-| Paper white      | `#FFFBF0` | Cards, panels, header — warm off-white     |
-| Olive Night      | `#1E2115` | `/create` and `/wall` page background |
-| Olive Surface    | `#272B1C` | Fields, segmented track, flat panels  |
-| Olive Selected   | `#3A3F2C` | Selected rows and active theme option |
-| Olive Text       | `#E9EBDB` | Primary text on olive                 |
-| Olive Muted      | `#A6AA94` | Secondary text, placeholders on olive |
-| Olive Lime       | `#B9C27E` | Accent on olive, title period         |
-| Blush Mist       | `#FFF0F3` | Audience band                 |
-| Ink              | `#141414` | Borders, text, shadows        |
-| Christmas red    | `#E63946` | Primary accents, CTAs   |
-| Pine green       | `#1D7874` | Secondary accents       |
-| Gold             | `#FFC300` | Highlights, badges      |
-| Candy pink       | `#FF8FA3` | Soft accents, theme use |
-| Sky              | `#7FDBFF` | Sparing accent only     |
-
-Keep contrast high: ink on cream/gold/pink for text; white on ink/red/green (white/70 for secondary text on ink).
-
-## Shape and shadow rules
-
-- Borders: `2px` solid ink on cards, buttons, inputs, badges.
-- Shadows: hard offset, no blur — `shadow-[4px_4px_0_#141414]` (small elements: `2px 2px 0`; How It Works showcase cards: `6px`).
-- Radius: small only (`rounded-lg` / 8px max) on UI surfaces. Pills allowed for sticker-like badges and main CTA buttons (Header, Hero, CTA panel). Exceptions: How It Works showcase cards use `rounded-2xl` (16px); Audience bento tiles use `rounded-[20px]`; CTA panel uses `rounded-[28px]`.
-- Slight rotations (`-1deg`–`2deg`) on stickers/badges for playfulness; content stays straight. Exception: How It Works showcase cards tilt as a whole (`-2deg` to `+1.5deg`).
+## Colors
+Warm paper and ink for story pages, dark olive for creating and browsing, Christmas red for the single primary action. Component tokens: `.impeccable/design.json`.
+### Primary
+- **Christmas red** (`#E63946`): primary accents and CTAs; the only loud element on `/create` (AA-safe `#D22B38` there, see Buttons). **Ink** (`#141414`): borders, text, hard shadows on light surfaces.
+### Secondary
+- **Olive Night** (`#1E2115`): `/create`, `/wall` background. **Olive Surface** (`#272B1C`): fields, segmented track, flat panels, dialogs. **Olive Selected** (`#3A3F2C`): selected rows and active options. **Olive Text** (`#E9EBDB`): primary text on olive. **Olive Muted** (`#A6AA94`): secondary text, placeholders. **Olive Lime** (`#B9C27E`): accent on olive, title period.
+- **Gold** (`#FFC300`): highlights, badges, FAQ focus ring. **Pine green** (`#1D7874`): secondary accents. **Candy pink** (`#FF8FA3`): soft accents, theme use. **Sky** (`#7FDBFF`): sparing accent only.
+### Neutral
+- **Cream background** (`#FFF6E5`): page background, Hero, How It Works, CTA frame. **Paper white** (`#FFFBF0`): cards, panels, header. **Blush Mist** (`#FFF0F3`): Audience band. **Error on olive** (`#FF9AA5`): form errors on dark surfaces.
+**The Contrast Rule.** Ink on cream, gold, or pink text; white on ink, red, or green (white/70 for secondary text on ink). **The Theme Safety Rule.** Wish card themes (`classic` #FFF6E5/red, `candy` #FFD6DE/red, `pine` #CDE7D8/green, `gold` #FFE9A8/ink-red) change colors only, never layout or contrast safety.
 
 ## Typography
+**Display font:** Sora (headings, numbers, logo), 700–800, `tracking-[-0.04em]`, `leading-[0.95]`. **Body font:** Inter (body, UI, user text), regular/medium. Sora is the one extra family in v1; headings extrabold, tight leading, uppercase kickers sparingly.
+- **Title**: Sora 24px extrabold on subpages, Olive Lime period. **Body**: Inter 14px typed text and submit label. **Label**: Inter 13px semibold in softened Olive Text `#D8DCC4`. **Meta**: Inter 11px muted counters/helpers; helpers 12px. **Copy rules**: English only in v1, plain words, no em dashes, in UI and docs.
 
-- Fonts: Sora (display/headings/numbers/logo) + Inter (body/UI/user-generated text). Display: Sora 700–800, `tracking-[-0.04em]`, `leading-[0.95]`; body/UI: Inter regular/medium.
-- Headings: Sora extrabold, tight leading, uppercase kickers sparingly.
-- One extra font family (Sora) allowed in v1; no others.
-- UI copy: English only in v1.
-- Writing: plain words, no em dashes, in docs and UI copy.
+## Layout
+- Home sections: shared `mx-auto w-full max-w-7xl px-4 sm:px-6`, width never varies per section (exception: Still Pasko inset `max-w-6xl`). Separate surfaces by color, never top borders: cream base, Blush Mist, Olive Night, ink anchors.
+- Forms and subpages: one centered `max-w-xl` column (`px-4 sm:px-6`), nothing beside the form; create sits directly on olive. Subpages: no header/footer, ghost Home button then real `h1`. Mobile-first; wall grid one column on mobile.
 
-## Wish card themes (stored as keys, mapped here)
+## Elevation & Depth
+Flat by default; depth is structural (hard offset shadows, no blur; tonal olive layering). Shadow vocabulary: `4px 4px 0 #141414` raised cards/panels, `2px 2px 0` badges/stickers/compact buttons, `6px 6px 0` How It Works showcase cards. **The No Blur Rule:** no gradients, blur/glass, or soft shadows; sole exception is the Dialog popup (`shadow-2xl` over `bg-black/50 backdrop-blur-sm`).
 
-| Key       | Card bg             | Accent  |
-| --------- | ------------------- | ------- |
-| `classic` | Cream `#FFF6E5`     | Red     |
-| `candy`   | Pink `#FFD6DE`      | Red     |
-| `pine`    | Mint `#CDE7D8`      | Green   |
-| `gold`    | Gold tint `#FFE9A8` | Ink/Red |
-
-Themes change card colors only — never layout or text color safety.
+## Shapes
+- `2px` solid ink borders on cards, buttons, inputs, badges. Radius 8px max on UI rectangles; pills for sticker badges and main CTAs (Header, Hero, CTA panel). Exceptions: How It Works cards 16px, Audience tiles 20px, CTA panel 28px.
+- Slight rotations (`-1deg` to `2deg`) on stickers/badges only; content straight. How It Works cards tilt as a whole (`-2deg` to `+1.5deg`).
 
 ## Components
+- **Header**: Paper bar, ink PW mark, anchor nav (How It Works, Audience, FAQ), no CTA button; Hero owns the primary action.
+- **Buttons**: Submit is Christmas red (AA-safe `#D22B38` with white 14px semibold label on dark surfaces), 44px, 8px radius, line-art gift mark, the single loud element on create. Row actions (Add item, Add song, Card theme trigger): 32px visual, 12px, raised `#343829` fill (hover `#404634`), 20px leading glyph/thumbnail, right-aligned on the label row, 44px hit areas. Focus rings: 1px ivory/40 on inputs; never ink on olive.
+- **Inputs**: Olive Surface fill on Olive Night, no resting border, 40px tall; limit counter inside right (11px muted, screen-reader equivalent text); errors `#FF9AA5`.
+- **Create page**: full dark olive form, no card, spacing-only groups. Mode segmented pill (near-black selected) with per-mode helper line. To/From one row from `sm` (stacked on mobile); Secret swaps From for the codename panel with Shuffle regenerate. Message required; Hint full-width field after it. Then **Optional extras** section: Wishlist, Song, Card theme rows. Song dialog: search or paste a YouTube link, up to five results (four visible, scroll), arrow keys, footer Remove song + "Powered by YouTube". Card theme dialog: searchable swatch list, pick applies and closes. Submit leads to the sealed success panel (codename/name, copy/share, create another); on mobile it sticks to a bottom bar with safe-area padding, static from `sm` up.
+- **Dialog**: Olive Surface popup, `max-w-md`, 8px radius, blurred black/50 backdrop; header title + close + search with underline focus; options 40px rows, active in Olive Selected.
+- **Wish card and wall**: sealed gift reveal is a real keyboard-accessible `<button>` with short scale/rotate; copy uses clipboard with "Copied" confirmation, native share when available else copy. Wall: Olive Night, Paper cards, paper buttons only, no red.
+- **Home sections**: `Countdown` to Dec 25 00:00 local; `Snowfall` overlay (`pointer-events-none`, low opacity); `StillPaskoSection` manifesto + 4 unDraw vignette cards (table, small gift, across distances, better days), static, no photos/testimonials; `AudienceSection` recipient-type cards with Secret/Open/Either badges, no fake stats.
+- **FaqSection**: full-bleed ink, Accordion rows (white text/chevrons, gold focus ring), `text-4xl` heading, 6 FAQs max. **Footer**: ink, brand blurb, section anchors, Create CTA, copyright; no legal/social links until real pages exist.
+- **shadcn/ui**: Button, Input, Textarea, Label, Badge, Field, RadioGroup, Toast, InputGroup, Spinner, Separator, Accordion, Dialog. Default styling first; brand tokens only where needed.
 
-- Page container: `mx-auto w-full max-w-7xl px-4 sm:px-6` on every home section — do not vary width per section (exception: Still Pasko story uses `max-w-6xl` as a deliberate editorial inset). Section surfaces: cream base (Hero, How It Works, CTA frame), Blush Mist (Still Pasko, Audience), Olive Night (wall, create), ink anchors (FAQ full-bleed, CTA panel, Footer); separate sections with surface color, not top borders.
-- Page container, forms: one narrow centered column, `mx-auto w-full max-w-xl px-4 sm:px-6`. Create sits directly on the olive canvas. Nothing sits beside the form.
-- Header: Paper bar with ink PW mark and anchor nav to existing sections (How It Works, Audience, FAQ); no CTA button. Hero owns the primary action.
-- Subpages: no header bar and no footer. A ghost Home button sits at the top of the column, then a real page `h1`.
-- Create page: full dark olive form with no card. Fields sit on Olive Night with an Olive Surface fill and no resting border, soft ivory focus ring only. Mode is a segmented pill track with a near-black selected pill. To and From share one row from `sm` up, stacked on mobile; in Secret mode the codename panel takes the second half with a Shuffle regenerate button. Hint is full width. Every text field shows its limit inside on the right, 11px muted numerals. Wishlist is a full-width section with its label and Add item or remove action on one row; one optional item's name, link, and price sit directly below, with link and price side by side from `sm` up. Price takes digits only. Card theme is inline on one row: label plus a compact trigger with a three-dot swatch and the current name. Clicking opens a centered searchable dialog listing themes with swatches; picking one applies it and closes. No share toggle. Groups separated by spacing only, no rules. Errors `#FF9AA5`. Title in Sora 24px with an Olive Lime period. Type scale: 11px meta, 12px helpers, 13px labels, 14px typed text and submit. Submit stays red, the single loud element, with a small line-art gift mark. Every rectangle uses one 8px radius. Fields are 40px tall, submit 44px.
-- Wall: Olive Night surface, Paper wish cards, paper buttons only. No red on the wall.
-- shadcn/ui: Button, Input, Textarea, Label, Badge, Field, RadioGroup, Toast, InputGroup, Spinner, Separator, Accordion, Dialog — default styling first, tokens above only where a brand color is needed.
-- `Countdown`: days/hrs/min/sec to Dec 25, 00:00 local time.
-- `Snowfall`: lightweight CSS/JS snow overlay, `pointer-events-none`, low opacity.
-- `StillPaskoSection`: centered manifesto + 4 illustrated vignette cards (table, small gift, across distances, better days) using unDraw illustrations (see README credits); static story beat between Hero and How It Works, no photos/testimonials.
-- `AudienceSection` ("Say It Out Loud. Or Keep It Secret."): use-case cards by recipient type with Secret/Open/Either badges; static in v1, no fake testimonials/stats.
-- `FaqSection`: full-bleed ink section (background spans viewport width; content stays in the 7xl container) with shadcn Accordion rows — white text and chevrons, gold focus ring, heading at `text-4xl` (below showcase headings), 6 FAQs max.
-- Footer: ink background, brand blurb, anchor links to existing sections only, Create CTA, copyright bar; no legal/social links until real pages/accounts exist.
-
-## Interaction details
-
-- Gift reveal is a real `<button>` (keyboard accessible), with a short scale/rotate animation.
-- Copy-link uses `navigator.clipboard` with a visible "Copied" confirmation.
-- Native share via `navigator.share` when available; fall back to copy button.
-- Buttons must have visible focus rings (ink outline offset) — never remove outlines.
-
-## Motion and accessibility
-
-- Respect `prefers-reduced-motion`: disable snowfall and reveal animations.
-- Minimum 44px tap targets; form labels always visible (no placeholder-only labels).
-- Mobile-first layout; wall grid collapses to one column.
-
-## Do / Don't
-
-- Do: flat colors, hard shadows, sticker badges, generous spacing, big readable type.
-- Don't: gradients as decoration, blur/glassmorphism, soft drop shadows, purple-blue SaaS palettes, stock-photo hero images, autoplay media.
+## Do's and Don'ts
+### Do
+- Use flat colors, hard shadows, sticker badges, generous spacing, big readable type.
+- Accessibility commitments (touch targets, focus visibility, labels, reduced motion): `PRODUCT.md` § Accessibility & Inclusion.
+### Don't
+- Don't use gradients, blur/glass, soft shadows, purple-blue palettes, stock-photo heroes, or autoplay media; don't change wish card layout or text colors per theme.
