@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T00:00:00.000Z",
+  "title": "Design System: PaskoWish",
+  "extensions": {
+    "colorMeta": {
+      "cream-bg": {
+        "role": "neutral",
+        "displayName": "Cream background",
+        "canonical": "oklch(96.5% 0.025 88)",
+        "tonalRamp": ["oklch(15% 0.01 88)", "oklch(27% 0.02 88)", "oklch(40% 0.03 88)", "oklch(54% 0.03 88)", "oklch(68% 0.03 88)", "oklch(80% 0.03 88)", "oklch(89% 0.03 88)", "oklch(96.5% 0.025 88)"]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper white",
+        "canonical": "oklch(98.5% 0.015 85)",
+        "tonalRamp": ["oklch(15% 0.005 85)", "oklch(28% 0.01 85)", "oklch(42% 0.015 85)", "oklch(56% 0.015 85)", "oklch(70% 0.015 85)", "oklch(82% 0.015 85)", "oklch(92% 0.015 85)", "oklch(98.5% 0.015 85)"]
+      },
+      "olive-night": {
+        "role": "neutral",
+        "displayName": "Olive Night",
+        "canonical": "oklch(25% 0.025 112)",
+        "tonalRamp": ["oklch(15% 0.015 112)", "oklch(25% 0.025 112)", "oklch(36% 0.03 112)", "oklch(48% 0.03 112)", "oklch(60% 0.03 112)", "oklch(73% 0.03 112)", "oklch(86% 0.025 112)", "oklch(95% 0.015 112)"]
+      },
+      "olive-surface": {
+        "role": "neutral",
+        "displayName": "Olive Surface",
+        "canonical": "oklch(31% 0.03 112)",
+        "tonalRamp": ["oklch(15% 0.015 112)", "oklch(23% 0.025 112)", "oklch(31% 0.03 112)", "oklch(42% 0.03 112)", "oklch(55% 0.03 112)", "oklch(68% 0.03 112)", "oklch(82% 0.025 112)", "oklch(95% 0.015 112)"]
+      },
+      "olive-selected": {
+        "role": "neutral",
+        "displayName": "Olive Selected",
+        "canonical": "oklch(40% 0.035 112)",
+        "tonalRamp": ["oklch(15% 0.015 112)", "oklch(24% 0.025 112)", "oklch(32% 0.03 112)", "oklch(40% 0.035 112)", "oklch(53% 0.035 112)", "oklch(67% 0.03 112)", "oklch(82% 0.025 112)", "oklch(95% 0.015 112)"]
+      },
+      "olive-text": {
+        "role": "neutral",
+        "displayName": "Olive Text",
+        "canonical": "oklch(93% 0.02 108)",
+        "tonalRamp": ["oklch(15% 0.01 108)", "oklch(27% 0.015 108)", "oklch(40% 0.02 108)", "oklch(53% 0.02 108)", "oklch(66% 0.02 108)", "oklch(78% 0.02 108)", "oklch(87% 0.02 108)", "oklch(93% 0.02 108)"]
+      },
+      "olive-muted": {
+        "role": "neutral",
+        "displayName": "Olive Muted",
+        "canonical": "oklch(73% 0.025 110)",
+        "tonalRamp": ["oklch(15% 0.01 110)", "oklch(27% 0.015 110)", "oklch(40% 0.02 110)", "oklch(52% 0.02 110)", "oklch(63% 0.025 110)", "oklch(73% 0.025 110)", "oklch(84% 0.02 110)", "oklch(93% 0.015 110)"]
+      },
+      "olive-lime": {
+        "role": "tertiary",
+        "displayName": "Olive Lime",
+        "canonical": "oklch(79% 0.08 118)",
+        "tonalRamp": ["oklch(15% 0.03 118)", "oklch(28% 0.05 118)", "oklch(42% 0.07 118)", "oklch(55% 0.08 118)", "oklch(67% 0.09 118)", "oklch(79% 0.08 118)", "oklch(88% 0.06 118)", "oklch(95% 0.03 118)"]
+      },
+      "blush-mist": {
+        "role": "neutral",
+        "displayName": "Blush Mist",
+        "canonical": "oklch(96% 0.015 10)",
+        "tonalRamp": ["oklch(15% 0.005 10)", "oklch(28% 0.01 10)", "oklch(42% 0.015 10)", "oklch(55% 0.02 10)", "oklch(68% 0.02 10)", "oklch(80% 0.02 10)", "oklch(89% 0.02 10)", "oklch(96% 0.015 10)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(18% 0 0)",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(25% 0 0)", "oklch(38% 0 0)", "oklch(52% 0 0)", "oklch(66% 0 0)", "oklch(80% 0 0)", "oklch(90% 0 0)", "oklch(96% 0 0)"]
+      },
+      "christmas-red": {
+        "role": "primary",
+        "displayName": "Christmas red",
+        "canonical": "oklch(60% 0.2 22)",
+        "tonalRamp": ["oklch(15% 0.06 22)", "oklch(28% 0.11 22)", "oklch(42% 0.16 22)", "oklch(52% 0.19 22)", "oklch(60% 0.2 22)", "oklch(72% 0.17 22)", "oklch(85% 0.1 22)", "oklch(95% 0.04 22)"]
+      },
+      "pine-green": {
+        "role": "secondary",
+        "displayName": "Pine green",
+        "canonical": "oklch(50% 0.07 185)",
+        "tonalRamp": ["oklch(15% 0.02 185)", "oklch(28% 0.04 185)", "oklch(40% 0.06 185)", "oklch(50% 0.07 185)", "oklch(62% 0.07 185)", "oklch(75% 0.06 185)", "oklch(87% 0.04 185)", "oklch(95% 0.02 185)"]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Gold",
+        "canonical": "oklch(83% 0.17 82)",
+        "tonalRamp": ["oklch(15% 0.03 82)", "oklch(28% 0.06 82)", "oklch(42% 0.1 82)", "oklch(56% 0.14 82)", "oklch(70% 0.17 82)", "oklch(83% 0.17 82)", "oklch(91% 0.11 82)", "oklch(96% 0.05 82)"]
+      },
+      "candy-pink": {
+        "role": "secondary",
+        "displayName": "Candy pink",
+        "canonical": "oklch(75% 0.13 10)",
+        "tonalRamp": ["oklch(15% 0.04 10)", "oklch(28% 0.08 10)", "oklch(42% 0.11 10)", "oklch(55% 0.13 10)", "oklch(66% 0.14 10)", "oklch(75% 0.13 10)", "oklch(86% 0.09 10)", "oklch(95% 0.04 10)"]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky",
+        "canonical": "oklch(84% 0.11 220)",
+        "tonalRamp": ["oklch(15% 0.03 220)", "oklch(28% 0.05 220)", "oklch(42% 0.08 220)", "oklch(56% 0.1 220)", "oklch(70% 0.12 220)", "oklch(84% 0.11 220)", "oklch(91% 0.07 220)", "oklch(96% 0.03 220)"]
+      },
+      "error-on-olive": {
+        "role": "tertiary",
+        "displayName": "Error on olive",
+        "canonical": "oklch(78% 0.12 12)",
+        "tonalRamp": ["oklch(15% 0.04 12)", "oklch(28% 0.07 12)", "oklch(42% 0.1 12)", "oklch(55% 0.12 12)", "oklch(67% 0.13 12)", "oklch(78% 0.12 12)", "oklch(88% 0.08 12)", "oklch(95% 0.04 12)"]
+      },
+      "candy-card": {
+        "role": "neutral",
+        "displayName": "Candy card",
+        "canonical": "oklch(90% 0.05 5)",
+        "tonalRamp": ["oklch(15% 0.02 5)", "oklch(28% 0.03 5)", "oklch(42% 0.04 5)", "oklch(56% 0.05 5)", "oklch(70% 0.055 5)", "oklch(81% 0.055 5)", "oklch(90% 0.05 5)", "oklch(96% 0.03 5)"]
+      },
+      "pine-card": {
+        "role": "neutral",
+        "displayName": "Pine card",
+        "canonical": "oklch(90% 0.04 155)",
+        "tonalRamp": ["oklch(15% 0.015 155)", "oklch(28% 0.025 155)", "oklch(42% 0.035 155)", "oklch(56% 0.04 155)", "oklch(70% 0.045 155)", "oklch(81% 0.045 155)", "oklch(90% 0.04 155)", "oklch(96% 0.025 155)"]
+      },
+      "gold-card": {
+        "role": "neutral",
+        "displayName": "Gold card",
+        "canonical": "oklch(92% 0.07 90)",
+        "tonalRamp": ["oklch(15% 0.02 90)", "oklch(28% 0.03 90)", "oklch(42% 0.05 90)", "oklch(56% 0.06 90)", "oklch(70% 0.07 90)", "oklch(82% 0.075 90)", "oklch(92% 0.07 90)", "oklch(96% 0.04 90)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home hero and showcase headings, numbers, logo. Sora 700 to 800, tight tracking." },
+      "title": { "displayName": "Title", "purpose": "Page h1 on subpages, Sora 24px extrabold with the Olive Lime period." },
+      "body": { "displayName": "Body", "purpose": "Typed text, submit labels, and running UI copy at 14px." },
+      "label": { "displayName": "Label", "purpose": "Form labels and row labels at 13px semibold." },
+      "meta": { "displayName": "Meta", "purpose": "Field counters, helper lines, and attribution at 11px muted." }
+    },
+    "shadows": [
+      { "name": "hard-offset-4", "value": "4px 4px 0 #141414", "purpose": "Default raised cards and panels on light surfaces." },
+      { "name": "hard-offset-2", "value": "2px 2px 0 #141414", "purpose": "Small elements: badges, stickers, compact buttons." },
+      { "name": "hard-offset-6", "value": "6px 6px 0 #141414", "purpose": "How It Works showcase cards." }
+    ],
+    "motion": [
+      { "name": "ease-out-150", "value": "150ms cubic-bezier(0, 0, 0.2, 1)", "purpose": "Dialog and backdrop enter and exit, scale from 0.98 with opacity." },
+      { "name": "transition-colors", "value": "150ms ease", "purpose": "Hover and active color changes on buttons, rows, and inputs." },
+      { "name": "press-shift", "value": "translateY(1px)", "purpose": "Buttons without a popup shift down 1px on active." },
+      { "name": "reveal-spring", "value": "scale and rotate, short", "purpose": "Sealed gift reveal on cards and wish pages; disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Create wish submit. The single loud element on the create page.",
+      "html": "<button class=\"ds-btn-primary\"><svg class=\"ds-btn-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M12 8v13\"/><path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\"/><path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\"/></svg>Create wish</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px; background: #E63946; color: #FFFFFF; font: 600 14px/1 Inter, sans-serif; cursor: pointer; transition: background 150ms ease; } .ds-btn-primary:hover { background: #d2323e; } .ds-btn-primary:focus-visible { outline: 2px solid #E9EBDB; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:disabled { opacity: 0.5; pointer-events: none; } .ds-btn-icon { width: 16px; height: 16px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Row Action Button",
+      "kind": "button",
+      "refersTo": "button-row",
+      "description": "Add item, Add song, and Card theme trigger on the create form row, 32px olive pill.",
+      "html": "<button class=\"ds-btn-row\"><svg class=\"ds-btn-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>Add item</button>",
+      "css": ".ds-btn-row { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 32px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px; background: #272B1C; color: #E9EBDB; font: 400 12px/1 Inter, sans-serif; cursor: pointer; transition: background 150ms ease, color 150ms ease; } .ds-btn-row:hover { background: #2E3322; color: #E9EBDB; } .ds-btn-row:focus-visible { outline: 2px solid rgba(233, 235, 219, 0.3); outline-offset: 2px; } .ds-btn-row:active { transform: translateY(1px); } .ds-btn-icon { width: 14px; height: 14px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Olive form field with inline counter and soft ivory focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">To</span><span class=\"ds-input-wrap\"><input class=\"ds-input\" placeholder=\"e.g. Lola\" value=\"\"><span class=\"ds-input-meta\">0/20</span></span></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; font-family: Inter, sans-serif; } .ds-field-label { color: #E9EBDB; font-size: 13px; font-weight: 500; } .ds-input-wrap { position: relative; display: block; } .ds-input { width: 100%; height: 40px; padding: 0 48px 0 12px; border: 1px solid transparent; border-radius: 8px; background: #272B1C; color: #E9EBDB; font: 400 14px/1.4 Inter, sans-serif; outline: none; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-input::placeholder { color: rgba(166, 170, 148, 0.7); font-size: 12px; } .ds-input:focus-visible { border-color: rgba(233, 235, 219, 0.3); box-shadow: 0 0 0 3px rgba(233, 235, 219, 0.15); } .ds-input-meta { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #A6AA94; font-size: 11px; }"
+    },
+    {
+      "name": "Dialog Popup",
+      "kind": "custom",
+      "refersTo": "dialog-popup",
+      "description": "Centered searchable dialog for Card theme and Song over a blurred backdrop.",
+      "html": "<div class=\"ds-dialog\" role=\"dialog\" aria-label=\"Card theme\"><div class=\"ds-dialog-header\"><input class=\"ds-dialog-search\" value=\"\" placeholder=\"Search Theme...\" aria-label=\"Search themes\"><svg class=\"ds-dialog-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg></div><div class=\"ds-dialog-list\"><button class=\"ds-option ds-option-active\"><span>Classic</span><span class=\"ds-swatch\"><i style=\"background:#FFF6E5\"></i><i style=\"background:#E63946\"></i><i style=\"background:#141414\"></i></span></button><button class=\"ds-option\"><span>Candy</span><span class=\"ds-swatch\"><i style=\"background:#FFD6DE\"></i><i style=\"background:#E63946\"></i><i style=\"background:#141414\"></i></span></button></div><div class=\"ds-dialog-footer\">Powered by YouTube</div></div>",
+      "css": ".ds-dialog { width: 100%; max-width: 448px; border: 1px solid #3A3F2C; border-radius: 8px; background: #272B1C; color: #E9EBDB; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); font-family: Inter, sans-serif; } .ds-dialog-header { display: flex; align-items: center; border-bottom: 1px solid rgba(233, 235, 219, 0.1); } .ds-dialog-search { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 0; background: transparent; color: #E9EBDB; font: 400 14px Inter, sans-serif; outline: none; } .ds-dialog-search::placeholder { color: #A6AA94; } .ds-dialog-icon { width: 16px; height: 16px; margin-right: 16px; color: #A6AA94; flex-shrink: 0; } .ds-dialog-list { max-height: 20rem; overflow-y: auto; padding: 6px; } .ds-dialog-footer { padding: 10px 16px; border-top: 1px solid rgba(233, 235, 219, 0.1); color: rgba(166, 170, 148, 0.8); font-size: 11px; text-align: right; } .ds-swatch { display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 6px; border: 1px solid rgba(233, 235, 219, 0.25); border-radius: 999px; background: #1E2115; } .ds-swatch i { width: 10px; height: 10px; border-radius: 999px; box-shadow: 0 0 0 1px rgba(233, 235, 219, 0.15); }"
+    },
+    {
+      "name": "Option Row",
+      "kind": "custom",
+      "refersTo": "option-active",
+      "description": "Listbox row inside theme and song dialogs, active state in Olive Selected.",
+      "html": "<button class=\"ds-option ds-option-active\" role=\"option\" aria-selected=\"true\"><span>Classic</span><span class=\"ds-option-meta\">Active</span></button>",
+      "css": ".ds-option { display: flex; width: 100%; height: 40px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #A6AA94; font: 400 13px Inter, sans-serif; text-align: left; cursor: pointer; transition: background 150ms ease, color 150ms ease; } .ds-option:hover, .ds-option-active { background: #3A3F2C; color: #E9EBDB; font-weight: 500; } .ds-option-meta { color: #A6AA94; font-size: 11px; }"
+    },
+    {
+      "name": "Sticker Badge",
+      "kind": "chip",
+      "refersTo": "badge-sticker",
+      "description": "Playful tilted sticker badge on home use-case cards and labels.",
+      "html": "<span class=\"ds-badge\">Open</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 2px solid #141414; border-radius: 999px; background: #FFC300; color: #141414; font: 600 11px/1 Inter, sans-serif; transform: rotate(-2deg); box-shadow: 2px 2px 0 #141414; }"
+    },
+    {
+      "name": "Mode Segmented",
+      "kind": "nav",
+      "description": "Open and Secret mode toggle on the create page.",
+      "html": "<div class=\"ds-segmented\" role=\"group\" aria-label=\"Mode\"><button class=\"ds-segment ds-segment-active\">Open</button><button class=\"ds-segment\">Secret</button></div>",
+      "css": ".ds-segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: 40px; padding: 4px; border-radius: 999px; background: #272B1C; font-family: Inter, sans-serif; } .ds-segment { border: 0; border-radius: 999px; background: transparent; color: #A6AA94; font: 500 13px/1 Inter, sans-serif; cursor: pointer; transition: background 150ms ease, color 150ms ease; } .ds-segment-active { background: #141414; color: #E9EBDB; } .ds-segment:focus-visible { outline: 2px solid rgba(233, 235, 219, 0.3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Wish Card Classic",
+      "kind": "card",
+      "description": "Public wish card on the wall and wish page. Theme changes colors only.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-card-kicker\">Open Wish</span><h3 class=\"ds-card-title\">For Lola</h3><p class=\"ds-card-body\">Maligayang Pasko, Lola. Miss na miss kita.</p><button class=\"ds-card-cta\">Open gift</button></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 2px solid #141414; border-radius: 8px; background: #FFF6E5; color: #141414; box-shadow: 4px 4px 0 #141414; font-family: Inter, sans-serif; } .ds-card-kicker { font-size: 11px; font-weight: 600; color: #E63946; text-transform: uppercase; letter-spacing: 0.04em; } .ds-card-title { margin: 0; font: 700 24px/1.15 Sora, sans-serif; letter-spacing: -0.025em; } .ds-card-body { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(20, 20, 20, 0.8); } .ds-card-cta { align-self: flex-start; height: 40px; padding: 0 16px; border: 2px solid #141414; border-radius: 999px; background: #E63946; color: #FFFFFF; font: 600 13px/1 Inter, sans-serif; cursor: pointer; box-shadow: 2px 2px 0 #141414; } .ds-card-cta:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Pasko Sticker Sheet",
+    "overview": "Neo-brutalism meets Christmas: flat colors, thick black borders, hard offset shadows, playful stickers. Bold and friendly, never corporate, glossy, or glassy. The product is a cut-paper Christmas sticker sheet pinned to a dark board: warm cream rooms for the story, dark olive rooms for making and browsing wishes, one loud red action per screen.",
+    "keyCharacteristics": ["flat fills, no blur", "2px ink borders", "hard offset shadows", "8px radius on rectangles", "Sora display with Inter body", "red as the only loud element"],
+    "rules": [
+      { "name": "The Contrast Rule", "body": "Ink on cream, gold, or pink for text; white on ink, red, or green (white/70 for secondary text on ink).", "section": "colors" },
+      { "name": "The Theme Safety Rule", "body": "Themes change card colors only, never layout or text contrast safety.", "section": "colors" },
+      { "name": "The No Blur Rule", "body": "No gradients as decoration, no blur or glassmorphism, no soft drop shadows.", "section": "elevation" }
+    ],
+    "dos": [
+      "use flat colors, hard shadows, sticker badges, generous spacing, big readable type.",
+      "keep visible focus rings and a minimum 44px tap target; form labels always visible, never placeholder-only.",
+      "respect prefers-reduced-motion: disable snowfall and reveal animations.",
+      "keep copy plain and English-only in v1, with no em dashes."
+    ],
+    "donts": [
+      "use gradients as decoration, blur or glassmorphism, soft drop shadows, purple-blue SaaS palettes, stock-photo hero images, or autoplay media.",
+      "change wish card layout or text colors per theme; only the card colors change."
+    ]
+  }
+}
