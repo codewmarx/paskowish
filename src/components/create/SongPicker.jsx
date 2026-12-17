@@ -85,7 +85,7 @@ export default function SongPicker({ value, onChange }) {
             </>
           ) : (
             <>
-              <Music2 className="size-4" aria-hidden="true" />
+              <Music2 className="size-3.5" aria-hidden="true" />
               Add song
             </>
           )}

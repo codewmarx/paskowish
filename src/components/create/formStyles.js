@@ -3,7 +3,7 @@ export const inputClass =
 export const textareaClass =
   "min-h-[72px] rounded-lg border-transparent bg-[#272B1C] text-[#E9EBDB] shadow-none placeholder:text-xs placeholder:text-[#A6AA94] focus-visible:border-[#E9EBDB]/40 focus-visible:ring-1 focus-visible:ring-[#E9EBDB]/40";
 export const rowButtonClass =
-  "relative -my-1 h-8 rounded-lg border-transparent bg-[#343829] px-3 text-xs font-normal text-[#E9EBDB] hover:bg-[#404634] hover:text-[#E9EBDB] after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']";
+  "relative -my-1 h-8 rounded-lg border-transparent bg-[#272B1C] px-3 text-xs font-normal text-[#E9EBDB] transition-colors hover:bg-[#2F341F] hover:text-[#E9EBDB] after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']";
 export const errorClass = "text-xs leading-snug text-[#FF9AA5]";
 export const mutedClass = "text-[#A6AA94]";
 export const labelClass = "text-[13px] font-semibold text-[#D8DCC4]";
