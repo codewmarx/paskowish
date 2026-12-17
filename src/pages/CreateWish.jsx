@@ -107,6 +107,8 @@ export default function CreateWish() {
         {!submitted && (
           <CardPreview
             wish={previewWish}
+            themeKey={form.themeKey}
+            onThemeChange={form.setThemeKey}
             className="hidden lg:sticky lg:top-6 lg:block lg:self-start lg:pt-28 xl:translate-x-16"
           />
         )}

@@ -187,9 +187,11 @@ export default function WishFields({ form }) {
 
         <SongPicker value={song} onChange={setSong} />
 
-        <FieldRowHeader label="Card theme">
-          <ThemePicker value={themeKey} onChange={setThemeKey} />
-        </FieldRowHeader>
+        <div className="lg:hidden">
+          <FieldRowHeader label="Card theme">
+            <ThemePicker value={themeKey} onChange={setThemeKey} />
+          </FieldRowHeader>
+        </div>
       </section>
     </div>
   );

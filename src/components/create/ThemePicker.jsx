@@ -114,7 +114,7 @@ export default function ThemePicker({ value, onChange }) {
             id={listboxId}
             role="listbox"
             aria-label="Themes"
-            className="max-h-[min(20rem,60dvh)] overflow-y-auto p-1.5"
+            className="p-1.5"
           >
             {filtered.length === 0 ? (
               <p className="px-2.5 py-3 text-[13px] text-[#A6AA94]">
