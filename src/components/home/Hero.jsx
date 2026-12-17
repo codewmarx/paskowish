@@ -34,6 +34,7 @@ export default function Hero() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Button
             size="lg"
+            nativeButton={false}
             className={`h-12 rounded-full bg-[#E63946] px-6 text-base font-bold text-white hover:bg-[#E63946] ${brutalBorder} ${brutalShadow} ${pressEffect}`}
             render={<Link to="/create" />}
           >
@@ -44,6 +45,7 @@ export default function Hero() {
           <Button
             variant="outline"
             size="lg"
+            nativeButton={false}
             className={`h-12 rounded-full bg-[#FFFBF0] px-6 text-base font-bold text-[#141414] hover:bg-[#FFFBF0] ${brutalBorder} ${brutalShadow} ${pressEffect}`}
             render={<Link to="/wall" />}
           >

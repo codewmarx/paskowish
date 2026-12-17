@@ -22,6 +22,7 @@ export default function CtaSection() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button
+              nativeButton={false}
               render={<Link to="/create" />}
               className="h-10 rounded-full border-2 border-white bg-white px-5 text-base font-bold text-[#141414] transition-transform hover:bg-white hover:text-[#141414] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
             >
@@ -29,6 +30,7 @@ export default function CtaSection() {
             </Button>
             <Button
               variant="outline"
+              nativeButton={false}
               render={<Link to="/wall" />}
               className="h-10 rounded-full border-2 border-white/40 bg-transparent px-5 text-base font-bold text-white hover:bg-transparent hover:text-white"
             >
