@@ -2,7 +2,7 @@ export const WISH_LIMITS = {
   recipient: 20,
   sender: 20,
   message: 150,
-  hint: 80,
+  hint: 20,
   items: 1,
   itemName: 80,
   itemLink: 300,

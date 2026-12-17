@@ -1,9 +1,13 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SubpageShell from "@/components/layout/SubpageShell";
 
 export default function Wall() {
+  useEffect(() => {
+    document.title = "Wall · PaskoWish";
+  }, []);
   return (
     <SubpageShell className="py-6">
       <div className="flex flex-1 flex-col justify-center py-12">
@@ -18,6 +22,7 @@ export default function Wall() {
           <div className="pt-4">
             <Button
               size="lg"
+              nativeButton={false}
               render={<Link to="/create" />}
               className="h-11 bg-[#E9EBDB] px-4 text-[#1E2115] hover:bg-[#E9EBDB]/90"
             >

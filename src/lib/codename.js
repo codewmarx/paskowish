@@ -103,7 +103,7 @@ export function generateCodename() {
 
   do {
     const name = pick(pick(BUCKETS));
-    const number = String(Math.round(Math.random() * 100)).padStart(2, "0");
+    const number = String(Math.floor(Math.random() * 100)).padStart(2, "0");
     codename = `${name} #${number}`;
   } while (codename === lastCodename);
 

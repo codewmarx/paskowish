@@ -1,20 +1,9 @@
-import { Link2, Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FieldError } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
 import { WISH_LIMITS } from "@/lib/wishValidation";
-import FieldCounter from "@/components/create/FieldCounter";
-import {
-  errorClass,
-  inputClass,
-  inputGroupClass,
-  rowButtonClass,
-} from "@/components/create/formStyles";
+import FieldRowHeader from "@/components/create/FieldRowHeader";
+import WishlistItemFields from "@/components/create/WishlistItemFields";
+import { rowButtonClass } from "@/components/create/formStyles";
 
 export default function WishlistEditor({ items, onChange, errors = {} }) {
   function updateItem(id, patch) {
@@ -35,11 +24,7 @@ export default function WishlistEditor({ items, onChange, errors = {} }) {
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[13px] font-medium">
-          Wishlist{" "}
-          <span className="font-normal text-[#A6AA94]">(optional)</span>
-        </p>
+      <FieldRowHeader label="Wishlist" optional>
         {items.length === 0 ? (
           <Button
             type="button"
@@ -56,94 +41,23 @@ export default function WishlistEditor({ items, onChange, errors = {} }) {
             type="button"
             variant="ghost"
             size="icon-sm"
-            className="-my-1 text-[#E9EBDB]/70 hover:bg-white/10 hover:text-[#E9EBDB]"
-            onClick={() => removeItem(items[0].id)}
+            className="relative -my-1 text-[#E9EBDB]/70 after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-white/10 hover:text-[#E9EBDB]"
+            onClick={() => removeItem(items.at(-1).id)}
             aria-label="Remove gift idea"
           >
             <Trash2 />
           </Button>
         )}
-      </div>
+      </FieldRowHeader>
 
-      {items.map((item) => {
-        const itemError = errors[item.id] ?? {};
-
-        return (
-          <div key={item.id} className="space-y-2">
-            <Input
-              className={inputClass}
-              id={`item-name-${item.id}`}
-              value={item.name}
-              onChange={(event) =>
-                updateItem(item.id, { name: event.target.value })
-              }
-              placeholder="Name"
-              aria-label="Gift idea name"
-              aria-invalid={Boolean(itemError.name)}
-              maxLength={WISH_LIMITS.itemName}
-            />
-            {itemError.name && (
-              <FieldError className={errorClass}>{itemError.name}</FieldError>
-            )}
-
-            <div className="grid gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:items-start">
-              <div className="space-y-2">
-                <InputGroup className={inputGroupClass}>
-                  <InputGroupAddon className="text-[#A6AA94]">
-                    <Link2 aria-hidden="true" />
-                  </InputGroupAddon>
-                  <InputGroupInput
-                    className="text-[#E9EBDB] placeholder:text-xs placeholder:text-[#A6AA94]/70"
-                    value={item.link}
-                    onChange={(event) =>
-                      updateItem(item.id, { link: event.target.value })
-                    }
-                    placeholder="Paste link"
-                    aria-label="Gift idea link"
-                    aria-invalid={Boolean(itemError.link)}
-                    inputMode="url"
-                    maxLength={WISH_LIMITS.itemLink}
-                  />
-                </InputGroup>
-                {itemError.link && (
-                  <FieldError className={errorClass}>
-                    {itemError.link}
-                  </FieldError>
-                )}
-              </div>
-
-              <div className="space-y-2">
-                <div className="relative">
-                  <Input
-                    className={`${inputClass} pr-16`}
-                    value={item.price}
-                    onChange={(event) =>
-                      updateItem(item.id, {
-                        price: event.target.value.replace(/\D/g, ""),
-                      })
-                    }
-                    placeholder="e.g. 500"
-                    aria-label="Gift idea price note"
-                    aria-invalid={Boolean(itemError.price)}
-                    inputMode="numeric"
-                    autoComplete="off"
-                    maxLength={WISH_LIMITS.itemPrice}
-                  />
-                  <FieldCounter
-                    value={item.price.length}
-                    max={WISH_LIMITS.itemPrice}
-                  />
-                </div>
-                {itemError.price && (
-                  <FieldError className={errorClass}>
-                    {itemError.price}
-                  </FieldError>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })}
+      {items.map((item) => (
+        <WishlistItemFields
+          key={item.id}
+          item={item}
+          errors={errors[item.id] ?? {}}
+          onUpdate={(patch) => updateItem(item.id, patch)}
+        />
+      ))}
     </div>
   );
 }

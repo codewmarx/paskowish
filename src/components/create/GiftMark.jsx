@@ -1,4 +1,4 @@
-export default function GiftMark() {
+export default function GiftMark({ className = "size-4" }) {
   return (
     <svg
       aria-hidden="true"
@@ -8,7 +8,7 @@ export default function GiftMark() {
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-4"
+      className={className}
     >
       <rect x="4" y="10" width="16" height="10" rx="1.5" />
       <path d="M12 10v10" />

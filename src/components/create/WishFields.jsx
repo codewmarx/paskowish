@@ -1,21 +1,14 @@
-import { Shuffle } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@/components/ui/field";
+import { FieldDescription } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import ThemePicker from "@/components/create/ThemePicker";
-import FieldCounter from "@/components/create/FieldCounter";
+import CodenamePanel from "@/components/create/CodenamePanel";
+import FieldRowHeader from "@/components/create/FieldRowHeader";
 import SongPicker from "@/components/create/SongPicker";
 import WishlistEditor from "@/components/create/WishlistEditor";
+import LimitedField from "@/components/create/LimitedField";
 import {
-  errorClass,
   inputClass,
-  labelClass,
   mutedClass,
   textareaClass,
 } from "@/components/create/formStyles";
@@ -45,13 +38,16 @@ export default function WishFields({ form }) {
   } = form;
 
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field className="gap-2">
-          <FieldLabel htmlFor="recipient" className={labelClass}>
-            To
-          </FieldLabel>
-          <div className="relative">
+        <LimitedField
+          id="recipient"
+          label="To"
+          required
+          counter={{ value: recipient.length, max: MAX.recipient }}
+          error={errors.recipient}
+        >
+          {({ describedby, invalid }) => (
             <Input
               className={`${inputClass} pr-14`}
               id="recipient"
@@ -63,21 +59,22 @@ export default function WishFields({ form }) {
               placeholder="e.g. Lola"
               maxLength={MAX.recipient}
               autoComplete="off"
-              aria-invalid={Boolean(errors.recipient)}
+              aria-required="true"
+              aria-invalid={invalid}
+              aria-describedby={describedby}
             />
-            <FieldCounter value={recipient.length} max={MAX.recipient} />
-          </div>
-          {errors.recipient && (
-            <FieldError className={errorClass}>{errors.recipient}</FieldError>
           )}
-        </Field>
+        </LimitedField>
 
         {mode === "open" ? (
-          <Field className="gap-2">
-            <FieldLabel htmlFor="sender" className={labelClass}>
-              From
-            </FieldLabel>
-            <div className="relative">
+          <LimitedField
+            id="sender"
+            label="From"
+            required
+            counter={{ value: sender.length, max: MAX.sender }}
+            error={errors.sender}
+          >
+            {({ describedby, invalid }) => (
               <Input
                 className={`${inputClass} pr-14`}
                 id="sender"
@@ -89,45 +86,32 @@ export default function WishFields({ form }) {
                 placeholder="Your name"
                 maxLength={MAX.sender}
                 autoComplete="name"
-                aria-invalid={Boolean(errors.sender)}
+                aria-required="true"
+                aria-invalid={invalid}
+                aria-describedby={describedby}
               />
-              <FieldCounter value={sender.length} max={MAX.sender} />
-            </div>
-            {errors.sender && (
-              <FieldError className={errorClass}>{errors.sender}</FieldError>
             )}
-          </Field>
+          </LimitedField>
         ) : (
-          <Field className="gap-2">
-            <p className="text-[11px] leading-5 text-[#A6AA94]">
-              Real name stays hidden
-            </p>
-            <div className="flex h-10 items-center justify-between gap-2 rounded-lg bg-[#272B1C] px-3">
-              <p className="truncate text-[13px] font-medium" title={codename}>
-                {codename}
-              </p>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                aria-label="Generate a new codename"
-                title="Generate a new codename"
-                className="h-9 shrink-0 px-2 text-xs text-[#E9EBDB]/80 hover:bg-white/10 hover:text-[#E9EBDB]"
-                onClick={regenerateCodename}
-              >
-                <Shuffle className="size-3.5" />
-                <span className="sm:hidden">New name</span>
-              </Button>
-            </div>
-          </Field>
+          <CodenamePanel codename={codename} onRegenerate={regenerateCodename} />
         )}
       </div>
 
-      <Field className="gap-2">
-        <FieldLabel htmlFor="message" className={labelClass}>
-          Message
-        </FieldLabel>
-        <div className="relative">
+      <LimitedField
+        id="message"
+        label="Message"
+        required
+        counter={{ value: message.length, max: MAX.message, align: "top" }}
+        error={errors.message}
+        help={
+          <FieldDescription
+            className={`hidden text-xs leading-snug sm:block ${mutedClass}`}
+          >
+            Press Ctrl+Enter to create.
+          </FieldDescription>
+        }
+      >
+        {({ describedby, invalid }) => (
           <Textarea
             id="message"
             value={message}
@@ -137,21 +121,37 @@ export default function WishFields({ form }) {
             }}
             placeholder="Write a short wish"
             maxLength={MAX.message}
-            aria-invalid={Boolean(errors.message)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+                event.preventDefault();
+                event.currentTarget.form?.requestSubmit();
+              }
+            }}
+            aria-required="true"
+            aria-invalid={invalid}
+            aria-describedby={describedby}
             className={`${textareaClass} pr-16`}
           />
-          <FieldCounter value={message.length} max={MAX.message} align="top" />
-        </div>
-        {errors.message && (
-          <FieldError className={errorClass}>{errors.message}</FieldError>
         )}
-      </Field>
+      </LimitedField>
 
-      <Field className="gap-2">
-        <FieldLabel htmlFor="hint" className={labelClass}>
-          Hint
-        </FieldLabel>
-        <div className="relative">
+      <LimitedField
+        id="hint"
+        label="Hint"
+        optional
+        counter={{ value: hint.length, max: MAX.hint }}
+        error={errors.hint}
+        helpId="hint-help"
+        help={
+          <FieldDescription
+            id="hint-help"
+            className={`text-xs leading-snug ${mutedClass}`}
+          >
+            Shown before the gift opens.
+          </FieldDescription>
+        }
+      >
+        {({ describedby, invalid }) => (
           <Input
             id="hint"
             value={hint}
@@ -161,32 +161,36 @@ export default function WishFields({ form }) {
             }}
             placeholder="e.g. a shared memory"
             maxLength={MAX.hint}
-            aria-invalid={Boolean(errors.hint)}
+            aria-invalid={invalid}
+            aria-describedby={describedby}
             className={`${inputClass} pr-14`}
           />
-          <FieldCounter value={hint.length} max={MAX.hint} />
-        </div>
-        {errors.hint ? (
-          <FieldError className={errorClass}>{errors.hint}</FieldError>
-        ) : (
-          <FieldDescription className={`text-xs leading-snug ${mutedClass}`}>
-            Shown before the gift opens.
-          </FieldDescription>
         )}
-      </Field>
+      </LimitedField>
 
-      <WishlistEditor
-        items={items}
-        onChange={handleItemsChange}
-        errors={errors.items ?? {}}
-      />
+      <section
+        aria-labelledby="optional-extras-heading"
+        className="flex flex-col gap-4 pt-4 sm:pt-1"
+      >
+        <h2
+          id="optional-extras-heading"
+          className="text-xs font-semibold tracking-[0.08em] text-[#A6AA94] uppercase"
+        >
+          Optional extras
+        </h2>
 
-      <SongPicker value={song} onChange={setSong} />
+        <WishlistEditor
+          items={items}
+          onChange={handleItemsChange}
+          errors={errors.items ?? {}}
+        />
 
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[13px] font-medium">Card theme</p>
-        <ThemePicker value={themeKey} onChange={setThemeKey} />
-      </div>
-    </>
+        <SongPicker value={song} onChange={setSong} />
+
+        <FieldRowHeader label="Card theme">
+          <ThemePicker value={themeKey} onChange={setThemeKey} />
+        </FieldRowHeader>
+      </section>
+    </div>
   );
 }

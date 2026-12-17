@@ -1,38 +1,31 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogBackdrop,
+  DialogClose,
   DialogPopup,
   DialogPortal,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { THEMES } from "@/lib/themes";
-import { rowButtonClass } from "@/components/create/formStyles";
-
-function ThemeSwatch({ theme }) {
-  return (
-    <span
-      className="inline-flex h-5 shrink-0 items-center gap-[3px] rounded-full border border-[#E9EBDB]/25 bg-[#1E2115] px-1.5"
-      aria-hidden="true"
-    >
-      {theme.swatches.map((color) => (
-        <span
-          key={color}
-          className="size-2.5 rounded-full ring-1 ring-[#E9EBDB]/15"
-          style={{ backgroundColor: color }}
-        />
-      ))}
-    </span>
-  );
-}
+import ThemeSwatch from "@/components/create/ThemeSwatch";
+import useListboxNavigation from "@/hooks/useListboxNavigation";
+import {
+  dialogCloseClass,
+  dialogSearchClass,
+  rowButtonClass,
+} from "@/components/create/formStyles";
 
 export default function ThemePicker({ value, onChange }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
   const listboxId = useId();
+  const searchRef = useRef(null);
+  const { activeIndex, setActiveIndex, handleKeyDown } =
+    useListboxNavigation();
 
   const current = THEMES.find((theme) => theme.key === value) ?? THEMES[0];
   const needle = query.trim().toLowerCase();
@@ -64,27 +57,6 @@ export default function ThemePicker({ value, onChange }) {
     setActiveIndex(0);
   }
 
-  function handleKeyDown(event) {
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setActiveIndex((index) =>
-        Math.min(index + 1, Math.max(filtered.length - 1, 0)),
-      );
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setActiveIndex((index) => Math.max(index - 1, 0));
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      setActiveIndex(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      setActiveIndex(Math.max(filtered.length - 1, 0));
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      if (activeTheme) selectTheme(activeTheme);
-    }
-  }
-
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger
@@ -104,26 +76,40 @@ export default function ThemePicker({ value, onChange }) {
 
       <DialogPortal>
         <DialogBackdrop />
-        <DialogPopup className="overflow-hidden p-0">
-          <DialogTitle className="sr-only">Card theme</DialogTitle>
-          <input
-            type="text"
-            role="combobox"
-            aria-label="Search themes"
-            aria-expanded="true"
-            aria-controls={listboxId}
-            aria-autocomplete="list"
-            aria-activedescendant={
-              activeTheme ? optionId(activeTheme) : undefined
-            }
-            autoComplete="off"
-            spellCheck={false}
-            value={query}
-            onChange={handleQueryChange}
-            onKeyDown={handleKeyDown}
-            placeholder="Search Theme..."
-            className="h-12 w-full border-0 border-b border-[#E9EBDB]/10 bg-transparent px-4 text-sm text-[#E9EBDB] outline-none placeholder:text-[#A6AA94]"
-          />
+        <DialogPopup initialFocus={searchRef} className="overflow-hidden p-0">
+          <div className="border-b border-[#E9EBDB]/10 transition-colors focus-within:border-[#E9EBDB]/40">
+            <div className="flex items-center justify-between pt-3 pr-2 pl-4">
+              <DialogTitle className="text-[13px] font-semibold text-[#E9EBDB]">
+                Card theme
+              </DialogTitle>
+              <DialogClose aria-label="Close" className={dialogCloseClass}>
+                <X className="size-4" aria-hidden="true" />
+              </DialogClose>
+            </div>
+            <input
+              ref={searchRef}
+              type="text"
+              role="combobox"
+              aria-label="Search themes"
+              aria-expanded="true"
+              aria-controls={listboxId}
+              aria-autocomplete="list"
+              aria-activedescendant={
+                activeTheme ? optionId(activeTheme) : undefined
+              }
+              autoComplete="off"
+              spellCheck={false}
+              value={query}
+              onChange={handleQueryChange}
+              onKeyDown={(event) =>
+                handleKeyDown(event, filtered.length, () => {
+                  if (activeTheme) selectTheme(activeTheme);
+                })
+              }
+              placeholder="Search themes"
+              className={dialogSearchClass}
+            />
+          </div>
           <div
             id={listboxId}
             role="listbox"
@@ -162,6 +148,11 @@ export default function ThemePicker({ value, onChange }) {
               })
             )}
           </div>
+          <p role="status" className="sr-only">
+            {filtered.length === 0
+              ? "No themes found."
+              : `${filtered.length} ${filtered.length === 1 ? "theme" : "themes"} available`}
+          </p>
         </DialogPopup>
       </DialogPortal>
     </Dialog>

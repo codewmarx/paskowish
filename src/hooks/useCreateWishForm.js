@@ -1,21 +1,92 @@
-import { useRef, useState } from "react";
-import { toast } from "@/components/ui/toast";
+import { useEffect, useRef, useState } from "react";
 import { generateCodename } from "@/lib/codename";
 import { validateWish } from "@/lib/wishValidation";
 
+const DRAFT_KEY = "paskowish.create.draft";
+
+function readDraft() {
+  try {
+    const raw = window.localStorage.getItem(DRAFT_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function clearDraft() {
+  try {
+    window.localStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // Storage unavailable; nothing to clear.
+  }
+}
+
 export default function useCreateWishForm() {
-  const [mode, setMode] = useState("open");
-  const [recipient, setRecipient] = useState("");
-  const [sender, setSender] = useState("");
-  const [codename, setCodename] = useState(() => generateCodename());
-  const [message, setMessage] = useState("");
-  const [hint, setHint] = useState("");
-  const [items, setItems] = useState([]);
-  const [song, setSong] = useState(null);
-  const [themeKey, setThemeKey] = useState("classic");
+  const [draft] = useState(readDraft);
+  const [draftRestored, setDraftRestored] = useState(() =>
+    Boolean(
+      draft &&
+        (draft.recipient ||
+          draft.sender ||
+          draft.message ||
+          draft.hint ||
+          draft.song ||
+          draft.items?.length),
+    ),
+  );
+  const [mode, setMode] = useState(draft?.mode ?? "open");
+  const [recipient, setRecipient] = useState(draft?.recipient ?? "");
+  const [sender, setSender] = useState(
+    draft?.mode === "secret" ? "" : (draft?.sender ?? ""),
+  );
+  const [codename, setCodename] = useState(
+    () => draft?.codename ?? generateCodename(),
+  );
+  const [message, setMessage] = useState(draft?.message ?? "");
+  const [hint, setHint] = useState(draft?.hint ?? "");
+  const [items, setItems] = useState(draft?.items ?? []);
+  const [song, setSong] = useState(draft?.song ?? null);
+  const [themeKey, setThemeKey] = useState(draft?.themeKey ?? "classic");
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(null);
   const formRef = useRef(null);
+
+  useEffect(() => {
+    if (submitted) return;
+    const timer = window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(
+          DRAFT_KEY,
+          JSON.stringify({
+            mode,
+            recipient,
+            sender: mode === "secret" ? "" : sender,
+            codename,
+            message,
+            hint,
+            items,
+            song,
+            themeKey,
+          }),
+        );
+      } catch {
+        // Storage unavailable; the form still works in memory.
+      }
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [
+    mode,
+    recipient,
+    sender,
+    codename,
+    message,
+    hint,
+    items,
+    song,
+    themeKey,
+    submitted,
+  ]);
 
   function handleModeChange(value) {
     setMode(value);
@@ -66,12 +137,35 @@ export default function useCreateWishForm() {
     setIsSubmitting(true);
     window.setTimeout(() => {
       setIsSubmitting(false);
-      toast.add({
-        title: "Preview only",
-        description: "Nothing was posted. The success screen comes next.",
-        type: "info",
-      });
+      clearDraft();
+      setSubmitted({ mode, codename, sender, recipient, message });
     }, 600);
+  }
+
+  function handleCreateAnother() {
+    clearDraft();
+    setSubmitted(null);
+    setRecipient("");
+    setSender("");
+    setMessage("");
+    setHint("");
+    setItems([]);
+    setSong(null);
+    setErrors({});
+    setCodename(generateCodename());
+  }
+
+  function discardDraft() {
+    clearDraft();
+    setDraftRestored(false);
+    setRecipient("");
+    setSender("");
+    setMessage("");
+    setHint("");
+    setItems([]);
+    setSong(null);
+    setErrors({});
+    setCodename(generateCodename());
   }
 
   return {
@@ -86,6 +180,8 @@ export default function useCreateWishForm() {
     themeKey,
     errors,
     isSubmitting,
+    submitted,
+    draftRestored,
     formRef,
     setRecipient,
     setSender,
@@ -98,5 +194,7 @@ export default function useCreateWishForm() {
     handleItemsChange,
     regenerateCodename,
     handleSubmit,
+    handleCreateAnother,
+    discardDraft,
   };
 }
