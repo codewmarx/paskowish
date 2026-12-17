@@ -79,7 +79,7 @@ export default function SongPicker({ value, onChange }) {
                 alt=""
                 className="h-5 w-8 shrink-0 rounded-[3px] object-cover"
               />
-              <span className="max-w-[9rem] truncate" title={value.title}>
+              <span className="max-w-36 truncate" title={value.title}>
                 {value.title}
               </span>
             </>

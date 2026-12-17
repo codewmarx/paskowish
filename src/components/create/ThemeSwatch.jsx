@@ -1,7 +1,7 @@
 export default function ThemeSwatch({ theme }) {
   return (
     <span
-      className="inline-flex h-5 shrink-0 items-center gap-[3px] rounded-full border border-[#E9EBDB]/25 bg-[#1E2115] px-1.5"
+      className="inline-flex h-5 shrink-0 items-center gap-0.75 rounded-full border border-[#E9EBDB]/25 bg-[#1E2115] px-1.5"
       aria-hidden="true"
     >
       {theme.swatches.map((color) => (

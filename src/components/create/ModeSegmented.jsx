@@ -5,7 +5,7 @@ function ModePill({ id, value, title, selected }) {
   return (
     <Label
       htmlFor={id}
-      className={`relative flex h-9 flex-1 cursor-pointer items-center justify-center rounded-full text-[13px] transition-colors after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#E9EBDB]/40 ${
+      className={`relative flex h-9 flex-1 cursor-pointer items-center justify-center rounded-full text-[13px] transition-colors after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] has-focus-visible:ring-2 has-focus-visible:ring-[#E9EBDB]/40 ${
         selected
           ? "bg-[#14160D] font-semibold text-[#D8DCC4]"
           : "font-medium text-[#A6AA94] hover:text-[#E9EBDB]"
