@@ -50,7 +50,7 @@ export default function CreateWish() {
         className={
           submitted
             ? ""
-            : "grid gap-8 lg:grid-cols-[minmax(0,36rem)_21rem] lg:justify-start lg:gap-x-16 lg:gap-y-0 xl:-ml-6 xl:grid-cols-[minmax(0,36rem)_22rem]"
+            : "flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,36rem)_21rem] lg:justify-start lg:gap-x-16 lg:gap-y-0 xl:-ml-6 xl:grid-cols-[minmax(0,36rem)_22rem]"
         }
       >
         <div className="relative flex min-h-10 items-center lg:col-start-1 lg:row-start-1 lg:flex-col lg:items-start lg:gap-0">
@@ -65,7 +65,7 @@ export default function CreateWish() {
             wish={previewWish}
             themeKey={form.themeKey}
             onThemeChange={form.setThemeKey}
-            className="max-lg:-mb-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-28 xl:translate-x-16"
+            className="max-lg:sticky max-lg:top-0 max-lg:z-20 max-lg:bg-[#1E2115] max-lg:py-2 max-lg:-mt-2 max-lg:-mb-6"
           />
         )}
 

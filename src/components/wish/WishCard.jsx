@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Gift, Link2, Play, Share2 } from "lucide-react";
 import { getTheme } from "@/lib/themes";
 import { formatPeso } from "@/lib/format";
@@ -5,7 +6,11 @@ import { formatPeso } from "@/lib/format";
 function formatCardDate(value) {
   const date = value ? new Date(value) : new Date();
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 
 const actionClass =
@@ -16,10 +21,13 @@ const labelClass =
 
 const lineClass = "flex items-baseline gap-2 text-[13px] leading-snug";
 
-const valueClass =
-  "font-display min-w-0 truncate font-bold tracking-[-0.01em]";
+const valueClass = "font-message min-w-0 truncate font-bold tracking-[-0.01em]";
 
-export default function WishCard({ wish, className = "" }) {
+export default function WishCard({
+  wish,
+  className = "",
+  messageScrollable = false,
+}) {
   const theme = getTheme(wish.themeKey);
   const recipient = wish.recipient?.trim() ?? "";
   const message = wish.message?.trim() ?? "";
@@ -31,6 +39,15 @@ export default function WishCard({ wish, className = "" }) {
   const from = isSecret
     ? (wish.codename?.trim() ?? "")
     : (wish.sender?.trim() ?? "");
+
+  const messageRef = useRef(null);
+  const messageCapped = messageScrollable && message.length >= 400;
+
+  useEffect(() => {
+    if (messageCapped && messageRef.current) {
+      messageRef.current.scrollTop = messageRef.current.scrollHeight;
+    }
+  }, [message, messageCapped]);
 
   return (
     <article
@@ -60,8 +77,8 @@ export default function WishCard({ wish, className = "" }) {
           </p>
         </div>
         <span
-          className={`shrink-0 rounded-full border-2 border-[#141414] px-2 py-0.5 text-[11px] leading-tight font-bold tracking-[0.04em] text-[#141414] ${
-            isSecret ? "bg-[#FFFBF0]" : "bg-white"
+          className={`shrink-0 rounded-full border-2 border-[#141414] px-2 py-0.5 text-[11px] leading-tight font-bold tracking-[0.04em] ${
+            isSecret ? "bg-[#141414] text-[#E9EBDB]" : "bg-white text-[#141414]"
           }`}
           aria-hidden="true"
         >
@@ -69,7 +86,16 @@ export default function WishCard({ wish, className = "" }) {
         </span>
       </div>
 
-      <p className="font-display mt-4 text-base leading-[1.5] font-semibold tracking-[-0.01em] text-pretty break-words text-[#141414]">
+      <p
+        ref={messageRef}
+        className={`font-message mt-4 font-normal text-pretty break-words text-[#141414] ${
+          message.length > 340
+            ? "text-[15px] leading-[1.5]"
+            : message.length > 180
+              ? "text-sm leading-[1.55]"
+              : "text-[16px] leading-[1.6]"
+        }${messageCapped ? " max-h-50 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}
+      >
         {message || (
           <span className="text-[#141414]/70">
             Your message will appear here.
@@ -131,14 +157,11 @@ export default function WishCard({ wish, className = "" }) {
         </div>
       )}
 
-      <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-        <span className="text-[11px] leading-snug text-[#141414]/70 tabular-nums">
+      <div className="relative mt-auto flex items-center justify-end pt-5">
+        <span className="absolute left-1/2 -translate-x-1/2 text-center text-[10px] leading-snug text-[#141414]/70 tabular-nums">
           {formatCardDate(wish.date)}
         </span>
-        <div className="flex shrink-0 gap-2" aria-hidden="true">
-          <span className={actionClass}>
-            <Link2 className="size-4" />
-          </span>
+        <div className="flex shrink-0" aria-hidden="true">
           <span className={actionClass}>
             <Share2 className="size-4" />
           </span>
