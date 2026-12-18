@@ -26,7 +26,7 @@ There is no Direct/private mode in v1. Every wish appears on the wall.
 ## Create form (common)
 
 - **To**: recipient name (required, max 20)
-- **Message**: required, 4 to 150 characters
+- **Message**: required, 4 to 1000 characters
 - **Hint/clue**: optional, max 20 characters, shown on the sealed card
 - **Wishlist item**: optional, one per wish; item name required (4 to 20 characters), price note optional, digits only (max 10 digits). Gift idea and price share one row from `sm` up.
 - **Theme**: one named card theme (see `DESIGN.md`)
