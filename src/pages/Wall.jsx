@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import HomeLink from "@/components/layout/HomeLink";
 import SubpageShell from "@/components/layout/SubpageShell";
 
 export default function Wall() {
@@ -10,6 +11,7 @@ export default function Wall() {
   }, []);
   return (
     <SubpageShell className="py-6">
+      <HomeLink />
       <div className="flex flex-1 flex-col justify-center py-12">
         <div className="space-y-4">
           <h1 className="text-2xl font-semibold tracking-tight">

@@ -54,7 +54,7 @@ export default function CreateWish() {
         }
       >
         <div className="relative flex min-h-10 items-center lg:col-start-1 lg:row-start-1 lg:flex-col lg:items-start lg:gap-0">
-          <HomeLink className="max-lg:absolute max-lg:top-1/2 max-lg:left-0 max-lg:-translate-y-1/2" />
+          <HomeLink className="max-lg:absolute max-lg:top-1/2 max-lg:left-0 max-lg:-mt-5" />
           <h1 className="font-display w-full text-center text-[clamp(1.125rem,6vw,1.5rem)] leading-[1.15] font-extrabold tracking-[-0.03em] lg:mt-6 lg:w-auto lg:text-left lg:text-2xl">
             Create a wish<span className="text-[#B9C27E]">.</span>
           </h1>
