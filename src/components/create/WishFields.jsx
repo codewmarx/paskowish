@@ -1,9 +1,7 @@
 import { FieldDescription } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import ThemePicker from "@/components/create/ThemePicker";
 import CodenamePanel from "@/components/create/CodenamePanel";
-import FieldRowHeader from "@/components/create/FieldRowHeader";
 import SongPicker from "@/components/create/SongPicker";
 import WishlistEditor from "@/components/create/WishlistEditor";
 import LimitedField from "@/components/create/LimitedField";
@@ -24,14 +22,12 @@ export default function WishFields({ form }) {
     hint,
     items,
     song,
-    themeKey,
     errors,
     setRecipient,
     setSender,
     setMessage,
     setHint,
     setSong,
-    setThemeKey,
     clearError,
     handleItemsChange,
     regenerateCodename,
@@ -40,37 +36,10 @@ export default function WishFields({ form }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <LimitedField
-          id="recipient"
-          label="To"
-          required
-          counter={{ value: recipient.length, max: MAX.recipient }}
-          error={errors.recipient}
-        >
-          {({ describedby, invalid }) => (
-            <Input
-              className={`${inputClass} pr-14`}
-              id="recipient"
-              value={recipient}
-              onChange={(event) => {
-                setRecipient(event.target.value);
-                clearError("recipient");
-              }}
-              placeholder="e.g. Lola"
-              maxLength={MAX.recipient}
-              autoComplete="off"
-              aria-required="true"
-              aria-invalid={invalid}
-              aria-describedby={describedby}
-            />
-          )}
-        </LimitedField>
-
         {mode === "open" ? (
           <LimitedField
             id="sender"
             label="From"
-            required
             counter={{ value: sender.length, max: MAX.sender }}
             error={errors.sender}
           >
@@ -95,12 +64,36 @@ export default function WishFields({ form }) {
         ) : (
           <CodenamePanel codename={codename} onRegenerate={regenerateCodename} />
         )}
+
+        <LimitedField
+          id="recipient"
+          label="To"
+          counter={{ value: recipient.length, max: MAX.recipient }}
+          error={errors.recipient}
+        >
+          {({ describedby, invalid }) => (
+            <Input
+              className={`${inputClass} pr-14`}
+              id="recipient"
+              value={recipient}
+              onChange={(event) => {
+                setRecipient(event.target.value);
+                clearError("recipient");
+              }}
+              placeholder="e.g. Lola"
+              maxLength={MAX.recipient}
+              autoComplete="off"
+              aria-required="true"
+              aria-invalid={invalid}
+              aria-describedby={describedby}
+            />
+          )}
+        </LimitedField>
       </div>
 
       <LimitedField
         id="message"
         label="Message"
-        required
         counter={{ value: message.length, max: MAX.message, align: "top" }}
         error={errors.message}
         help={
@@ -186,12 +179,6 @@ export default function WishFields({ form }) {
         />
 
         <SongPicker value={song} onChange={setSong} />
-
-        <div className="lg:hidden">
-          <FieldRowHeader label="Card theme">
-            <ThemePicker value={themeKey} onChange={setThemeKey} />
-          </FieldRowHeader>
-        </div>
       </section>
     </div>
   );

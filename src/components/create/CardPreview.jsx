@@ -11,18 +11,18 @@ export default function CardPreview({
   const headingId = useId();
 
   return (
-    <aside aria-labelledby={headingId} className={className}>
+    <aside aria-labelledby={headingId} className={`flex flex-col ${className}`}>
       <h2
         id={headingId}
-        className="text-[13px] font-semibold tracking-[0.08em] text-[#A6AA94]"
+        className="order-3 mt-2 text-right text-[11px] font-semibold tracking-[0.08em] text-[#E9EBDB]/55"
       >
         Card Preview
       </h2>
-      <div className="mt-3 flex items-center gap-3">
-        <p className="text-[13px] font-semibold text-[#D8DCC4]">Card theme</p>
+      <div className="order-1 flex items-center gap-2">
+        <p className="text-[13px] font-semibold text-[#C4C8B4]">Card theme</p>
         <ThemePicker value={themeKey} onChange={onThemeChange} />
       </div>
-      <div className="mt-4" aria-hidden="true">
+      <div className="order-2 mt-4" aria-hidden="true">
         <WishCard wish={wish} />
       </div>
     </aside>
