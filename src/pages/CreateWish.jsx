@@ -7,6 +7,7 @@ import ModeSegmented from "@/components/create/ModeSegmented";
 import WishFields from "@/components/create/WishFields";
 import WishSuccess from "@/components/create/WishSuccess";
 import SubpageShell from "@/components/layout/SubpageShell";
+import HomeLink from "@/components/layout/HomeLink";
 import useCreateWishForm from "@/hooks/useCreateWishForm";
 
 export default function CreateWish() {
@@ -15,7 +16,9 @@ export default function CreateWish() {
   useEffect(() => {
     document.title = "Create a wish · PaskoWish";
     if (window.matchMedia("(pointer: fine)").matches) {
-      document.getElementById("recipient")?.focus({ preventScroll: true });
+      document
+        .querySelector('form input:not([type="radio"])')
+        ?.focus({ preventScroll: true });
     }
   }, []);
 
@@ -47,14 +50,26 @@ export default function CreateWish() {
         className={
           submitted
             ? ""
-            : "grid gap-8 lg:grid-cols-[minmax(0,36rem)_21rem] lg:justify-start lg:gap-16 xl:-ml-6"
+            : "grid gap-8 lg:grid-cols-[minmax(0,36rem)_21rem] lg:justify-start lg:gap-x-16 lg:gap-y-0 xl:-ml-6 xl:grid-cols-[minmax(0,36rem)_22rem]"
         }
       >
-        <div className="min-w-0">
-          <h1 className="font-display mt-5 text-2xl leading-[1.15] font-extrabold tracking-[-0.03em] sm:mt-6">
+        <div className="relative flex min-h-10 items-center lg:col-start-1 lg:row-start-1 lg:flex-col lg:items-start lg:gap-0">
+          <HomeLink className="max-lg:absolute max-lg:top-1/2 max-lg:left-0 max-lg:-translate-y-1/2" />
+          <h1 className="font-display w-full text-center text-[clamp(1.125rem,6vw,1.5rem)] leading-[1.15] font-extrabold tracking-[-0.03em] lg:mt-6 lg:w-auto lg:text-left lg:text-2xl">
             Create a wish<span className="text-[#B9C27E]">.</span>
           </h1>
+        </div>
 
+        {!submitted && (
+          <CardPreview
+            wish={previewWish}
+            themeKey={form.themeKey}
+            onThemeChange={form.setThemeKey}
+            className="max-lg:-mb-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-28 xl:translate-x-16"
+          />
+        )}
+
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
           {submitted ? (
             <WishSuccess
               wish={submitted}
@@ -65,7 +80,7 @@ export default function CreateWish() {
               ref={formRef}
               noValidate
               onSubmit={handleSubmit}
-              className="mt-6 flex flex-col gap-4"
+              className="flex flex-col gap-4 lg:mt-6"
             >
               {draftRestored && (
                 <div className="flex items-center justify-between gap-3 rounded-lg bg-[#272B1C] px-3 py-2">
@@ -103,15 +118,6 @@ export default function CreateWish() {
             </form>
           )}
         </div>
-
-        {!submitted && (
-          <CardPreview
-            wish={previewWish}
-            themeKey={form.themeKey}
-            onThemeChange={form.setThemeKey}
-            className="hidden lg:sticky lg:top-6 lg:block lg:self-start lg:pt-28 xl:translate-x-16"
-          />
-        )}
       </div>
     </SubpageShell>
   );
