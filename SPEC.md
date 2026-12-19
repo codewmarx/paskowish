@@ -32,6 +32,7 @@ There is no Direct/private mode in v1. Every wish appears on the wall.
 - **Theme**: one named card theme (see `DESIGN.md`)
 - **Mode**: Open or Secret, chosen with segmented pills; Open is the default. No share toggle: copy and share are always available after posting.
 - **Card Preview**: desktop shows a live preview beside the form, mirroring theme, recipient, message, sender or codename, hint, wishlist item, and song. Hidden below `lg`; not interactive.
+- **First-visit notice**: once per browser session (`sessionStorage`), a short dialog explains the kindness rule, that long messages scroll inside the card preview, and that Secret mode shows only a codename. The draft-restored toast defers to it and appears on the next load.
 
 Secret mode adds a live codename preview with regenerate. Open mode adds the required From field (max 20).
 
