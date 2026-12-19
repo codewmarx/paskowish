@@ -18,7 +18,7 @@ const NOTICES = [
   {
     icon: ScrollText,
     title: "Long messages scroll",
-    body: "Scroll inside the card preview once your message gets long.",
+    body: "Scroll inside the card preview once your message gets long. Nothing is cut off.",
   },
   {
     icon: GlobeLock,

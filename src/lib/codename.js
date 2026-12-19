@@ -1,5 +1,5 @@
-// Secret mode codenames. Weighted buckets: Yearning 40%, English 20%,
-// Gen Z + Tagalog Christmas 40%. A name is drawn from one bucket only
+// Secret mode codenames. Weighted buckets: Yearning 40%, English 30%,
+// Gen Z + Tagalog Christmas 30%. A name is drawn from one bucket only
 // and is shown as-is.
 
 const TAGALOG = [
@@ -79,6 +79,11 @@ const GENZ = [
 ];
 
 const YEARNING = [
+  "Paradise",
+  "Swim",
+  "About You",
+  "Forgotten",
+  "Heaven and Back",
   "Baka Sakali",
   "Ikaw Pa Rin",
   "Balik Ka Na",
@@ -131,7 +136,6 @@ export function generateCodename() {
   return codename;
 }
 
-// Removes the legacy " #NN" suffix from codenames saved in older drafts.
 export function stripCodenameNumber(name) {
   return typeof name === "string" ? name.replace(/ #\d{2}$/, "") : name;
 }
