@@ -33,7 +33,7 @@ npm run lint     # oxlint src
 - Pages in `src/pages/`, shared components in `src/components/`, shadcn components in `src/components/ui/`.
 - Single Supabase client in `src/lib/supabaseClient.js`, initialized from `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 - Import alias `@` → `src/` (Vite alias + `jsconfig.json` paths, no `baseUrl`).
-- Store theme keys (`classic`, `candy`, `pine`, `gold`, `frost`, `slate`, `ube`, `cocoa`, `parol`, `cranberry`), never raw user-supplied colors.
+- Store theme keys (`classic`, `candy`, `pine`, `gold`, `frost`, `slate`, `ube`, `cocoa`, `parol`, `cranberry`, `blue`, `cornflower`), never raw user-supplied colors.
 - Keep changes small and scoped; prefer editing existing files over new abstractions.
 - UI copy in English only in v1.
 
