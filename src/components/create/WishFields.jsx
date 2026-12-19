@@ -52,7 +52,7 @@ export default function WishFields({ form }) {
                   setSender(event.target.value);
                   clearError("sender");
                 }}
-                placeholder="Your name"
+                placeholder="your name"
                 maxLength={MAX.sender}
                 autoComplete="name"
                 aria-required="true"
@@ -62,7 +62,10 @@ export default function WishFields({ form }) {
             )}
           </LimitedField>
         ) : (
-          <CodenamePanel codename={codename} onRegenerate={regenerateCodename} />
+          <CodenamePanel
+            codename={codename}
+            onRegenerate={regenerateCodename}
+          />
         )}
 
         <LimitedField
@@ -80,7 +83,7 @@ export default function WishFields({ form }) {
                 setRecipient(event.target.value);
                 clearError("recipient");
               }}
-              placeholder="e.g. Lola"
+              placeholder="e.g. someone special"
               maxLength={MAX.recipient}
               autoComplete="off"
               aria-required="true"
