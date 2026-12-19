@@ -23,7 +23,7 @@ function clearDraft() {
 
 export default function useCreateWishForm() {
   const [draft] = useState(readDraft);
-  const [draftRestored, setDraftRestored] = useState(() =>
+  const [draftRestored] = useState(() =>
     Boolean(
       draft &&
         (draft.recipient ||
@@ -155,19 +155,6 @@ export default function useCreateWishForm() {
     setCodename(generateCodename());
   }
 
-  function discardDraft() {
-    clearDraft();
-    setDraftRestored(false);
-    setRecipient("");
-    setSender("");
-    setMessage("");
-    setHint("");
-    setItems([]);
-    setSong(null);
-    setErrors({});
-    setCodename(generateCodename());
-  }
-
   return {
     mode,
     recipient,
@@ -195,6 +182,5 @@ export default function useCreateWishForm() {
     regenerateCodename,
     handleSubmit,
     handleCreateAnother,
-    discardDraft,
   };
 }

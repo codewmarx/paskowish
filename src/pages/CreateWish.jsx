@@ -9,9 +9,11 @@ import WishSuccess from "@/components/create/WishSuccess";
 import SubpageShell from "@/components/layout/SubpageShell";
 import HomeLink from "@/components/layout/HomeLink";
 import useCreateWishForm from "@/hooks/useCreateWishForm";
+import useDraftRestoredToast from "@/hooks/useDraftRestoredToast";
 
 export default function CreateWish() {
   const form = useCreateWishForm();
+  useDraftRestoredToast(form.draftRestored);
 
   useEffect(() => {
     document.title = "Create a wish · PaskoWish";
@@ -27,9 +29,7 @@ export default function CreateWish() {
     handleSubmit,
     isSubmitting,
     submitted,
-    draftRestored,
     handleCreateAnother,
-    discardDraft,
   } = form;
 
   const previewWish = {
@@ -82,20 +82,6 @@ export default function CreateWish() {
               onSubmit={handleSubmit}
               className="flex flex-col gap-4 lg:mt-6"
             >
-              {draftRestored && (
-                <div className="flex items-center justify-between gap-3 rounded-lg bg-[#272B1C] px-3 py-2">
-                  <p className="text-xs text-[#A6AA94]">Draft restored.</p>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={discardDraft}
-                    className="relative h-8 shrink-0 px-2 text-xs text-[#E9EBDB]/80 after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] hover:bg-white/10 hover:text-[#E9EBDB]"
-                  >
-                    Discard
-                  </Button>
-                </div>
-              )}
               <ModeSegmented
                 value={form.mode}
                 onChange={form.handleModeChange}
