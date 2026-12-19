@@ -2,27 +2,31 @@ import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import CardPreview from "@/components/create/CardPreview";
+import CreateNoticeDialog from "@/components/create/CreateNoticeDialog";
 import GiftMark from "@/components/create/GiftMark";
 import ModeSegmented from "@/components/create/ModeSegmented";
 import WishFields from "@/components/create/WishFields";
 import WishSuccess from "@/components/create/WishSuccess";
 import SubpageShell from "@/components/layout/SubpageShell";
 import HomeLink from "@/components/layout/HomeLink";
+import useCreateNotice from "@/hooks/useCreateNotice";
 import useCreateWishForm from "@/hooks/useCreateWishForm";
 import useDraftRestoredToast from "@/hooks/useDraftRestoredToast";
 
 export default function CreateWish() {
   const form = useCreateWishForm();
-  useDraftRestoredToast(form.draftRestored);
+  const notice = useCreateNotice();
+  useDraftRestoredToast(form.draftRestored, { enabled: !notice.open });
 
   useEffect(() => {
     document.title = "Create a wish · PaskoWish";
+    if (notice.open) return;
     if (window.matchMedia("(pointer: fine)").matches) {
       document
         .querySelector('form input:not([type="radio"])')
         ?.focus({ preventScroll: true });
     }
-  }, []);
+  }, [notice.open]);
 
   const {
     formRef,
@@ -45,7 +49,8 @@ export default function CreateWish() {
   };
 
   return (
-    <SubpageShell width={submitted ? "max-w-xl" : "max-w-5xl"}>
+    <>
+      <SubpageShell width={submitted ? "max-w-xl" : "max-w-5xl"}>
       <div
         className={
           submitted
@@ -106,5 +111,10 @@ export default function CreateWish() {
         </div>
       </div>
     </SubpageShell>
+      <CreateNoticeDialog
+        open={notice.open}
+        onOpenChange={notice.onOpenChange}
+      />
+    </>
   );
 }

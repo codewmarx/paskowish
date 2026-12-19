@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "@/components/ui/toast";
 import {
   hasShownDraftNotice,
@@ -7,9 +7,16 @@ import {
 
 // Announces a restored draft at most once per browser session.
 // Only this toast is gated; any other toast.add() call is untouched.
-export default function useDraftRestoredToast(restored) {
+// `enabled` is read once at mount, so closing the entry dialog does not
+// trigger the toast moments later; it shows on the next load instead.
+export default function useDraftRestoredToast(
+  restored,
+  { enabled = true } = {},
+) {
+  const [announce] = useState(() => restored && enabled);
+
   useEffect(() => {
-    if (!restored || hasShownDraftNotice()) return;
+    if (!announce || hasShownDraftNotice()) return;
 
     // Wait two frames so the sibling Toaster provider has subscribed.
     let inner;
@@ -28,5 +35,5 @@ export default function useDraftRestoredToast(restored) {
       window.cancelAnimationFrame(outer);
       window.cancelAnimationFrame(inner);
     };
-  }, [restored]);
+  }, [announce]);
 }
