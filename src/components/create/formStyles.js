@@ -1,7 +1,7 @@
 export const inputClass =
-  "h-10 rounded-lg border-transparent bg-[#272B1C] text-[#E9EBDB] shadow-none placeholder:text-xs placeholder:text-[#A6AA94] focus-visible:border-[#E9EBDB]/40 focus-visible:ring-1 focus-visible:ring-[#E9EBDB]/40";
+  "h-10 max-lg:scroll-mt-[28rem] rounded-lg border-transparent bg-[#272B1C] text-[#E9EBDB] shadow-none placeholder:text-xs placeholder:text-[#A6AA94] focus-visible:border-[#E9EBDB]/40 focus-visible:ring-1 focus-visible:ring-[#E9EBDB]/40";
 export const textareaClass =
-  "max-h-[320px] lg:max-h-[480px] min-h-[72px] resize-none overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-lg border-transparent bg-[#272B1C] text-[#E9EBDB] shadow-none placeholder:text-xs placeholder:text-[#A6AA94] focus-visible:border-[#E9EBDB]/40 focus-visible:ring-1 focus-visible:ring-[#E9EBDB]/40";
+  "max-h-[320px] lg:max-h-[480px] min-h-[72px] max-lg:scroll-mt-[28rem] resize-none overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-lg border-transparent bg-[#272B1C] text-[#E9EBDB] shadow-none placeholder:text-xs placeholder:text-[#A6AA94] focus-visible:border-[#E9EBDB]/40 focus-visible:ring-1 focus-visible:ring-[#E9EBDB]/40";
 export const rowButtonClass =
   "relative -my-1 h-8 rounded-lg border-transparent bg-[#272B1C] px-3 text-xs font-normal text-[#E9EBDB] transition-colors hover:bg-[#2F341F] hover:text-[#E9EBDB] after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']";
 export const errorClass = "text-xs leading-snug text-[#FF9AA5]";
