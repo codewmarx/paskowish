@@ -11,4 +11,4 @@ export const microLabelClass = "text-[11px] leading-none text-[#A6AA94]";
 export const dialogSearchClass =
   "h-10 w-full border-0 bg-transparent px-4 text-sm text-[#E9EBDB] outline-none placeholder:text-[#A6AA94]";
 export const dialogCloseClass =
-  "relative grid size-8 shrink-0 place-items-center rounded-md text-[#A6AA94] transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-white/10 hover:text-[#E9EBDB] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none";
+  "relative grid size-8 shrink-0 cursor-default place-items-center rounded-md text-[#A6AA94] transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-[#3A3F2C] hover:text-[#E9EBDB] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none";

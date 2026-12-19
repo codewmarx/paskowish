@@ -94,9 +94,9 @@ export default function SongPicker({ value, onChange }) {
         <DialogPortal>
           <DialogBackdrop />
           <DialogPopup initialFocus={searchRef} className="overflow-hidden p-0">
-            <div className="border-b border-[#E9EBDB]/10 transition-colors focus-within:border-[#E9EBDB]/40">
+            <div className="border-b border-[#E9EBDB]/10 transition-colors">
               <div className="flex items-center justify-between pt-3 pr-2 pl-4">
-                <DialogTitle className="text-[13px] font-semibold text-[#E9EBDB]">
+                <DialogTitle className="text-[14px] text-[#E9EBDB]">
                   Pick your music
                 </DialogTitle>
                 <DialogClose aria-label="Close" className={dialogCloseClass}>

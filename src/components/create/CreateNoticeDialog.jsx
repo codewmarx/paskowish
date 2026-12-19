@@ -13,7 +13,7 @@ const NOTICES = [
   {
     icon: HeartHandshake,
     title: "Keep wishes kind",
-    body: "Sexual or hateful language is prohibited in wishes.",
+    body: "Sexual or hateful language is prohibited here.",
   },
   {
     icon: ScrollText,
