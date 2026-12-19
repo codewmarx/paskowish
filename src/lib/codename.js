@@ -1,5 +1,6 @@
-// Secret mode codenames. Three standalone buckets: Tagalog, English, and Gen Z.
-// A name is drawn from one bucket only and always gets a two-digit number.
+// Secret mode codenames. Weighted buckets: Yearning 40%, English 20%,
+// Gen Z + Tagalog Christmas 40%. A name is drawn from one bucket only
+// and is shown as-is.
 
 const TAGALOG = [
   "Simbang Gabi",
@@ -29,14 +30,10 @@ const ENGLISH = [
 
 const GENZ = [
   "Sana All",
-  "Dasurv",
   "Delulu",
-  "Eme",
   "Charot",
   "G na G",
-  "Keribels",
   "Basta",
-  "Yarn",
   "Edi Wow",
   "Aura",
   "Rizz",
@@ -47,27 +44,18 @@ const GENZ = [
   "Vibe Check",
   "Situationship",
   "Soft Launch",
-  "NPC",
   "Keri Lang",
-  "Charing",
-  "Chos",
-  "Gigil",
-  "Kaloka",
   "Bahala Na",
   "Ganap",
-  "Chika",
   "Beshie",
   "Tara G",
   "Red Flag",
   "Green Flag",
-  "The Ick",
   "Ghosted",
   "Touch Grass",
   "Brain Rot",
   "Yapping",
   "Cooked",
-  "Receipts",
-  "Very Demure",
   "Lodi",
   "Astig",
   "Solid",
@@ -90,7 +78,32 @@ const GENZ = [
   "Locked In",
 ];
 
-const BUCKETS = [GENZ, ENGLISH, TAGALOG];
+const YEARNING = [
+  "Baka Sakali",
+  "Ikaw Pa Rin",
+  "Balik Ka Na",
+  "Uwi Ka Na",
+  "Di Ko Masabi",
+  "Alam Mo Na",
+  "Di Pa Tayo",
+  "Hanggang Sana",
+  "Seen Zone",
+  "Typing Na",
+  "Huling Mensahe",
+  "Hintayan",
+  "Bakit Ikaw Pa",
+  "Pasko Na Naman",
+  "What If I Call",
+  "Almost Us",
+  "Unsent",
+  "Last December",
+];
+
+const BUCKETS = [
+  { names: YEARNING, weight: 0.4 },
+  { names: ENGLISH, weight: 0.3 },
+  { names: [...GENZ, ...TAGALOG], weight: 0.3 },
+];
 
 let lastCodename = null;
 
@@ -98,15 +111,27 @@ function pick(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
+function pickBucket() {
+  let roll = Math.random();
+  for (const bucket of BUCKETS) {
+    if (roll < bucket.weight) return bucket.names;
+    roll -= bucket.weight;
+  }
+  return BUCKETS.at(-1).names;
+}
+
 export function generateCodename() {
   let codename;
 
   do {
-    const name = pick(pick(BUCKETS));
-    const number = String(Math.floor(Math.random() * 100)).padStart(2, "0");
-    codename = `${name} #${number}`;
+    codename = pick(pickBucket());
   } while (codename === lastCodename);
 
   lastCodename = codename;
   return codename;
+}
+
+// Removes the legacy " #NN" suffix from codenames saved in older drafts.
+export function stripCodenameNumber(name) {
+  return typeof name === "string" ? name.replace(/ #\d{2}$/, "") : name;
 }

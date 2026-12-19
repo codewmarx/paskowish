@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { generateCodename } from "@/lib/codename";
+import { generateCodename, stripCodenameNumber } from "@/lib/codename";
 import { validateWish } from "@/lib/wishValidation";
 
 const DRAFT_KEY = "paskowish.create.draft";
@@ -26,12 +26,12 @@ export default function useCreateWishForm() {
   const [draftRestored] = useState(() =>
     Boolean(
       draft &&
-        (draft.recipient ||
-          draft.sender ||
-          draft.message ||
-          draft.hint ||
-          draft.song ||
-          draft.items?.length),
+      (draft.recipient ||
+        draft.sender ||
+        draft.message ||
+        draft.hint ||
+        draft.song ||
+        draft.items?.length),
     ),
   );
   const [mode, setMode] = useState(draft?.mode ?? "open");
@@ -40,7 +40,7 @@ export default function useCreateWishForm() {
     draft?.mode === "secret" ? "" : (draft?.sender ?? ""),
   );
   const [codename, setCodename] = useState(
-    () => draft?.codename ?? generateCodename(),
+    () => stripCodenameNumber(draft?.codename) ?? generateCodename(),
   );
   const [message, setMessage] = useState(draft?.message ?? "");
   const [hint, setHint] = useState(draft?.hint ?? "");
@@ -132,8 +132,9 @@ export default function useCreateWishForm() {
       // card preview); focus() alone does not, so focus after scrolling.
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          const invalid =
-            formRef.current?.querySelector('[aria-invalid="true"]');
+          const invalid = formRef.current?.querySelector(
+            '[aria-invalid="true"]',
+          );
           if (invalid instanceof HTMLElement) {
             invalid.scrollIntoView({ block: "start" });
             invalid.focus({ preventScroll: true });
