@@ -46,7 +46,7 @@ export default function useCreateWishForm() {
   const [hint, setHint] = useState(draft?.hint ?? "");
   const [items, setItems] = useState(draft?.items ?? []);
   const [song, setSong] = useState(draft?.song ?? null);
-  const [themeKey, setThemeKey] = useState(draft?.themeKey ?? "classic");
+  const [themeKey, setThemeKey] = useState(draft?.themeKey ?? "blue");
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(null);

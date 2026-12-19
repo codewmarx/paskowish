@@ -52,8 +52,11 @@ export default function WishCard({
   return (
     <article
       data-impeccable-ignore="hard-offset-shadow"
-      className={`flex min-h-[18rem] w-full flex-col rounded-lg border-2 border-[#141414] p-5 text-[#141414] shadow-[4px_4px_0_#141414] ${className}`}
-      style={{ backgroundColor: theme.bg }}
+      className={`flex min-h-[18rem] w-full flex-col rounded-lg border border-[#141414] p-5 text-[#141414] ${className}`}
+      style={{
+        backgroundColor: theme.bg,
+        boxShadow: `5px 5px 0 ${theme.accent ?? "#141414"}`,
+      }}
     >
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">

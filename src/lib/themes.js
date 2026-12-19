@@ -1,18 +1,25 @@
 // Theme keys are stored in the database. Never store raw user colors.
 export const THEMES = [
   {
-    key: "classic",
-    label: "Classic",
-    bg: "#FFF6E5",
-    accent: "#E63946",
-    swatches: ["#FFF6E5", "#E63946", "#141414"],
+    key: "blue",
+    label: "Blue Lily",
+    bg: "#B8C8F0",
+    accent: "#4F6BC8",
+    swatches: ["#B8C8F0", "#4F6BC8", "#141414"],
+  },
+  {
+    key: "cornflower",
+    label: "Cornflower",
+    bg: "#D8E4F5",
+    accent: "#4A6AC9",
+    swatches: ["#D8E4F5", "#4A6AC9", "#141414"],
   },
   {
     key: "candy",
     label: "Candy",
     bg: "#FFD6DE",
-    accent: "#E63946",
-    swatches: ["#FFD6DE", "#E63946", "#141414"],
+    accent: "#FF8FA3",
+    swatches: ["#FFD6DE", "#FF8FA3", "#141414"],
   },
   {
     key: "pine",
@@ -25,7 +32,7 @@ export const THEMES = [
     key: "gold",
     label: "Gold",
     bg: "#FFE9A8",
-    accent: "#141414",
+    accent: "#FFC300",
     swatches: ["#FFE9A8", "#FFC300", "#141414"],
   },
   {
@@ -69,6 +76,13 @@ export const THEMES = [
     bg: "#F4D5D2",
     accent: "#932F35",
     swatches: ["#F4D5D2", "#932F35", "#141414"],
+  },
+  {
+    key: "classic",
+    label: "Classic",
+    bg: "#FFF6E5",
+    accent: "#C73E3A",
+    swatches: ["#FFF6E5", "#C73E3A ", "#141414"],
   },
 ];
 
