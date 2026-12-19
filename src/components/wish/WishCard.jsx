@@ -90,7 +90,7 @@ export default function WishCard({
         ref={messageRef}
         className={`font-message mt-4 font-normal text-pretty break-words text-[#141414] ${
           message.length > 340
-            ? "text-[15px] leading-[1.5]"
+            ? "text-[15px] leading-normal"
             : message.length > 180
               ? "text-sm leading-[1.55]"
               : "text-[16px] leading-[1.6]"
