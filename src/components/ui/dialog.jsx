@@ -36,7 +36,7 @@ function DialogPopup({ className, ...props }) {
       data-slot="dialog-popup"
       aria-modal="true"
       className={cn(
-        "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[#3A3F2C] bg-[#272B1C] text-[#E9EBDB] shadow-2xl outline-none transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0",
+        "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border border-[#3A3F2C] bg-[#272B1C] text-[#E9EBDB] shadow-2xl outline-none transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0",
         className,
       )}
       {...props}

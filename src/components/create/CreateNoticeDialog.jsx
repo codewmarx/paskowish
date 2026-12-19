@@ -32,7 +32,7 @@ export default function CreateNoticeDialog({ open, onOpenChange }) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogPortal>
         <DialogBackdrop />
-        <DialogPopup className="overflow-hidden rounded-2xl p-0">
+        <DialogPopup className="overflow-hidden rounded-xl p-0">
           <div className="px-5 pt-5 pb-5 sm:px-6 sm:pt-6 sm:pb-6">
             <DialogTitle className="text-base leading-snug font-semibold tracking-[-0.01em] text-[#E9EBDB]">
               Before you write
@@ -64,7 +64,7 @@ export default function CreateNoticeDialog({ open, onOpenChange }) {
             <Button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="h-10 rounded-[10px] bg-[#E9EBDB] px-5 text-[#1E2115] hover:bg-[#D8DCC4]"
+              className="h-10 rounded-lg bg-[#E9EBDB] px-5 text-[#1E2115] hover:bg-[#D8DCC4]"
             >
               Got it
             </Button>
