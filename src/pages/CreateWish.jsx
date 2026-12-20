@@ -55,7 +55,7 @@ export default function CreateWish() {
           className={
             submitted
               ? ""
-              : "flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,36rem)_21rem] lg:justify-start lg:gap-x-16 lg:gap-y-0 xl:-ml-6 xl:grid-cols-[minmax(0,36rem)_22rem]"
+              : "flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,36rem)_21rem] lg:justify-start lg:gap-x-16 lg:gap-y-0 xl:-ml-6 xl:grid-cols-[minmax(0,36rem)_24rem] xl:gap-x-8"
           }
         >
           <div className="relative flex min-h-10 items-center lg:col-start-1 lg:row-start-1 lg:flex-col lg:items-start lg:gap-0">

@@ -14,14 +14,15 @@ function formatCardDate(value) {
 }
 
 const actionClass =
-  "grid size-9 shrink-0 place-items-center rounded-lg border-2 border-[#141414] bg-[#FFFBF0] text-[#141414] shadow-[2px_2px_0_#141414]";
+  "grid size-9 shrink-0 place-items-center rounded-lg border-2 border-[#141414] bg-[#FFFBF0]/50 text-[#141414]/80 shadow-[2px_2px_0_#141414]";
 
 const labelClass =
   "w-10 shrink-0 text-[11px] font-semibold tracking-[0.04em] text-[#141414]/70";
 
 const lineClass = "flex items-baseline gap-2 text-[13px] leading-snug";
 
-const valueClass = "font-message min-w-0 truncate font-bold tracking-[-0.01em]";
+const valueClass =
+  "font-message min-w-0 truncate text-[13px] font-bold tracking-[-0.01em]";
 
 export default function WishCard({
   wish,
@@ -41,18 +42,19 @@ export default function WishCard({
     : (wish.sender?.trim() ?? "");
 
   const messageRef = useRef(null);
-  const messageCapped = messageScrollable && message.length >= 400;
 
   useEffect(() => {
-    if (messageCapped && messageRef.current) {
+    if (messageScrollable && messageRef.current) {
       messageRef.current.scrollTop = messageRef.current.scrollHeight;
     }
-  }, [message, messageCapped]);
+  }, [message, messageScrollable]);
 
   return (
     <article
       data-impeccable-ignore="hard-offset-shadow"
-      className={`flex min-h-[18rem] w-full flex-col rounded-lg border border-[#141414] p-5 text-[#141414] ${className}`}
+      className={`flex w-full flex-col rounded-lg border border-[#141414] p-5 text-[#141414] ${
+        messageScrollable ? "h-[22rem] lg:h-[26rem]" : "min-h-[18rem]"
+      } ${className}`}
       style={{
         backgroundColor: theme.bg,
         boxShadow: `5px 5px 0 ${theme.accent ?? "#141414"}`,
@@ -64,7 +66,7 @@ export default function WishCard({
             <span className={labelClass}>From:</span>
             <span className={valueClass}>
               {from || (
-                <span className="font-medium text-[#141414]/70">Your name</span>
+                <span className="font-medium text-[#141414]/80">Your name</span>
               )}
             </span>
           </p>
@@ -72,7 +74,7 @@ export default function WishCard({
             <span className={labelClass}>To:</span>
             <span className={valueClass}>
               {recipient || (
-                <span className="font-medium text-[#141414]/70">
+                <span className="font-medium text-[#141414]/80">
                   Someone special
                 </span>
               )}
@@ -81,8 +83,9 @@ export default function WishCard({
         </div>
         <span
           className={`shrink-0 rounded-full border-2 border-[#141414] px-2 py-0.5 text-[11px] leading-tight font-bold tracking-[0.04em] ${
-            isSecret ? "bg-[#141414] text-[#E9EBDB]" : "bg-white text-[#141414]"
+            isSecret ? "bg-[#141414] text-[#E9EBDB]" : ""
           }`}
+          style={isSecret ? undefined : { backgroundColor: theme.bg }}
           aria-hidden="true"
         >
           {isSecret ? "Secret" : "Open"}
@@ -91,13 +94,13 @@ export default function WishCard({
 
       <p
         ref={messageRef}
-        className={`font-message mt-4 font-normal text-pretty break-words text-[#141414] ${
+        className={`font-message mt-5 font-normal whitespace-pre-wrap text-pretty wrap-break-word text-justify text-[#141414] ${
           message.length > 340
             ? "text-[15px] leading-normal"
             : message.length > 180
               ? "text-sm leading-[1.55]"
               : "text-[16px] leading-[1.6]"
-        }${messageCapped ? " max-h-50 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}
+        }${messageScrollable ? " min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : ""}`}
       >
         {message || (
           <span className="text-[#141414]/70">
@@ -107,18 +110,20 @@ export default function WishCard({
       </p>
 
       {hint && (
-        <p className="mt-2 text-xs leading-snug break-words text-[#141414]/75">
+        <p className="mt-2 shrink-0 text-xs leading-snug break-words text-[#141414]/75">
           <span className="font-semibold">Hint:</span> {hint}
         </p>
       )}
 
       {(item || song) && (
-        <div className="mt-4 flex min-w-0 flex-col gap-3">
+        <div className="mt-4 flex min-w-0 shrink-0 flex-col gap-3">
           {item && (
-            <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[#141414]/30 bg-[#FFFBF0]/50 px-3 py-2">
-              <p className="flex min-w-0 items-center gap-1.5 text-[13px] leading-snug font-medium">
-                <Gift className="size-4 shrink-0" aria-hidden="true" />
-                <span className="min-w-0 truncate">{item.name}</span>
+            <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[#141414]/20 bg-[#FFFBF0]/40 px-3 py-2">
+              <p className="flex min-w-0 items-center gap-1.5">
+                <Gift className="size-3 shrink-0" aria-hidden="true" />
+                <span className="min-w-0 truncate text-[13px] leading-snug">
+                  {item.name}
+                </span>
                 {item.link && (
                   <Link2
                     className="size-3.5 shrink-0 text-[#141414]/70"
@@ -127,7 +132,7 @@ export default function WishCard({
                 )}
               </p>
               {price && (
-                <span className="shrink-0 text-[13px] leading-snug font-semibold tabular-nums">
+                <span className="shrink-0 text-[12px] leading-snug font-medium tabular-nums">
                   {formatPeso(price)}
                 </span>
               )}
@@ -160,7 +165,7 @@ export default function WishCard({
         </div>
       )}
 
-      <div className="relative mt-auto flex items-center justify-end pt-5">
+      <div className="relative mt-auto flex shrink-0 items-center justify-end pt-5">
         <span className="absolute left-1/2 -translate-x-1/2 text-center text-[10px] leading-snug text-[#141414]/70 tabular-nums">
           {formatCardDate(wish.date)}
         </span>
