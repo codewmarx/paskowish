@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { Gift, Link2, Play, Share2 } from "lucide-react";
+import { Gift, Link2, Share2 } from "lucide-react";
+import SongRow from "@/components/song/SongRow";
 import { getTheme } from "@/lib/themes";
 import { formatPeso } from "@/lib/format";
 
@@ -28,6 +29,7 @@ export default function WishCard({
   wish,
   className = "",
   messageScrollable = false,
+  showShare = true,
 }) {
   const theme = getTheme(wish.themeKey);
   const recipient = wish.recipient?.trim() ?? "";
@@ -40,6 +42,7 @@ export default function WishCard({
   const from = isSecret
     ? (wish.codename?.trim() ?? "")
     : (wish.sender?.trim() ?? "");
+  const date = formatCardDate(wish.date);
 
   const messageRef = useRef(null);
 
@@ -139,42 +142,26 @@ export default function WishCard({
             </div>
           )}
 
-          {song && (
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span className="grid h-9 w-14 shrink-0 place-items-center rounded-md bg-[#141414] text-[#FFFBF0]">
-                <Play className="size-4 fill-current" aria-hidden="true" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span
-                  className="block truncate text-[13px] leading-snug font-medium"
-                  title={song.title}
-                >
-                  {song.title}
-                </span>
-                {song.channel && (
-                  <span
-                    className="block truncate text-[11px] leading-snug text-[#141414]/70"
-                    title={song.channel}
-                  >
-                    {song.channel}
-                  </span>
-                )}
-              </span>
-            </div>
-          )}
+          {song && <SongRow song={song} />}
         </div>
       )}
 
-      <div className="relative mt-auto flex shrink-0 items-center justify-end pt-5">
-        <span className="absolute left-1/2 -translate-x-1/2 text-center text-[10px] leading-snug text-[#141414]/90 tabular-nums">
-          {formatCardDate(wish.date)}
-        </span>
-        <div className="flex shrink-0" aria-hidden="true">
-          <span className={actionClass}>
-            <Share2 className="size-4" />
+      {showShare ? (
+        <div className="relative mt-auto flex shrink-0 items-center justify-end pt-5">
+          <span className="absolute left-1/2 -translate-x-1/2 text-center text-[10px] leading-snug text-[#141414]/90 tabular-nums">
+            {date}
           </span>
+          <div className="flex shrink-0" aria-hidden="true">
+            <span className={actionClass}>
+              <Share2 className="size-4" />
+            </span>
+          </div>
         </div>
-      </div>
+      ) : (
+        <p className="mt-auto shrink-0 pt-3 text-center text-[10px] leading-snug text-[#141414]/90 tabular-nums">
+          {date}
+        </p>
+      )}
     </article>
   );
 }
