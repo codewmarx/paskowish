@@ -166,7 +166,7 @@ export default function WishCard({
       )}
 
       <div className="relative mt-auto flex shrink-0 items-center justify-end pt-5">
-        <span className="absolute left-1/2 -translate-x-1/2 text-center text-[10px] leading-snug text-[#141414]/70 tabular-nums">
+        <span className="absolute left-1/2 -translate-x-1/2 text-center text-[10px] leading-snug text-[#141414]/90 tabular-nums">
           {formatCardDate(wish.date)}
         </span>
         <div className="flex shrink-0" aria-hidden="true">
