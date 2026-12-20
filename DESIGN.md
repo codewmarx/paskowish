@@ -31,15 +31,15 @@ typography:
     lineHeight: 1.25
     letterSpacing: "-0.025em"
   body:
-    fontFamily: "Inter, sans-serif"
+    fontFamily: "Geist, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
   label:
-    fontFamily: "Inter, sans-serif"
+    fontFamily: "Geist, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 600
   meta:
-    fontFamily: "Inter, sans-serif"
+    fontFamily: "Geist, sans-serif"
     fontSize: "0.6875rem"
     fontWeight: 400
 ---
@@ -47,7 +47,7 @@ typography:
 # Design System: PaskoWish
 
 ## Overview
-**Creative North Star: "Pasko Sticker Sheet"** — Neo-brutalism meets Christmas: flat colors, thick black borders, hard offset shadows, playful stickers; bold and friendly, never corporate, glossy, or glassy. A cut-paper sticker sheet on a dark board: warm cream story rooms, dark olive make/browse rooms, one loud red action per screen. Key traits: flat fills, 2px ink borders, hard offset shadows, 10px radius, Sora + Inter, red as the only loud element.
+**Creative North Star: "Pasko Sticker Sheet"** — Neo-brutalism meets Christmas: flat colors, thick black borders, hard offset shadows, playful stickers; bold and friendly, never corporate, glossy, or glassy. A cut-paper sticker sheet on a dark board: warm cream story rooms, dark olive make/browse rooms, one loud red action per screen. Key traits: flat fills, 2px ink borders, hard offset shadows, 10px radius, Sora + Geist, red as the only loud element.
 
 ## Colors
 Warm paper and ink for story pages, dark olive for creating and browsing, Christmas red for the single primary action. Component tokens: `.impeccable/design.json`.
@@ -61,8 +61,8 @@ Warm paper and ink for story pages, dark olive for creating and browsing, Christ
 **The Contrast Rule.** Ink on cream, gold, or pink text; white on ink, red, or green (white/70 for secondary text on ink). **The Theme Safety Rule.** Twelve wish card themes live in `src/lib/themes.js` (keys `classic`, `candy`, `pine`, `gold`, `frost`, `slate`, `ube`, `cocoa`, `parol`, `cranberry`, `blue`, `cornflower`); every background stays light for ink text, and themes change colors only, never layout or contrast safety. The theme accent owns the card's hard offset shadow; the card border is 1px ink, and ink stays text and internal controls.
 
 ## Typography
-**Display font:** Sora (headings, numbers, logo), 700–800, `tracking-[-0.04em]`, `leading-[0.95]`. **Body font:** Inter (body, UI, user text), regular/medium. Sora and Courier Prime (card message and From/To values only) are the extra families in v1; headings extrabold, tight leading, uppercase kickers sparingly.
-- **Title**: Sora 24px extrabold on subpages, Olive Lime period. **Body**: Inter 14px typed text and submit label. **Label**: Inter 13px semibold in softened Olive Text `#D8DCC4`. **Meta**: Inter 11px muted counters/helpers; helpers 12px. **Card message**: Courier Prime 15px regular, leading 1.6, the hero tier on wish cards, stepping down to 14px/1.55 past 180 characters and 14px/1.5 past 340 so long messages stay bounded; on mobile the card preview sticks to the top while scrolling the form (theme row scrolls away); past 400 characters the message area caps at 200px and scrolls internally at every width (scrollbar hidden, latest text kept in view) so card height stays fixed; message limit is 1,000 characters. From/To values are Courier Prime bold, labels stay Inter muted, rows/meta stay 11–13px dense card metadata. **Copy rules**: English only in v1, plain words, no em dashes, in UI and docs.
+**Display font:** Sora (headings, numbers, logo), 700–800, `tracking-[-0.04em]`, `leading-[0.95]`. **Body font:** Geist (body, UI, user text), regular/medium. Sora and Courier Prime (card message and From/To values only) are the extra families in v1; headings extrabold, tight leading, uppercase kickers sparingly.
+- **Title**: Sora 24px extrabold on subpages, Olive Lime period. **Body**: Geist 14px typed text and submit label. **Label**: Geist 13px semibold in softened Olive Text `#D8DCC4`. **Meta**: Geist 11px muted counters/helpers; helpers 12px. **Card message**: Courier Prime 15px regular, leading 1.6, the hero tier on wish cards, stepping down to 14px/1.55 past 180 characters and 14px/1.5 past 340 so long messages stay bounded; on mobile the card preview sticks to the top while scrolling the form (theme row scrolls away); past 400 characters the message area caps at 200px and scrolls internally at every width (scrollbar hidden, latest text kept in view) so card height stays fixed; message limit is 1,000 characters. From/To values are Courier Prime bold, labels stay Geist muted, rows/meta stay 11–13px dense card metadata. **Copy rules**: English only in v1, plain words, no em dashes, in UI and docs.
 
 ## Layout
 - Home sections: shared `mx-auto w-full max-w-7xl px-4 sm:px-6`, width never varies per section (exception: Still Pasko inset `max-w-6xl`). Separate surfaces by color, never top borders: cream base, Blush Mist, Olive Night, ink anchors.

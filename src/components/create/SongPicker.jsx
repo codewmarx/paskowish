@@ -157,7 +157,7 @@ export default function SongPicker({ value, onChange }) {
                 <p className={messageClass}>
                   {search.isLink
                     ? "Press Enter to use this link."
-                    : "Paste a link or press Enter to search."}
+                    : "Hit the search button to search a song."}
                 </p>
               )}
 

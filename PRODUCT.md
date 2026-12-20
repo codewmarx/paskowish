@@ -34,7 +34,7 @@ Christmas season in the Philippines and among overseas Filipinos. Shared mostly 
 ## Brand Commitments
 
 - Friendly, playful, never corporate, glossy, or glassy. Filipino Christmas flavor in content: Simbang Gabi codenames, Still Pasko story.
-- Visual identity is defined in `DESIGN.md` (neo-brutalist Christmas, flat colors, hard offset shadows, Sora and Inter).
+- Visual identity is defined in `DESIGN.md` (neo-brutalist Christmas, flat colors, hard offset shadows, Sora and Geist).
 
 ## Evidence on Hand
 
