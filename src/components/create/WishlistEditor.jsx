@@ -7,7 +7,9 @@ import { rowButtonClass } from "@/components/create/formStyles";
 
 export default function WishlistEditor({ items, onChange, errors = {} }) {
   function updateItem(id, patch) {
-    onChange(items.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+    onChange(
+      items.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    );
   }
 
   function removeItem(id) {
