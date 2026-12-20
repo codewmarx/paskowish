@@ -24,9 +24,9 @@ export default function SongOption({ id, song, isActive, isSelected, onHover, on
         </span>
         <span
           className="block truncate text-xs text-[#A6AA94]"
-          title={song.channel}
+          title={song.artist}
         >
-          {song.channel}
+          {song.artist}
         </span>
       </span>
     </button>

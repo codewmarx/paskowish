@@ -1,18 +1,23 @@
 import { useRef, useState } from "react";
 import {
+  SONG_ERROR,
   SongSearchError,
-  parseYouTubeId,
+  isSongLink,
   resolveSongLink,
   searchSongs,
-} from "@/lib/youtube";
+} from "@/lib/songs";
 
 const ERROR_COPY = {
-  config: "Song search is unavailable. Paste a YouTube link instead.",
-  quota: "Search limit reached. Paste a YouTube link instead.",
-  session: "Search limit reached for this visit. Paste a link instead.",
-  network: "Could not reach YouTube. Try again.",
-  cooldown: "Wait a moment before searching again.",
-  request: "Something went wrong. Try again.",
+  [SONG_ERROR.CONFIG]:
+    "Search is unavailable. Paste a YouTube or Spotify track link.",
+  [SONG_ERROR.QUOTA]:
+    "Search limit reached. Paste a YouTube or Spotify track link.",
+  [SONG_ERROR.SESSION]:
+    "Search limit reached for this visit. Paste a link instead.",
+  [SONG_ERROR.NETWORK]: "Could not reach the music service. Try again.",
+  [SONG_ERROR.COOLDOWN]: "Wait a moment before searching again.",
+  [SONG_ERROR.INVALID_LINK]: "Use a YouTube video or Spotify track link.",
+  [SONG_ERROR.REQUEST]: "Something went wrong. Try again.",
 };
 
 export default function useSongSearch({ activeIndex, setActiveIndex, onSelect }) {
@@ -23,7 +28,7 @@ export default function useSongSearch({ activeIndex, setActiveIndex, onSelect })
   const requestRef = useRef(0);
 
   const isLoading = status === "loading";
-  const isLink = Boolean(parseYouTubeId(query));
+  const isLink = isSongLink(query);
   const activeSong = status === "results" ? results[activeIndex] : null;
   const statusText =
     status === "loading"
@@ -59,14 +64,19 @@ export default function useSongSearch({ activeIndex, setActiveIndex, onSelect })
     setErrorKind(null);
     setResults([]);
 
-    if (isLink) {
-      const song = await resolveSongLink(trimmed);
-      if (requestId !== requestRef.current) return;
-      onSelect(song);
-      return;
-    }
-
     try {
+      if (isLink) {
+        const song = await resolveSongLink(trimmed);
+        if (requestId !== requestRef.current) return;
+        if (!song) {
+          setErrorKind(SONG_ERROR.INVALID_LINK);
+          setStatus("error");
+          return;
+        }
+        onSelect(song);
+        return;
+      }
+
       const found = await searchSongs(trimmed);
       if (requestId !== requestRef.current) return;
       setResults(found);
@@ -74,7 +84,9 @@ export default function useSongSearch({ activeIndex, setActiveIndex, onSelect })
       setStatus(found.length > 0 ? "results" : "empty");
     } catch (error) {
       if (requestId !== requestRef.current) return;
-      setErrorKind(error instanceof SongSearchError ? error.kind : "request");
+      setErrorKind(
+        error instanceof SongSearchError ? error.kind : SONG_ERROR.REQUEST,
+      );
       setStatus("error");
     }
   }

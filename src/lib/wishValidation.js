@@ -1,3 +1,5 @@
+import { isValidSong } from "@/lib/songs";
+
 export const WISH_LIMITS = {
   recipient: 20,
   sender: 20,
@@ -9,7 +11,15 @@ export const WISH_LIMITS = {
   textMin: 4,
 };
 
-export function validateWish({ mode, recipient, sender, message, hint, items }) {
+export function validateWish({
+  mode,
+  recipient,
+  sender,
+  message,
+  hint,
+  items,
+  song,
+}) {
   const errors = {};
 
   if (!recipient.trim()) {
@@ -61,6 +71,10 @@ export function validateWish({ mode, recipient, sender, message, hint, items }) 
 
   if (Object.keys(itemErrors).length > 0) {
     errors.items = itemErrors;
+  }
+
+  if (song && !isValidSong(song)) {
+    errors.song = "Pick the song again from the list.";
   }
 
   return errors;

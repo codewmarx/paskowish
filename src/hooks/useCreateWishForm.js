@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { generateCodename, stripCodenameNumber } from "@/lib/codename";
 import { validateWish } from "@/lib/wishValidation";
+import { normalizeSong } from "@/lib/songs";
 
 const DRAFT_KEY = "paskowish.create.draft";
 
@@ -23,6 +24,7 @@ function clearDraft() {
 
 export default function useCreateWishForm() {
   const [draft] = useState(readDraft);
+  const [draftSong] = useState(() => normalizeSong(draft?.song));
   const [draftRestored] = useState(() =>
     Boolean(
       draft &&
@@ -30,7 +32,7 @@ export default function useCreateWishForm() {
         draft.sender ||
         draft.message ||
         draft.hint ||
-        draft.song ||
+        draftSong ||
         draft.items?.length),
     ),
   );
@@ -45,7 +47,7 @@ export default function useCreateWishForm() {
   const [message, setMessage] = useState(draft?.message ?? "");
   const [hint, setHint] = useState(draft?.hint ?? "");
   const [items, setItems] = useState(draft?.items ?? []);
-  const [song, setSong] = useState(draft?.song ?? null);
+  const [song, setSongState] = useState(draftSong);
   const [themeKey, setThemeKey] = useState(draft?.themeKey ?? "blue");
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -109,6 +111,10 @@ export default function useCreateWishForm() {
     );
   }
 
+  function setSong(value) {
+    setSongState(value ? normalizeSong(value) : null);
+  }
+
   function regenerateCodename() {
     setCodename(generateCodename());
   }
@@ -123,6 +129,7 @@ export default function useCreateWishForm() {
       message,
       hint,
       items,
+      song,
     });
     setErrors(nextErrors);
 
@@ -148,7 +155,7 @@ export default function useCreateWishForm() {
     window.setTimeout(() => {
       setIsSubmitting(false);
       clearDraft();
-      setSubmitted({ mode, codename, sender, recipient, message });
+      setSubmitted({ mode, codename, sender, recipient, message, song });
     }, 600);
   }
 
