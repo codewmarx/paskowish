@@ -10,7 +10,7 @@ The sharing loop: create a wish → send or post it → recipient opens it → r
 ### Secret Wish
 
 - Real sender name is not asked for and not stored (`sender_name` is null).
-- Displayed under an auto-generated codename (e.g. `Simbang Gabi #07`) on the wall and wish page.
+- Displayed under an auto-generated codename (e.g. `Simbang Gabi`) on the wall and wish page.
 - Always shown on the public wall.
 - Share-link button is controlled by an optional toggle, default off. If on, copy-link appears.
 - Honest wording: "Your name won't be displayed" — never promise total untraceability.
@@ -29,6 +29,7 @@ There is no Direct/private mode in v1. Every wish appears on the wall.
 - **Message**: required, 4 to 1000 characters
 - **Hint/clue**: optional, max 20 characters, shown on the sealed card
 - **Wishlist item**: optional, one per wish; item name required (4 to 20 characters), price note optional, digits only (max 10 digits). Gift idea and price share one row from `sm` up.
+- **Song (optional)**: one song per wish, YouTube by search or link paste, Spotify by pasting a track link; stored as provider and ID only. No autoplay, playlists, or multiple songs.
 - **Theme**: one named card theme (see `DESIGN.md`)
 - **Mode**: Open or Secret, chosen with segmented pills; Open is the default. No share toggle: copy and share are always available after posting.
 - **Card Preview**: desktop shows a live preview beside the form, mirroring theme, recipient, message, sender or codename, hint, wishlist item, and song. Hidden below `lg`; not interactive.
@@ -41,7 +42,7 @@ Secret mode adds a live codename preview with regenerate. Open mode adds the req
 1. **Create** at `/create` → success screen.
    - Secret: confirms posting to the wall under the codename; copy and share controls always available.
    - Open: shows share buttons and notes the wish is also on the wall.
-2. **Open a wish** at `/w/:slug`: card starts sealed; tap/click to reveal message and wishlist.
+2. **Open a wish** at `/w/:slug`: card starts sealed; tap/click to reveal message, wishlist, and song (click-to-play embed, no autoplay).
 3. **Browse the wall**: newest public wishes first, searchable by recipient name.
 4. **Surprise Me**: button on the wall opens a random public wish.
 5. **Countdown**: homepage shows time remaining until Dec 25.
@@ -61,6 +62,7 @@ Hero → Still Pasko story → How It Works → "Say It Out Loud. Or Keep It Sec
 - Sealed gift reveal on wall cards and wish pages
 - Public wall with recipient-name search
 - Optional wishlist item, copy-link and native share always available
+- Optional song (YouTube search or link paste, Spotify track link paste); wish page plays it on click, wall shows a badge only
 - Christmas countdown and Surprise Me
 - Homepage audience section ("Say It Out Loud. Or Keep It Secret.") and dark FAQ section
 
@@ -70,6 +72,7 @@ Hero → Still Pasko story → How It Works → "Say It Out Loud. Or Keep It Sec
 - Image uploads, comments, likes/reactions, payments
 - Private/link-only wishes
 - Guaranteed anonymity beyond hiding the sender name
+- Multiple songs, playlists, autoplay, or Spotify search
 
 ## Acceptance criteria
 

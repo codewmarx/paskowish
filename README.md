@@ -8,7 +8,7 @@ Create and share a Christmas message and optional wishlist by link, and browse a
 
 - **Secret Wish** — your real name is never asked for or stored; your wish appears on the wall under a random codename.
 - **Open Wish** — your name appears with your wish, and share/copy-link buttons are always shown.
-- Wishes open as sealed cards. An optional wishlist item can be attached to any wish.
+- Wishes open as sealed cards. An optional wishlist item and optional song can be attached; songs come from YouTube search or pasted YouTube/Spotify track links.
 
 ## Tech stack
 
@@ -41,6 +41,7 @@ npm run dev
 | --- | --- | --- |
 | `VITE_SUPABASE_URL` | Yes (when data layer lands) | Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Yes (when data layer lands) | Anon/public key only — never the service_role key |
+| `VITE_YOUTUBE_API_KEY` | No (search falls back to paste-a-link) | Public in the bundle; restrict by HTTP referrer and to YouTube Data API v3 |
 
 `.env.local` is git-ignored; never commit real values.
 
@@ -48,9 +49,9 @@ npm run dev
 
 ```text
 src/pages/       Route pages (Home, CreateWish, WishPage, Wall)
-src/components/  home/ sections, layout/ chrome, create/ form, ui/ shadcn
-src/hooks/       Form state (useCreateWishForm)
-src/lib/         Supabase client, style constants, validation, helpers
+src/components/  home/ sections, layout/ chrome, create/ form, song/ card rows, ui/ shadcn
+src/hooks/       Form state (useCreateWishForm), song search (useSongSearch)
+src/lib/         Supabase client, style constants, validation, helpers, songs/ public layer, youtube/ and spotify/ providers
 ```
 
 See `SPEC.md` (product), `ARCHITECTURE.md` (technical), and `DESIGN.md` (visual) for the full plan.
