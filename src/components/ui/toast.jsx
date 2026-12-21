@@ -67,7 +67,7 @@ function ToastContent({ className, ...props }) {
     <ToastPrimitive.Content
       data-slot="toast-content"
       className={cn(
-        "flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 data-expanded:opacity-100",
+        "flex h-full items-center gap-[clamp(0.5rem,calc(-0.23rem_+_3.64vw),0.75rem)] overflow-hidden p-[clamp(0.75rem,calc(0.02rem_+_3.64vw),1rem)] transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] [-webkit-text-size-adjust:100%] data-behind:opacity-0 data-expanded:opacity-100",
         className,
       )}
       {...props}
@@ -79,7 +79,10 @@ function ToastTitle({ className, ...props }) {
   return (
     <ToastPrimitive.Title
       data-slot="toast-title"
-      className={cn("text-sm font-medium", className)}
+      className={cn(
+        "text-[clamp(0.75rem,calc(0.39rem_+_1.82vw),0.875rem)] font-medium",
+        className,
+      )}
       {...props}
     />
   );
@@ -89,7 +92,10 @@ function ToastDescription({ className, ...props }) {
   return (
     <ToastPrimitive.Description
       data-slot="toast-description"
-      className={cn("text-sm text-[#A6AA94]", className)}
+      className={cn(
+        "text-[clamp(0.6875rem,calc(0.32rem_+_1.82vw),0.8125rem)] text-[#A6AA94]",
+        className,
+      )}
       {...props}
     />
   );
@@ -162,7 +168,7 @@ function ToastIcon({ type }) {
   return (
     <span
       data-slot="toast-icon"
-      className="shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+      className="shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-[clamp(0.75rem,calc(0.39rem_+_1.82vw),1rem)]"
     >
       {icon}
     </span>
