@@ -29,7 +29,7 @@ const NOTICES = [
 
 export default function CreateNoticeDialog({ open, onOpenChange }) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChange} disablePointerDismissal>
       <DialogPortal>
         <DialogBackdrop />
         <DialogPopup className="overflow-hidden rounded-xl p-0">

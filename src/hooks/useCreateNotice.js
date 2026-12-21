@@ -9,7 +9,11 @@ import {
 export default function useCreateNotice() {
   const [open, setOpen] = useState(() => !hasSeenCreateNotice());
 
-  function handleOpenChange(nextOpen) {
+  // Only the Got it button dismisses: it calls this with no event details.
+  // Dialog-internal closes (Esc, outside press, focus-out) carry a reason
+  // and are ignored, so the notice stays until explicitly confirmed.
+  function handleOpenChange(nextOpen, eventDetails) {
+    if (!nextOpen && eventDetails?.reason) return;
     setOpen(nextOpen);
     if (!nextOpen) markCreateNoticeSeen();
   }
