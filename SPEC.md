@@ -29,7 +29,7 @@ There is no Direct/private mode in v1. Every wish appears on the wall.
 - **Message**: required, 4 to 1000 characters
 - **Hint/clue**: optional, max 20 characters, shown on the sealed card
 - **Wishlist item**: optional, one per wish; item name required (4 to 20 characters), price note optional, digits only (max 10 digits). Gift idea and price share one row from `sm` up.
-- **Song (optional)**: one song per wish, YouTube by search or link paste, Spotify by pasting a track link; stored as provider and ID only. No autoplay, playlists, or multiple songs.
+- **Song (optional)**: one song per wish, YouTube by search or link paste, Spotify by pasting a track link; stored as provider and ID only. YouTube search results preview on click inside the picker through the official embed, one at a time. No autoplay, playlists, or multiple songs.
 - **Theme**: one named card theme (see `DESIGN.md`)
 - **Mode**: Open or Secret, chosen with segmented pills; Open is the default. No share toggle: copy and share are always available after posting.
 - **Card Preview**: desktop shows a live preview beside the form, mirroring theme, recipient, message, sender or codename, hint, wishlist item, and song. Hidden below `lg`; not interactive.

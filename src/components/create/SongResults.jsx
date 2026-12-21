@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import SongOption from "@/components/create/SongOption";
 import { SONG_ERROR, getSongKey } from "@/lib/songs";
 
@@ -13,6 +13,21 @@ export default function SongResults({
   onSelectSong,
 }) {
   const listRef = useRef(null);
+  const [preview, setPreview] = useState(null);
+  // Tie the open preview to this exact result list so a new query or a fresh
+  // search closes it without an extra reset effect.
+  const previewKey =
+    preview && preview.results === search.results ? preview.songKey : null;
+
+  function togglePreview(song, index) {
+    const songKey = getSongKey(song);
+    nav.setActiveIndex(index);
+    setPreview((current) =>
+      current?.results === search.results && current.songKey === songKey
+        ? null
+        : { results: search.results, songKey },
+    );
+  }
 
   useEffect(() => {
     if (search.status !== "results" || !search.activeSong) return;
@@ -28,7 +43,7 @@ export default function SongResults({
     } else if (activeRect.bottom > listRect.bottom) {
       list.scrollTop += activeRect.bottom - listRect.bottom;
     }
-  }, [nav.activeIndex, optionId, search.activeSong, search.status]);
+  }, [nav.activeIndex, optionId, previewKey, search.activeSong, search.status]);
 
   return (
     <>
@@ -72,17 +87,22 @@ export default function SongResults({
         )}
 
         {search.status === "results" &&
-          search.results.map((song, index) => (
-            <SongOption
-              key={getSongKey(song)}
-              id={optionId(song)}
-              song={song}
-              isActive={index === nav.activeIndex}
-              isSelected={getSongKey(song) === getSongKey(value)}
-              onHover={() => nav.setActiveIndex(index)}
-              onSelect={() => onSelectSong(song)}
-            />
-          ))}
+          search.results.map((song, index) => {
+            const songKey = getSongKey(song);
+            return (
+              <SongOption
+                key={songKey}
+                id={optionId(song)}
+                song={song}
+                isActive={index === nav.activeIndex}
+                isSelected={songKey === getSongKey(value)}
+                isPreviewing={songKey === previewKey}
+                onHover={() => nav.setActiveIndex(index)}
+                onSelect={() => onSelectSong(song)}
+                onTogglePreview={() => togglePreview(song, index)}
+              />
+            );
+          })}
       </div>
 
       <p role="status" className="sr-only">
