@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -94,7 +94,7 @@ export default function SongPicker({ value, onChange }) {
 
           <DialogPortal>
             <DialogBackdrop />
-            <DialogPopup initialFocus={searchRef} className="overflow-hidden p-0">
+            <DialogPopup initialFocus={searchRef} className="max-w-lg overflow-hidden p-0">
               <div className="border-b border-[#E9EBDB]/10 transition-colors">
                 <div className="flex items-center justify-between pt-3.5 pr-2 pl-4">
                   <DialogTitle className="text-[14px] font-semibold tracking-[-0.01em] text-[#E9EBDB]">
@@ -128,15 +128,17 @@ export default function SongPicker({ value, onChange }) {
           </DialogPortal>
         </Dialog>
         {value && (
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon-sm"
             onClick={removeSong}
             aria-label="Remove song"
             title="Remove song"
-            className="relative grid size-8 shrink-0 place-items-center rounded-md text-[#A6AA94] transition-colors after:absolute after:-inset-1.5 after:content-[''] hover:bg-[#272B1C] hover:text-[#FF9AA5] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none"
+            className="relative -my-1 text-[#E9EBDB]/70 after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-white/10 hover:text-[#E9EBDB]"
           >
-            <X className="size-4" aria-hidden="true" />
-          </button>
+            <Trash2 aria-hidden="true" />
+          </Button>
         )}
       </div>
     </FieldRowHeader>

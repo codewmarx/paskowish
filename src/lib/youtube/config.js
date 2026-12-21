@@ -15,7 +15,7 @@ export const YOUTUBE_SEARCH_PARAMS = {
   type: "video",
   videoCategoryId: "10",
   videoEmbeddable: "true",
-  maxResults: "5",
+  maxResults: "15",
   safeSearch: "moderate",
   regionCode: "PH",
 };
@@ -24,10 +24,10 @@ export const YOUTUBE_LIMITS = {
   cooldownMs: 2000,
   sessionLimit: 20,
   timeoutMs: 10000,
-  cacheSize: 10,
+  cacheSize: 20,
 };
 
 export const YOUTUBE_STORAGE_KEYS = {
-  cache: "paskowish.songSearchCache",
+  cache: "paskowish.songSearchCache.v2",
   count: "paskowish.songSearchCount",
 };

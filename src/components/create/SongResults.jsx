@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import SongOption from "@/components/create/SongOption";
 import { SONG_ERROR, getSongKey } from "@/lib/songs";
 
@@ -11,18 +12,45 @@ export default function SongResults({
   optionId,
   onSelectSong,
 }) {
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    if (search.status !== "results" || !search.activeSong) return;
+
+    const list = listRef.current;
+    const active = document.getElementById(optionId(search.activeSong));
+    if (!list || !active) return;
+
+    const listRect = list.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    if (activeRect.top < listRect.top) {
+      list.scrollTop += activeRect.top - listRect.top;
+    } else if (activeRect.bottom > listRect.bottom) {
+      list.scrollTop += activeRect.bottom - listRect.bottom;
+    }
+  }, [nav.activeIndex, optionId, search.activeSong, search.status]);
+
   return (
     <>
       <div
+        ref={listRef}
         id={listboxId}
         role="listbox"
         aria-label="Songs"
         className={
           search.status === "idle"
-            ? undefined
-            : "max-h-[min(11.75rem,60dvh)] overflow-y-auto p-1.5"
+            ? "p-1.5"
+            : "max-h-[min(18.75rem,60dvh)] overflow-y-auto p-1.5"
         }
       >
+        {search.status === "idle" && (
+          <p className={messageClass}>
+            {search.isLink
+              ? "Press Enter to use this link."
+              : "Type a song title or artist, then press Search."}
+          </p>
+        )}
+
         {search.status === "loading" && (
           <p className={messageClass}>
             {search.isLink ? "Opening link..." : "Searching..."}
