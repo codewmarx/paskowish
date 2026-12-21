@@ -17,16 +17,12 @@ export default function SongResults({
         id={listboxId}
         role="listbox"
         aria-label="Songs"
-        className="max-h-[min(11.75rem,60dvh)] overflow-y-auto p-1.5"
+        className={
+          search.status === "idle"
+            ? undefined
+            : "max-h-[min(11.75rem,60dvh)] overflow-y-auto p-1.5"
+        }
       >
-        {search.status === "idle" && (
-          <p className={messageClass}>
-            {search.isLink
-              ? "Press Enter to use this link."
-              : "Type a song, then press search."}
-          </p>
-        )}
-
         {search.status === "loading" && (
           <p className={messageClass}>
             {search.isLink ? "Opening link..." : "Searching..."}
