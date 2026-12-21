@@ -5,6 +5,17 @@ import FieldRowHeader from "@/components/create/FieldRowHeader";
 import WishlistItemFields from "@/components/create/WishlistItemFields";
 import { rowButtonClass } from "@/components/create/formStyles";
 
+// crypto.randomUUID is only available in secure contexts (HTTPS/localhost),
+// so fall back for plain-HTTP LAN testing.
+let fallbackIdCounter = 0;
+function createItemId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  fallbackIdCounter += 1;
+  return `wish-item-${Date.now()}-${fallbackIdCounter}`;
+}
+
 export default function WishlistEditor({ items, onChange, errors = {} }) {
   function updateItem(id, patch) {
     onChange(
@@ -20,7 +31,7 @@ export default function WishlistEditor({ items, onChange, errors = {} }) {
     if (items.length >= WISH_LIMITS.items) return;
     onChange([
       ...items,
-      { id: crypto.randomUUID(), name: "", link: "", price: "" },
+      { id: createItemId(), name: "", link: "", price: "" },
     ]);
   }
 
