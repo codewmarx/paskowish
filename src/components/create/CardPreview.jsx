@@ -1,13 +1,13 @@
 import { useId } from "react";
 import ThemePicker from "@/components/create/ThemePicker";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import WishCard from "@/components/wish/WishCard";
 
-export default function CardPreview({
-  wish,
-  themeKey,
-  onThemeChange,
-  className = "",
-}) {
+export default function CardPreview({ wish, themeKey, onThemeChange }) {
   const headingId = useId();
 
   return (
@@ -18,7 +18,7 @@ export default function CardPreview({
       </div>
       <aside
         aria-labelledby={headingId}
-        className={`flex min-w-0 flex-col ${className}`}
+        className="flex min-w-0 flex-col max-lg:-mb-6"
       >
         <h2
           id={headingId}
@@ -26,11 +26,19 @@ export default function CardPreview({
         >
           Card Preview
         </h2>
-        <div
-          aria-hidden="true"
-          className="order-2 mt-4 min-w-0 max-lg:mt-0"
-        >
-          <WishCard wish={wish} messageScrollable showShare={false} />
+        <div className="relative order-2 mt-4 max-lg:mt-0 min-w-0">
+          <div aria-hidden="true">
+            <WishCard wish={wish} messageScrollable />
+          </div>
+          <Popover>
+            <PopoverTrigger
+              aria-label="About sharing this wish"
+              className="absolute right-5 bottom-5 size-9 cursor-pointer rounded-lg transition-transform outline-none focus-visible:ring-2 focus-visible:ring-[#141414] active:scale-95"
+            />
+            <PopoverContent side="top" align="end" sideOffset={10}>
+              Submit this wish first. Sharing opens right after.
+            </PopoverContent>
+          </Popover>
         </div>
       </aside>
     </div>

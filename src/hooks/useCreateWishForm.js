@@ -135,8 +135,8 @@ export default function useCreateWishForm() {
 
     if (Object.keys(nextErrors).length > 0) {
       // Two frames so React has committed aria-invalid before querying.
-      // scrollIntoView honours the mobile scroll-margin (clears the sticky
-      // card preview); focus() alone does not, so focus after scrolling.
+      // scrollIntoView brings the field into view; focus() alone does not,
+      // so focus after scrolling.
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           const invalid = formRef.current?.querySelector(

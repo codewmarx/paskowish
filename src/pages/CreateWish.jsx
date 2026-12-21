@@ -70,7 +70,6 @@ export default function CreateWish() {
               wish={previewWish}
               themeKey={form.themeKey}
               onThemeChange={form.setThemeKey}
-              className="max-lg:sticky max-lg:top-0 max-lg:z-20 max-lg:bg-[#1E2115] max-lg:py-2 max-lg:-mt-2 max-lg:-mb-6"
             />
           )}
 
