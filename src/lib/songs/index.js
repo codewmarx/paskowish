@@ -8,6 +8,7 @@ export { searchSongs } from "./search";
 export {
   getSongDisplay,
   getSongKey,
+  getSongPreviewUrl,
   isValidSong,
   normalizeSong,
 } from "./song";

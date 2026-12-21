@@ -1,5 +1,10 @@
 import { SONG_PROVIDERS } from "./config";
-import { getYouTubeDisplay, isValidVideoId, youtubeThumbnail } from "../youtube";
+import {
+  getYouTubeDisplay,
+  isValidVideoId,
+  youtubeEmbedUrl,
+  youtubeThumbnail,
+} from "../youtube";
 import { isValidSpotifyId } from "../spotify";
 
 function resolveProvider(song) {
@@ -81,6 +86,16 @@ export function getSongKey(song) {
   const provider = resolveProvider(song);
   const id = provider ? resolveId(song, provider) : null;
   return id ? `${provider}:${id}` : "";
+}
+
+// Only YouTube songs can be previewed inline in the picker. Spotify has no
+// keyless preview stream, so it returns null.
+export function getSongPreviewUrl(song) {
+  if (!song || typeof song !== "object") return null;
+  const provider = resolveProvider(song);
+  if (provider !== SONG_PROVIDERS.YOUTUBE) return null;
+  const id = resolveId(song, provider);
+  return id ? youtubeEmbedUrl(id) : null;
 }
 
 // Best-effort display cleanup for YouTube metadata; Spotify titles stay as-is.
