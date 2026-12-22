@@ -6,9 +6,10 @@ export { isSongLink, parseSongLink } from "./parse";
 export { resolveSongLink } from "./resolve";
 export { searchSongs } from "./search";
 export {
+  canPreviewSong,
   getSongDisplay,
   getSongKey,
-  getSongPreviewUrl,
   isValidSong,
   normalizeSong,
+  resolveSongPreview,
 } from "./song";

@@ -5,6 +5,7 @@ import {
   Dialog,
   DialogBackdrop,
   DialogClose,
+  DialogDescription,
   DialogPopup,
   DialogPortal,
   DialogTitle,
@@ -24,6 +25,7 @@ import { SONG_PROVIDERS, getSongDisplay, getSongKey } from "@/lib/songs";
 
 export default function SongPicker({ value, onChange }) {
   const [open, setOpen] = useState(false);
+  const [pendingSong, setPendingSong] = useState(null);
   const searchRef = useRef(null);
   const listboxId = useId();
   const selectedSong = value ? getSongDisplay(value) : null;
@@ -41,13 +43,26 @@ export default function SongPicker({ value, onChange }) {
 
   function handleOpenChange(nextOpen) {
     setOpen(nextOpen);
-    if (nextOpen) search.reset();
-    else search.invalidate();
+    if (nextOpen) {
+      search.reset();
+      setPendingSong(null);
+    } else search.invalidate();
   }
 
+  // Row clicks and Enter only preview; Done attaches the pending song.
+  // Pasted links attach immediately; row clicks preview and Done attaches.
   function selectSong(song) {
     onChange(song);
     handleOpenChange(false);
+  }
+
+  function handleDone() {
+    if (pendingSong) onChange(pendingSong);
+    handleOpenChange(false);
+  }
+
+  function handleEnterActive(song) {
+    document.getElementById(optionId(song))?.click();
   }
 
   function removeSong() {
@@ -65,7 +80,7 @@ export default function SongPicker({ value, onChange }) {
                 variant="ghost"
                 size="lg"
                 aria-label={value ? `Song: ${selectedSong.title}` : "Add song"}
-                className={`${rowButtonClass} min-w-0 shrink`}
+                className={`${rowButtonClass} w-[93px] min-w-0 max-w-full shrink`}
               />
             }
           >
@@ -75,12 +90,15 @@ export default function SongPicker({ value, onChange }) {
                   src={value.thumbnail}
                   alt=""
                   className={`shrink-0 rounded-[3px] object-cover ${
-                    value.provider === SONG_PROVIDERS.SPOTIFY
-                      ? "size-5"
-                      : "h-5 w-8"
+                    value.provider === SONG_PROVIDERS.YOUTUBE
+                      ? "h-5 w-8"
+                      : "size-5"
                   }`}
                 />
-                <span className="min-w-0 max-w-36 truncate" title={value.title}>
+                <span
+                  className="min-w-0 truncate"
+                  title={selectedSong.title}
+                >
                   {selectedSong.title}
                 </span>
               </>
@@ -94,24 +112,27 @@ export default function SongPicker({ value, onChange }) {
 
           <DialogPortal>
             <DialogBackdrop />
-            <DialogPopup initialFocus={searchRef} className="max-w-lg overflow-hidden p-0">
+            <DialogPopup initialFocus={searchRef} className="max-w-lg overflow-hidden p-0 sm:max-w-[30rem]">
               <div className="border-b border-[#E9EBDB]/10 transition-colors">
                 <div className="flex items-center justify-between pt-3.5 pr-2 pl-4">
-                  <DialogTitle className="text-[14px] font-semibold tracking-[-0.01em] text-[#E9EBDB]">
+                  <DialogTitle className="text-[14px] leading-[1.1] font-semibold tracking-[-0.01em] text-[#E9EBDB]">
                     Pick your music
                   </DialogTitle>
                   <DialogClose aria-label="Close" className={dialogCloseClass}>
                     <X className="size-4" aria-hidden="true" />
                   </DialogClose>
                 </div>
-                <div className="px-4 pt-2.5 pb-3.5">
+                <DialogDescription className="-mt-1.5 px-4 text-xs leading-[1.15] text-[#A6AA94]">
+                  Express your heart through a song
+                </DialogDescription>
+                <div className="px-4 pt-4 pb-3.5">
                   <SongSearchField
                     inputRef={searchRef}
                     search={search}
                     nav={nav}
                     listboxId={listboxId}
                     optionId={optionId}
-                    onSelectSong={selectSong}
+                    onSelectSong={handleEnterActive}
                   />
                 </div>
               </div>
@@ -121,9 +142,22 @@ export default function SongPicker({ value, onChange }) {
                 search={search}
                 nav={nav}
                 value={value}
+                pendingSong={pendingSong}
                 optionId={optionId}
-                onSelectSong={selectSong}
+                onPendingChange={setPendingSong}
               />
+
+              {search.status === "results" && (
+                <div className="flex justify-end border-t border-[#E9EBDB]/10 bg-[#1E2115]/60 px-4 py-2.5">
+                  <Button
+                    type="button"
+                    onClick={handleDone}
+                    className="h-9 rounded-lg bg-[#E9EBDB] px-4 text-[13px] font-medium text-[#1E2115] hover:bg-[#D8DCC4]"
+                  >
+                    Done
+                  </Button>
+                </div>
+              )}
             </DialogPopup>
           </DialogPortal>
         </Dialog>

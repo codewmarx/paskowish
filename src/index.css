@@ -153,3 +153,25 @@
   --ring: #141414;
   --radius: 0.625rem;
 }
+
+/* Decorative preview bars (SongPreviewPanel / selected-song chip) */
+@keyframes preview-eq {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.preview-eq-bar {
+  transform-origin: center;
+}
+.preview-eq[data-playing="true"] .preview-eq-bar {
+  animation: preview-eq 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-eq[data-playing="true"] .preview-eq-bar {
+    animation: none;
+  }
+}

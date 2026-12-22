@@ -140,13 +140,13 @@ export default function WishFields({ form }) {
           Optional extras
         </h2>
 
+        <SongPicker value={song} onChange={setSong} />
+
         <WishlistEditor
           items={items}
           onChange={handleItemsChange}
           errors={errors.items ?? {}}
         />
-
-        <SongPicker value={song} onChange={setSong} />
       </section>
     </div>
   );

@@ -5,29 +5,37 @@ import {
   youtubeEmbedUrl,
   youtubeThumbnail,
 } from "../youtube";
+import { isValidItunesId, resolveItunesPreview } from "../itunes";
 import { isValidSpotifyId } from "../spotify";
+
+const PROVIDER_LABELS = {
+  [SONG_PROVIDERS.YOUTUBE]: "YouTube",
+  [SONG_PROVIDERS.SPOTIFY]: "Spotify",
+  [SONG_PROVIDERS.ITUNES]: "iTunes",
+};
+
+const KNOWN_PROVIDERS = new Set(Object.values(SONG_PROVIDERS));
 
 function resolveProvider(song) {
   if (!song || typeof song !== "object") return null;
 
   if (song.provider != null) {
-    return song.provider === SONG_PROVIDERS.YOUTUBE ||
-      song.provider === SONG_PROVIDERS.SPOTIFY
-      ? song.provider
-      : null;
+    return KNOWN_PROVIDERS.has(song.provider) ? song.provider : null;
   }
 
   return typeof song.videoId === "string" ? SONG_PROVIDERS.YOUTUBE : null;
 }
 
 function resolveId(song, provider) {
-  const raw = provider === SONG_PROVIDERS.YOUTUBE
-    ? (song.id ?? song.videoId)
-    : song.id;
+  const raw =
+    provider === SONG_PROVIDERS.YOUTUBE ? (song.id ?? song.videoId) : song.id;
   const id = typeof raw === "string" ? raw.trim() : "";
 
   if (provider === SONG_PROVIDERS.YOUTUBE) {
     return isValidVideoId(id) ? id : null;
+  }
+  if (provider === SONG_PROVIDERS.ITUNES) {
+    return isValidItunesId(id) ? id : null;
   }
   return isValidSpotifyId(id) ? id : null;
 }
@@ -60,17 +68,18 @@ export function normalizeSong(value) {
   const title = typeof value.title === "string" ? value.title.trim() : "";
   const rawArtist = value.artist ?? value.channel;
   const artist = typeof rawArtist === "string" ? rawArtist.trim() : "";
-  const isSpotify = provider === SONG_PROVIDERS.SPOTIFY;
+  const isYouTube = provider === SONG_PROVIDERS.YOUTUBE;
+  const label = PROVIDER_LABELS[provider];
 
   let thumbnail = normalizeThumbnail(value.thumbnail);
-  if (!thumbnail && !isSpotify) thumbnail = youtubeThumbnail(id);
+  if (!thumbnail && isYouTube) thumbnail = youtubeThumbnail(id);
   if (!thumbnail) return null;
 
   return {
     provider,
     id,
-    title: title || (isSpotify ? "Spotify track" : "YouTube video"),
-    artist: artist || (isSpotify ? "Spotify" : "YouTube"),
+    title: title || (isYouTube ? "YouTube video" : `${label} track`),
+    artist: artist || label,
     thumbnail,
   };
 }
@@ -88,29 +97,57 @@ export function getSongKey(song) {
   return id ? `${provider}:${id}` : "";
 }
 
-// Only YouTube songs can be previewed inline in the picker. Spotify has no
-// keyless preview stream, so it returns null.
-export function getSongPreviewUrl(song) {
-  if (!song || typeof song !== "object") return null;
+// Whether the picker may offer an inline preview for this song. Spotify has
+// no keyless preview stream, so it is never previewable.
+export function canPreviewSong(song) {
+  if (!song || typeof song !== "object") return false;
   const provider = resolveProvider(song);
-  if (provider !== SONG_PROVIDERS.YOUTUBE) return null;
-  const id = resolveId(song, provider);
-  return id ? youtubeEmbedUrl(id) : null;
+  if (
+    provider !== SONG_PROVIDERS.YOUTUBE &&
+    provider !== SONG_PROVIDERS.ITUNES
+  ) {
+    return false;
+  }
+  return Boolean(resolveId(song, provider));
 }
 
-// Best-effort display cleanup for YouTube metadata; Spotify titles stay as-is.
-// Raw stored song values remain untouched for tooltips and future embeds.
+// Resolves a playable preview descriptor for the picker, or null. YouTube is
+// synchronous; iTunes looks up a fresh 30-second clip (never stored).
+export async function resolveSongPreview(song) {
+  if (!song || typeof song !== "object") return null;
+  const provider = resolveProvider(song);
+  const id = provider ? resolveId(song, provider) : null;
+  if (!id) return null;
+
+  if (provider === SONG_PROVIDERS.YOUTUBE) {
+    const src = youtubeEmbedUrl(id);
+    return src ? { kind: "embed", src } : null;
+  }
+  if (provider === SONG_PROVIDERS.ITUNES) {
+    return resolveItunesPreview(id);
+  }
+  return null;
+}
+
+// Best-effort display cleanup for YouTube metadata; Spotify and iTunes
+// titles stay as-is. Raw stored song values remain untouched for tooltips
+// and future embeds.
 export function getSongDisplay(song) {
-  if (resolveProvider(song) === SONG_PROVIDERS.SPOTIFY) {
+  const provider = resolveProvider(song);
+  if (
+    provider === SONG_PROVIDERS.SPOTIFY ||
+    provider === SONG_PROVIDERS.ITUNES
+  ) {
+    const label = PROVIDER_LABELS[provider];
     const title =
       typeof song?.title === "string" && song.title.trim()
         ? song.title.trim()
-        : "Spotify track";
+        : `${label} track`;
     const rawArtist = song?.artist ?? song?.channel;
     const artist =
       typeof rawArtist === "string" && rawArtist.trim()
         ? rawArtist.trim()
-        : "Spotify";
+        : label;
 
     return { title, artist };
   }
