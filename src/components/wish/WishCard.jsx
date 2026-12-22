@@ -15,7 +15,7 @@ function formatCardDate(value) {
 }
 
 const actionClass =
-  "grid size-9 shrink-0 place-items-center rounded-lg border-2 border-[#141414] bg-[#FFFBF0]/50 text-[#141414]/80 shadow-[2px_2px_0_#141414]";
+  "grid size-8 shrink-0 place-items-center rounded-lg border-2 border-[#141414] bg-[#FFFBF0]/50 text-[#141414]/80 shadow-[2px_2px_0_#141414]";
 
 const labelClass =
   "w-10 shrink-0 text-[11px] font-semibold tracking-[0.04em] text-[#141414]/70";
@@ -112,7 +112,7 @@ export default function WishCard({
       </p>
 
       {(item || song) && (
-        <div className="mt-4 flex min-w-0 shrink-0 flex-col gap-3">
+        <div className="mt-5 flex min-w-0 shrink-0 flex-col gap-3">
           {item && (
             <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[#141414]/20 bg-[#FFFBF0]/40 px-3 py-2">
               <p className="flex min-w-0 items-center gap-1.5">
@@ -140,7 +140,7 @@ export default function WishCard({
       )}
 
       {showShare ? (
-        <div className="relative mt-auto flex shrink-0 items-center justify-end pt-5">
+        <div className="relative mt-auto flex shrink-0 items-center justify-end pt-3">
           <span className="absolute left-1/2 -translate-x-1/2 text-center text-[10px] leading-snug text-[#141414]/90 tabular-nums">
             {date}
           </span>
