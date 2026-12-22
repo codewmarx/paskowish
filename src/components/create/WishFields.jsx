@@ -19,14 +19,12 @@ export default function WishFields({ form }) {
     sender,
     codename,
     message,
-    hint,
     items,
     song,
     errors,
     setRecipient,
     setSender,
     setMessage,
-    setHint,
     setSong,
     clearError,
     handleItemsChange,
@@ -127,39 +125,6 @@ export default function WishFields({ form }) {
             aria-invalid={invalid}
             aria-describedby={describedby}
             className={`${textareaClass} pr-16`}
-          />
-        )}
-      </LimitedField>
-
-      <LimitedField
-        id="hint"
-        label="Hint"
-        optional
-        counter={{ value: hint.length, max: MAX.hint }}
-        error={errors.hint}
-        helpId="hint-help"
-        help={
-          <FieldDescription
-            id="hint-help"
-            className={`text-xs leading-snug ${mutedClass}`}
-          >
-            Shown before the gift opens.
-          </FieldDescription>
-        }
-      >
-        {({ describedby, invalid }) => (
-          <Input
-            id="hint"
-            value={hint}
-            onChange={(event) => {
-              setHint(event.target.value);
-              clearError("hint");
-            }}
-            placeholder="e.g. a shared memory"
-            maxLength={MAX.hint}
-            aria-invalid={invalid}
-            aria-describedby={describedby}
-            className={`${inputClass} pr-14`}
           />
         )}
       </LimitedField>

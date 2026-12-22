@@ -7,7 +7,7 @@ const ways = [
     icon: Heart,
     iconClass: "bg-[#FFD6DE] text-[#141414]",
     title: "Your crush",
-    sub: "A hint only they will understand",
+    sub: "A message only they will understand",
     badge: "Secret",
     badgeClass: "border-[#141414] bg-[#FFC300] text-[#141414]",
   },
@@ -50,7 +50,7 @@ const highlights = [
     pill: "Secret",
     dotClass: "bg-[#FFC300]",
     word: "Shhh.",
-    sub: "Codename + a hint only they get.",
+    sub: "Codename + a message only they get.",
     tileClass: "bg-[#FFD6DE] text-[#141414]",
   },
   {

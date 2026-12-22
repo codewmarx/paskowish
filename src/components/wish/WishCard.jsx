@@ -34,7 +34,6 @@ export default function WishCard({
   const theme = getTheme(wish.themeKey);
   const recipient = wish.recipient?.trim() ?? "";
   const message = wish.message?.trim() ?? "";
-  const hint = wish.hint?.trim() ?? "";
   const item = wish.item?.name?.trim() ? wish.item : null;
   const price = item?.price?.trim() ?? "";
   const song = wish.song?.title ? wish.song : null;
@@ -111,12 +110,6 @@ export default function WishCard({
           </span>
         )}
       </p>
-
-      {hint && (
-        <p className="mt-2 shrink-0 text-xs leading-snug break-words text-[#141414]/75">
-          <span className="font-semibold">Hint:</span> {hint}
-        </p>
-      )}
 
       {(item || song) && (
         <div className="mt-4 flex min-w-0 shrink-0 flex-col gap-3">

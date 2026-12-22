@@ -31,7 +31,6 @@ export default function useCreateWishForm() {
       (draft.recipient ||
         draft.sender ||
         draft.message ||
-        draft.hint ||
         draftSong ||
         draft.items?.length),
     ),
@@ -45,7 +44,6 @@ export default function useCreateWishForm() {
     () => stripCodenameNumber(draft?.codename) ?? generateCodename(),
   );
   const [message, setMessage] = useState(draft?.message ?? "");
-  const [hint, setHint] = useState(draft?.hint ?? "");
   const [items, setItems] = useState(draft?.items ?? []);
   const [song, setSongState] = useState(draftSong);
   const [themeKey, setThemeKey] = useState(draft?.themeKey ?? "blue");
@@ -66,7 +64,6 @@ export default function useCreateWishForm() {
             sender: mode === "secret" ? "" : sender,
             codename,
             message,
-            hint,
             items,
             song,
             themeKey,
@@ -83,7 +80,6 @@ export default function useCreateWishForm() {
     sender,
     codename,
     message,
-    hint,
     items,
     song,
     themeKey,
@@ -127,7 +123,6 @@ export default function useCreateWishForm() {
       recipient,
       sender,
       message,
-      hint,
       items,
       song,
     });
@@ -165,7 +160,6 @@ export default function useCreateWishForm() {
     setRecipient("");
     setSender("");
     setMessage("");
-    setHint("");
     setItems([]);
     setSong(null);
     setErrors({});
@@ -178,7 +172,6 @@ export default function useCreateWishForm() {
     sender,
     codename,
     message,
-    hint,
     items,
     song,
     themeKey,
@@ -190,7 +183,6 @@ export default function useCreateWishForm() {
     setRecipient,
     setSender,
     setMessage,
-    setHint,
     setSong,
     setThemeKey,
     handleModeChange,

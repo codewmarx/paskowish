@@ -16,7 +16,7 @@ const faqs = [
     value: "secret-open",
     question: "Difference between Secret and Open wishes?",
     answer:
-      "Secret hides your real name behind a codename. Your name is never asked for or stored. Open signs your name and always shows share buttons. One caution: don't put your real name inside the message or hint itself if you want to stay secret.",
+      "Secret hides your real name behind a codename. Your name is never asked for or stored. Open signs your name and always shows share buttons. One caution: don't put your real name inside the message if you want to stay secret.",
   },
   {
     value: "visibility",

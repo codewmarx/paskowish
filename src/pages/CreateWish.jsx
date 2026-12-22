@@ -42,7 +42,6 @@ export default function CreateWish() {
     sender: form.sender,
     codename: form.codename,
     message: form.message,
-    hint: form.hint,
     item: form.items[0] ?? null,
     song: form.song,
     themeKey: form.themeKey,

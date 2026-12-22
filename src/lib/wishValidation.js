@@ -4,7 +4,6 @@ export const WISH_LIMITS = {
   recipient: 20,
   sender: 20,
   message: 1000,
-  hint: 20,
   items: 1,
   itemName: 20,
   itemPriceDigits: 10,
@@ -16,7 +15,6 @@ export function validateWish({
   recipient,
   sender,
   message,
-  hint,
   items,
   song,
 }) {
@@ -44,10 +42,6 @@ export function validateWish({
     errors.message = `Write at least ${WISH_LIMITS.textMin} characters.`;
   } else if (trimmedMessage.length > WISH_LIMITS.message) {
     errors.message = `Keep the message to ${WISH_LIMITS.message} characters.`;
-  }
-
-  if (hint.trim().length > WISH_LIMITS.hint) {
-    errors.hint = `Keep the hint to ${WISH_LIMITS.hint} characters.`;
   }
 
   const itemErrors = {};
