@@ -27,12 +27,11 @@ There is no Direct/private mode in v1. Every wish appears on the wall.
 
 - **To**: recipient name (required, max 20)
 - **Message**: required, 4 to 1000 characters
-- **Hint/clue**: optional, max 20 characters, shown on the sealed card
 - **Wishlist item**: optional, one per wish; item name required (4 to 20 characters), price note optional, digits only (max 10 digits). Gift idea and price share one row from `sm` up.
-- **Song (optional)**: one song per wish, YouTube by search or link paste, Spotify by pasting a track link; stored as provider and ID only. YouTube search results preview on click inside the picker through the official embed, one at a time. No autoplay, playlists, or multiple songs.
+- **Song (optional)**: one song per wish, YouTube or Apple Music (iTunes) by search or link paste, Spotify by pasting a track link; stored as provider and ID only. Search lists Apple Music results first and YouTube after; if Apple Music is unavailable, YouTube results still show with a muted notice, while a YouTube outage alone stays silent. YouTube search results preview on click inside the picker through the official embed; iTunes search results preview a 30-second clip on click in a pinned panel above the results (play/pause only, no segment choice; results scroll beneath), Clicking a result previews it without attaching; Done attaches the previewed song (X cancels), and the picked song shows on a fixed-width button on the form. One preview at a time, no autoplay, playlists, or multiple songs.
 - **Theme**: one named card theme (see `DESIGN.md`)
 - **Mode**: Open or Secret, chosen with segmented pills; Open is the default. No share toggle: copy and share are always available after posting.
-- **Card Preview**: desktop shows a live preview beside the form, mirroring theme, recipient, message, sender or codename, hint, wishlist item, and song. Hidden below `lg`; not interactive.
+- **Card Preview**: desktop shows a live preview beside the form, mirroring theme, recipient, message, sender or codename, wishlist item, and song. Hidden below `lg`; not interactive.
 - **First-visit notice**: once per browser session (`sessionStorage`), a short dialog explains the kindness rule, that long messages scroll inside the card preview, and that Secret mode shows only a codename. The draft-restored toast defers to it and appears on the next load.
 
 Secret mode adds a live codename preview with regenerate. Open mode adds the required From field (max 20).
@@ -52,7 +51,7 @@ Secret mode adds a live codename preview with regenerate. Open mode adds the req
 Hero → Still Pasko story → How It Works → "Say It Out Loud. Or Keep It Secret." → FAQ → CTA panel → footer.
 - **Still Pasko**: manifesto + 4 vignette cards (the table, a small gift, across distances, better days) on why Christmas still gathers Filipinos despite harder times and distance; static story beat between Hero and How It Works.
 - **Audience section**: 5-tile mosaic (1 list tile + 4 highlight tiles) by recipient type (crush, best friend, family & teachers, Secret Santa exchange, yourself), each showing a one-line example and a Secret/Open/Either badge. Static in v1 — no fake testimonials or stats.
-- **FAQ**: dark section, English only, 6 questions: account needed, Secret vs Open (include "don't put your real name in the message/hint"), public visibility, wishlist one item, edit/delete limits, opening via link or wall search.
+- **FAQ**: dark section, English only, 6 questions: account needed, Secret vs Open (include "don't put your real name in the message"), public visibility, wishlist one item, edit/delete limits, opening via link or wall search.
 - **Footer**: brand blurb, anchor links to existing sections, Create CTA, copyright bar. No legal/social links until real pages/accounts exist.
 
 ## MVP features
@@ -62,7 +61,7 @@ Hero → Still Pasko story → How It Works → "Say It Out Loud. Or Keep It Sec
 - Sealed gift reveal on wall cards and wish pages
 - Public wall with recipient-name search
 - Optional wishlist item, copy-link and native share always available
-- Optional song (YouTube search or link paste, Spotify track link paste); wish page plays it on click, wall shows a badge only
+- Optional song (YouTube or Apple Music search or link paste, Spotify track link paste); wish page plays it on click, wall shows a badge only
 - Christmas countdown and Surprise Me
 - Homepage audience section ("Say It Out Loud. Or Keep It Secret.") and dark FAQ section
 

@@ -31,10 +31,9 @@
 | `sender_name`       | text null   | Required by UI for Open; always null for Secret      |
 | `codename`          | text null   | Generated for Secret only                            |
 | `message`           | text        | Required, max 500 chars (DB check)                   |
-| `hint`              | text null   | Optional, max 80 chars (DB check)                    |
 | `theme`             | text        | Named theme key only, never raw user colors          |
-| `song_provider`     | text null   | Optional song; `youtube` or `spotify`               |
-| `song_id`           | text null   | Both null, or 11-char YouTube / 22-char Spotify ID (DB check below) |
+| `song_provider`     | text null   | Optional song; `youtube`, `spotify`, or `itunes`    |
+| `song_id`           | text null   | Both null, or 11-char YouTube / 22-char Spotify / numeric iTunes ID (DB check below) |
 | `show_share_button` | boolean     | Secret toggle; Open is always effectively true in UI |
 | `created_at`        | timestamptz | Default `now()`                                      |
 
@@ -49,7 +48,7 @@
 | `price_note` | text null                               | Optional digits only, e.g. "500"       |
 | `sort_order` | int                                     | Display order; max one item (form now, DB trigger later) |
 
-No `is_public` column: in v1 every wish is on the wall. Song check: both null, or `youtube` with `^[A-Za-z0-9_-]{11}$`, or `spotify` with `^[A-Za-z0-9]{22}$`.
+No `is_public` column: in v1 every wish is on the wall. Song check: both null, or `youtube` with `^[A-Za-z0-9_-]{11}$`, or `spotify` with `^[A-Za-z0-9]{22}$`, or `itunes` with `^\d{1,12}$`.
 
 ## Identity and slugs
 
@@ -71,14 +70,14 @@ src/main.jsx (BrowserRouter), src/App.jsx (routes)
 src/pages/ (Home, CreateWish, Wall; WishPage next)
 src/components/ (home/ sections, layout/ chrome, create/ form, song/ card rows, ui/ shadcn)
 src/hooks/ (useCreateWishForm, useSongSearch)
-src/lib/ (codename, countdown, themes, wishValidation; songs/ public layer, youtube/ and spotify/ providers)
+src/lib/ (codename, countdown, themes, wishValidation; songs/ public layer, youtube/, spotify/, and itunes/ providers)
 ```
 
 Rules:
 
 - Home uses `HomeLayout` (Header nav). Every other page renders bare inside `SubpageShell`: no header, no footer, its own Home button.
 - One Supabase client in `lib/supabaseClient.js` (from env vars); creation inserts the wish, then its items. Sealed/open state is browser-only, nothing extra stored.
-- All song access goes through `lib/songs/` only: canonical `{ provider, id, title, artist, thumbnail }`; YouTube search uses Data API v3 (key, referrer-restricted), pasted YouTube/Spotify links use keyless oEmbed (Spotify track links only, no search or login). Store `song_provider` and `song_id`; wish page embeds click-to-play, wall shows a badge only.
+- All song access goes through `lib/songs/` only: canonical `{ provider, id, title, artist, thumbnail }`; YouTube search uses Data API v3 (key, referrer-restricted), iTunes search uses the keyless Search API (PH storefront, explicit filtered, no key), pasted YouTube/Spotify/Apple Music links resolve keylessly (Spotify track links only, no Spotify search or login). iTunes metadata endpoints are proxied same-origin (`/api/itunes/search`, `/api/itunes/lookup`) via the Vite dev/preview proxy and `api/itunes/search.js` + `api/itunes/lookup.js` on Vercel so Apple's intermittent `musics://` redirect for browser/mobile User-Agents never reaches fetch; preview audio still streams directly from Apple's CDN. Every iTunes API call shares a ~20/min client guard. Picker search runs Apple Music and YouTube in parallel, lists Apple Music results first, and shows a muted notice only when Apple Music fails and YouTube fallback results are shown; a YouTube failure alone stays silent. Picker previews resolve through the song layer (YouTube embed expands in its row; iTunes 30-second clip plays in a pinned gold panel above the results with custom play/pause and decorative bars, looked up on click, never stored, with Apple's official Listen on Apple Music SVG badge linked to the track and "provided courtesy of iTunes" attribution). Store `song_provider` and `song_id`; wall shows a badge only. Wish-page playback is not built yet; iTunes previews are promotional only (badge/attribution required, never wall/background autoplay).
 
 ## Environment variables (names only, no secrets in repo)
 

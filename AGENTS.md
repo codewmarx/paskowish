@@ -32,7 +32,7 @@ npm run lint     # oxlint src
 
 - Pages in `src/pages/`, shared components in `src/components/`, shadcn components in `src/components/ui/`.
 - Single Supabase client in `src/lib/supabaseClient.js`, initialized from `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-- All song access goes through `src/lib/songs/` (import from `@/lib/songs`); providers live in `src/lib/youtube/` and `src/lib/spotify/` (YouTube search, keyless oEmbed link paste; no Spotify search or login). Components never fetch music APIs directly. The YouTube key is public in the bundle, so restrict it by referrer.
+- All song access goes through `src/lib/songs/` (import from `@/lib/songs`); providers live in `src/lib/youtube/`, `src/lib/spotify/`, and `src/lib/itunes/` (YouTube search, keyless iTunes Search API, keyless oEmbed/lookup link paste; no Spotify search or login). Components never fetch music APIs directly. The YouTube key is public in the bundle, so restrict it by referrer. iTunes metadata calls use the same-origin `/api/itunes` proxy (Vite dev/preview proxy + `api/itunes/search.js` and `api/itunes/lookup.js` on Vercel); preview audio streams directly from Apple's CDN.
 - Import alias `@` → `src/` (Vite alias + `jsconfig.json` paths, no `baseUrl`).
 - Store theme keys (`classic`, `candy`, `pine`, `gold`, `frost`, `slate`, `ube`, `cocoa`, `parol`, `cranberry`, `blue`, `cornflower`), never raw user-supplied colors.
 - Keep changes small and scoped; prefer editing existing files over new abstractions.
@@ -43,7 +43,7 @@ npm run lint     # oxlint src
 - Never put the Supabase `service_role` key in frontend code or commits.
 - Never disable Row Level Security. Anon role: insert + read only, no update/delete.
 - Secret mode: `sender_name` must be null in the database — hiding it in UI is not enough.
-- Enforce message/hint/item limits in DB constraints as well as form validation.
+- Enforce message/item limits in DB constraints as well as form validation.
 
 ## Done criteria
 

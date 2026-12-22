@@ -26,7 +26,7 @@ Christmas season in the Philippines and among overseas Filipinos. Shared mostly 
 
 - v1 only: no accounts, editing, deleting, image uploads, comments, likes, payments, or private link-only wishes.
 - Every wish appears on the public wall. Secret mode hides the sender name in the database, not just in the UI; copy never promises total untraceability.
-- Optional song picker on create: one song per wish, YouTube by search or link paste, Spotify by pasting a track link.
+- Optional song picker on create: one song per wish, YouTube or Apple Music (iTunes) by search or link paste, Spotify by pasting a track link.
 - Stack is locked: Vite, React JSX (no TypeScript), React Router, Tailwind CSS v4, Base UI shadcn, Supabase Postgres (deferred), OxLint, Vercel.
 - No new dependencies without need. Docs stay short, one fact per file.
 - Open decisions: final codename word lists, what the countdown shows after Dec 25.

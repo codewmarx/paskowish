@@ -8,7 +8,7 @@ Create and share a Christmas message and optional wishlist by link, and browse a
 
 - **Secret Wish** — your real name is never asked for or stored; your wish appears on the wall under a random codename.
 - **Open Wish** — your name appears with your wish, and share/copy-link buttons are always shown.
-- Wishes open as sealed cards. An optional wishlist item and optional song can be attached; songs come from YouTube search or pasted YouTube/Spotify track links.
+- Wishes open as sealed cards. An optional wishlist item and optional song can be attached; songs come from YouTube or Apple Music search or pasted YouTube/Spotify/Apple Music track links.
 
 ## Tech stack
 
@@ -41,7 +41,7 @@ npm run dev
 | --- | --- | --- |
 | `VITE_SUPABASE_URL` | Yes (when data layer lands) | Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Yes (when data layer lands) | Anon/public key only — never the service_role key |
-| `VITE_YOUTUBE_API_KEY` | No (search falls back to paste-a-link) | Public in the bundle; restrict by HTTP referrer and to YouTube Data API v3 |
+| `VITE_YOUTUBE_API_KEY` | No (search falls back to paste-a-link; Apple Music search is keyless) | Public in the bundle; restrict by HTTP referrer and to YouTube Data API v3 |
 
 `.env.local` is git-ignored; never commit real values.
 
@@ -51,7 +51,8 @@ npm run dev
 src/pages/       Route pages (Home, CreateWish, WishPage, Wall)
 src/components/  home/ sections, layout/ chrome, create/ form, song/ card rows, ui/ shadcn
 src/hooks/       Form state (useCreateWishForm), song search (useSongSearch)
-src/lib/         Supabase client, style constants, validation, helpers, songs/ public layer, youtube/ and spotify/ providers
+src/lib/         Supabase client, style constants, validation, helpers, songs/ public layer, youtube/, spotify/, and itunes/ providers
+api/itunes/      Vercel functions (search.js, lookup.js) proxying Apple's metadata endpoints same-origin (dev uses the Vite proxy)
 ```
 
 See `SPEC.md` (product), `ARCHITECTURE.md` (technical), and `DESIGN.md` (visual) for the full plan.
@@ -59,3 +60,4 @@ See `SPEC.md` (product), `ARCHITECTURE.md` (technical), and `DESIGN.md` (visual)
 ## Credits
 
 - Illustrations in the Still Pasko section (`src/assets/illustrations/`) are from [unDraw](https://undraw.co) by Katerina Limpitsouni — free to use with no attribution required. Two are recolored to the PaskoWish palette (`gifts.svg`, `better-days.svg`).
+- The Listen on Apple Music badge (`src/assets/icons/listen-on-apple-music.svg`) is Apple's official artwork, stored unmodified. Usage follows Apple's [Apple Music Identity Guidelines](https://www.apple.com/itunes/marketing-on-music/identity-guidelines.html).

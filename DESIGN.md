@@ -47,48 +47,66 @@ typography:
 # Design System: PaskoWish
 
 ## Overview
-**Creative North Star: "Pasko Sticker Sheet"** — Neo-brutalism meets Christmas: flat colors, thick black borders, hard offset shadows, playful stickers; bold and friendly, never corporate, glossy, or glassy. A cut-paper sticker sheet on a dark board: warm cream story rooms, dark olive make/browse rooms, one loud red action per screen. Key traits: flat fills, 2px ink borders, hard offset shadows, 10px radius, Sora + Geist, red as the only loud element.
+
+**Creative North Star: "Pasko Sticker Sheet"** — Neo-brutalism meets Christmas: flat colors, thick black borders, hard offset shadows, playful stickers; bold and friendly, never corporate, glossy, or glassy. A cut-paper sticker sheet on a dark board: warm cream story rooms, dark olive make/browse rooms, one clear primary action per screen. Key traits: flat fills, 2px ink borders, hard offset shadows, 10px radius, Sora + Geist, ivory primary actions on dark surfaces.
 
 ## Colors
+
 Warm paper and ink for story pages, dark olive for creating and browsing, Christmas red for the single primary action. Component tokens: `.impeccable/design.json`.
+
 ### Primary
+
 - **Christmas red** (`#E63946`): primary accents and CTAs; the only loud element on `/create` (AA-safe `#D22B38` there, see Buttons). **Ink** (`#141414`): borders, text, hard shadows on light surfaces.
+
 ### Secondary
+
 - **Olive Night** (`#1E2115`): `/create`, `/wall` background. **Olive Surface** (`#272B1C`): fields, segmented track, flat panels, dialogs. **Olive Selected** (`#3A3F2C`): selected rows and active options. **Olive Text** (`#E9EBDB`): primary text on olive. **Olive Muted** (`#A6AA94`): secondary text, placeholders. **Olive Lime** (`#B9C27E`): accent on olive, title period.
 - **Gold** (`#FFC300`): highlights, badges, FAQ focus ring. **Pine green** (`#1D7874`): secondary accents. **Candy pink** (`#FF8FA3`): soft accents, theme use. **Sky** (`#7FDBFF`): sparing accent only.
+
 ### Neutral
+
 - **Cream background** (`#FFF6E5`): page background, Hero, How It Works, CTA frame. **Paper white** (`#FFFBF0`): cards, panels, header. **Blush Mist** (`#FFF0F3`): Audience band. **Error on olive** (`#FF9AA5`): form errors on dark surfaces.
-**The Contrast Rule.** Ink on cream, gold, or pink text; white on ink, red, or green (white/70 for secondary text on ink). **The Theme Safety Rule.** Twelve wish card themes live in `src/lib/themes.js` (keys `classic`, `candy`, `pine`, `gold`, `frost`, `slate`, `ube`, `cocoa`, `parol`, `cranberry`, `blue`, `cornflower`); every background stays light for ink text, and themes change colors only, never layout or contrast safety. The theme accent owns the card's hard offset shadow; the card border is 1px ink, and ink stays text and internal controls.
+  **The Contrast Rule.** Ink on cream, gold, or pink text; white on ink, red, or green (white/70 for secondary text on ink). **The Theme Safety Rule.** Twelve wish card themes live in `src/lib/themes.js` (keys `classic`, `candy`, `pine`, `gold`, `frost`, `slate`, `ube`, `cocoa`, `parol`, `cranberry`, `blue`, `cornflower`); every background stays light for ink text, and themes change colors only, never layout or contrast safety. The theme accent owns the card's hard offset shadow; the card border is 1px ink, and ink stays text and internal controls.
 
 ## Typography
+
 **Display font:** Sora (headings, numbers, logo), 700–800, `tracking-[-0.04em]`, `leading-[0.95]`. **Body font:** Geist (body, UI, user text), regular/medium. Sora and Courier Prime (card message and From/To values only) are the extra families in v1; headings extrabold, tight leading, uppercase kickers sparingly.
+
 - **Title**: Sora 24px extrabold on subpages, Olive Lime period. **Body**: Geist 14px typed text and submit label. **Label**: Geist 13px semibold in softened Olive Text `#D8DCC4`. **Meta**: Geist 11px muted counters/helpers; helpers 12px. **Card message**: Courier Prime 15px regular, leading 1.6, the hero tier on wish cards, stepping down to 14px/1.55 past 180 characters and 14px/1.5 past 340 so long messages stay bounded; past 400 characters the message area caps at 200px and scrolls internally at every width (scrollbar hidden, latest text kept in view) so card height stays fixed; message limit is 1,000 characters. From/To values are Courier Prime bold, labels stay Geist muted, rows/meta stay 11–13px dense card metadata. **Copy rules**: English only in v1, plain words, no em dashes, in UI and docs.
 
 ## Layout
+
 - Home sections: shared `mx-auto w-full max-w-7xl px-4 sm:px-6`, width never varies per section (exception: Still Pasko inset `max-w-6xl`). Separate surfaces by color, never top borders: cream base, Blush Mist, Olive Night, ink anchors.
 - Forms and subpages: one centered `max-w-xl` column (`px-4 sm:px-6`); create sits directly on olive. From `lg`, create widens to `max-w-5xl`: form on the left, sticky **Card Preview** on the right, with the Card theme control above the card. Below `lg` the same preview sits between the title and the form and scrolls away with the page, and Home shares the title's row. Subpages: no header/footer, Home button then real `h1`. Mobile-first; wall grid one column on mobile.
 
 ## Elevation & Depth
+
 Flat by default; depth is structural (hard offset shadows, no blur; tonal olive layering). Shadow vocabulary: `4px 4px 0 #141414` raised cards/panels, `2px 2px 0` badges/stickers/compact buttons, `6px 6px 0` How It Works showcase cards. **The No Blur Rule:** no gradients, blur/glass, or soft shadows; sole exception is the Dialog popup (`shadow-2xl` over `bg-black/50 backdrop-blur-sm`).
 
 ## Shapes
+
 - `2px` solid ink borders on cards, buttons, inputs, badges. Radius uniform 10px on UI rectangles (shadcn `--radius` token); pills for sticker badges and main CTAs (Header, Hero, CTA panel). Exceptions: How It Works cards 16px, Audience tiles 20px, CTA panel 28px.
 - Slight rotations (`-1deg` to `2deg`) on stickers/badges only; content straight. How It Works cards tilt as a whole (`-2deg` to `+1.5deg`).
 
 ## Components
+
 - **Header**: Paper bar, ink PW mark, anchor nav (How It Works, Audience, FAQ), no CTA button; Hero owns the primary action.
-- **Buttons**: Submit is Christmas red (AA-safe `#D22B38` with white 14px semibold label on dark surfaces), 44px, 10px radius, line-art gift mark, the single loud element on create. Row actions (Add item, Add song, Card theme trigger): 32px visual, 12px, `#272B1C` fill (hover `#2F341F`), 20px leading glyph/thumbnail, right-aligned on the label row, 44px hit areas. Focus rings: 1px ivory/40 on inputs; never ink on olive.
+- **Buttons**: Submit is ivory (`#E9EBDB` fill, ink `#1E2115` 14px semibold label, hover `#D8DCC4` — same treatment as the Done/Got-it buttons), 44px, 10px radius, send icon. Row actions (Add item, Add song, Card theme trigger): 32px visual, 12px, `#272B1C` fill (hover `#2F341F`), 20px leading glyph/thumbnail, right-aligned on the label row, 44px hit areas. Focus rings: 1px ivory/40 on inputs; never ink on olive.
 - **Inputs**: Olive Surface fill on Olive Night, no resting border, 40px tall; limit counter inside right (11px muted, screen-reader equivalent text); errors `#FF9AA5`.
-- **Create page**: full dark olive form, no card, spacing-only groups. Mode segmented pill (near-black selected) with per-mode helper line. From/To one row from `sm` (stacked on mobile), matching the card order; Secret swaps From for the codename panel with Shuffle regenerate. Message required (field auto-grows to a 320px cap, 480px on desktop, then scrolls with hidden scrollbar; no manual resize); Hint full-width field after it. Then **Optional extras** section: Wishlist and Song rows. Song dialog: separate search input + Search button (check for links, spinner while loading) for YouTube search or paste a YouTube or Spotify track link, up to fifteen results (six visible, scroll), arrow keys; YouTube rows have a Preview control that expands the row in place with the official embed (one at a time, click again to stop, no custom waveform or audio extraction); no dialog footer, remove via the trash icon beside the selected song on the form. Card theme dialog: searchable swatch list, pick applies and closes. A **Card Preview** mirrors theme, recipient, message, sender or codename, hint, gift item, and song live; its Card theme control sits above the card, the Card Preview label sits small and subtle at the bottom-right, and the card face itself is not interactive; the preview omits the share square so the song and message keep more room. Submit leads to the sealed success panel (codename/name, copy/share, create another); on mobile it sticks to a bottom bar with safe-area padding, static from `sm` up.
+- **Create page**: full dark olive form, no card, spacing-only groups. Mode segmented pill (near-black selected) with per-mode helper line. From/To one row from `sm` (stacked on mobile), matching the card order; Secret swaps From for the codename panel with Shuffle regenerate. Message required (field auto-grows to a 320px cap, 480px on desktop, then scrolls with hidden scrollbar; no manual resize); Then **Optional extras** section: Song and Wishlist rows. Song dialog: full-width search input (magnifier icon at idle, clear X while typing; Enter submits the search or a pasted link, spinner while loading) for Apple Music (iTunes) and YouTube search or paste a YouTube, Spotify, or Apple Music track link, up to fifteen results per source with Apple Music rows first (six visible, scroll), arrow keys, and a muted notice only when Apple Music is unavailable and YouTube fills in; YouTube rows have a Preview control that expands the row in place with the official embed and iTunes rows play their 30-second clip in a pinned gold panel above the results (custom play/pause, decorative bars, no seek or segment choice; results scroll beneath) with the official Listen on Apple Music SVG badge linked to the track and "Preview provided courtesy of iTunes" attribution (badge kept unmodified at 30px high, one at a time, click a row or its Preview control to preview and click again to stop; Done attaches the previewed song, X cancels); YouTube embeds still expand in their row; a dedicated footer with a single smaller Done button appears only when results are showing; the picked song shows on a fixed-width trigger (thumbnail + truncated title) that never shifts the trash icon beside it. Card theme dialog: searchable swatch list, pick applies and closes. A **Card Preview** mirrors theme, recipient, message, sender or codename, gift item, and song live; its Card theme control sits above the card, the Card Preview label sits small and subtle at the bottom-right, and the card face itself is not interactive; the preview omits the share square so the song and message keep more room. Submit leads to the sealed success panel (codename/name, copy/share, create another); on mobile it sticks to a bottom bar with safe-area padding, static from `sm` up.
 - **Dialog**: Olive Surface popup, `max-w-md`, 14px radius (`rounded-xl`), blurred black/50 backdrop; header title + close above a search input and separate Search button; options 40px rows, active in Olive Selected. Song dialog is wider at `max-w-lg` with six visible result rows.
-- **Wish card and wall**: card face opens with an aligned muted `From:`/`To:` label column (bold truncated values), a bordered mode badge top-right (Open white, Secret ink with ivory text), then the message as the largest text, hint, and gift/song rows flowing under it; song strip uses 16:9 YouTube art or square 40px Spotify cover. The full date centered and the share square pin as a quiet footer. Sealed gift reveal is a real keyboard-accessible `<button>` with short scale/rotate; copy uses clipboard with "Copied" confirmation, native share when available else copy. Wall: Olive Night, Paper cards, paper buttons only, no red.
+- **Wish card and wall**: card face opens with an aligned muted `From:`/`To:` label column (bold truncated values), a bordered mode badge top-right (Open white, Secret ink with ivory text), then the message as the largest text, and gift/song rows flowing under it; song strip uses 16:9 YouTube art or square 40px Spotify/iTunes cover. The full date centered and the share square pin as a quiet footer. Sealed gift reveal is a real keyboard-accessible `<button>` with short scale/rotate; copy uses clipboard with "Copied" confirmation, native share when available else copy. Wall: Olive Night, Paper cards, paper buttons only, no red.
 - **Home sections**: `Countdown` to Dec 25 00:00 local; `Snowfall` overlay (`pointer-events-none`, low opacity); `StillPaskoSection` manifesto + 4 unDraw vignette cards (table, small gift, across distances, better days), static, no photos/testimonials; `AudienceSection` recipient-type cards with Secret/Open/Either badges, no fake stats.
 - **FaqSection**: full-bleed ink, Accordion rows (white text/chevrons, gold focus ring), `text-4xl` heading, 6 FAQs max. **Footer**: ink, brand blurb, section anchors, Create CTA, copyright; no legal/social links until real pages exist.
 - **shadcn/ui**: Button, Input, Textarea, Label, Badge, Field, RadioGroup, Toast, InputGroup, Spinner, Separator, Accordion, Dialog, Popover. Default styling first; brand tokens only where needed.
 
 ## Do's and Don'ts
+
 ### Do
+
 - Use flat colors, hard shadows, sticker badges, generous spacing, big readable type.
 - Accessibility commitments (touch targets, focus visibility, labels, reduced motion): `PRODUCT.md` § Accessibility & Inclusion.
+
 ### Don't
+
 - Don't use gradients, blur/glass, soft shadows, purple-blue palettes, stock-photo heroes, or autoplay media; don't change wish card layout or text colors per theme.
