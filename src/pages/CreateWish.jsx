@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import CardPreview from "@/components/create/CardPreview";
 import CreateNoticeDialog from "@/components/create/CreateNoticeDialog";
-import GiftMark from "@/components/create/GiftMark";
 import ModeSegmented from "@/components/create/ModeSegmented";
+import SendIcon from "@/components/icons/SendIcon";
 import WishFields from "@/components/create/WishFields";
 import WishSuccess from "@/components/create/WishSuccess";
 import SubpageShell from "@/components/layout/SubpageShell";
@@ -96,11 +96,15 @@ export default function CreateWish() {
                   <Button
                     type="submit"
                     size="lg"
-                    className="h-11 w-full rounded-lg bg-[#D22B38] font-semibold hover:bg-[#BE2530]"
+                    className="h-11 w-full rounded-lg bg-[#E9EBDB] font-semibold text-[#1E2115] hover:bg-[#D8DCC4]"
                     disabled={isSubmitting}
                     aria-busy={isSubmitting || undefined}
                   >
-                    {isSubmitting ? <Spinner /> : <GiftMark />}
+                    {isSubmitting ? (
+                      <Spinner />
+                    ) : (
+                      <SendIcon className="size-[18px]" aria-hidden="true" />
+                    )}
                     {isSubmitting ? "Creating wish" : "Create wish"}
                   </Button>
                 </div>
