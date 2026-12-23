@@ -48,11 +48,11 @@ Secret mode adds a live codename preview with regenerate. Open mode adds the req
 
 ## Homepage sections (in order)
 
-Hero → Still Pasko story → How It Works → "Say It Out Loud. Or Keep It Secret." → FAQ → CTA panel → footer.
-- **Still Pasko**: manifesto + 4 vignette cards (the table, a small gift, across distances, better days) on why Christmas still gathers Filipinos despite harder times and distance; static story beat between Hero and How It Works.
+Hero → How It Works → "Say It Out Loud. Or Keep It Secret." → FAQ → CTA panel → footer.
 - **Audience section**: 5-tile mosaic (1 list tile + 4 highlight tiles) by recipient type (crush, best friend, family & teachers, Secret Santa exchange, yourself), each showing a one-line example and a Secret/Open/Either badge. Static in v1 — no fake testimonials or stats.
 - **FAQ**: dark section, English only, 6 questions: account needed, Secret vs Open (include "don't put your real name in the message"), public visibility, wishlist one item, edit/delete limits, opening via link or wall search.
-- **Footer**: brand blurb, anchor links to existing sections, Create CTA, copyright bar. No legal/social links until real pages/accounts exist.
+- **Footer**: brand + tagline, Explore links (Home, Create, Wall, section anchors), Legal links, contact email, copyright bar.
+- **Legal pages**: `/privacy` and `/terms`, plain-language versions of how PaskoWish handles data and acceptable use (public wishes, no accounts or edits, browser-local drafts, third-party music services).
 
 ## MVP features
 

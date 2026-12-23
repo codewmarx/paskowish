@@ -13,7 +13,9 @@
 
 | Route      | Purpose                                          |
 | ---------- | ------------------------------------------------ |
-| `/`        | Home: hero, countdown, Still Pasko story, how it works, audience, FAQ, CTA, footer |
+| `/`        | Home: hero, countdown, how it works, audience, FAQ, CTA, footer |
+| `/privacy` | Privacy Policy (plain-language legal page)        |
+| `/terms`   | Terms of Service (plain-language legal page)      |
 | `/create`  | Create Secret or Open wish                       |
 | `/w/:slug` | Single shareable wish page (sealed gift reveal)  |
 | `/wall`    | All wishes, recipient-name search, Surprise Me   |

@@ -59,5 +59,5 @@ See `SPEC.md` (product), `ARCHITECTURE.md` (technical), and `DESIGN.md` (visual)
 
 ## Credits
 
-- Illustrations in the Still Pasko section (`src/assets/illustrations/`) are from [unDraw](https://undraw.co) by Katerina Limpitsouni — free to use with no attribution required. Two are recolored to the PaskoWish palette (`gifts.svg`, `better-days.svg`).
+- Hero illustrations (`src/assets/illustrations/decorate.svg`, `santa-claus.svg`, `cat-human.svg`) are from [unDraw](https://undraw.co) by Katerina Limpitsouni — free to use with no attribution required.
 - The Listen on Apple Music badge (`src/assets/icons/listen-on-apple-music.svg`) is Apple's official artwork, stored unmodified. Usage follows Apple's [Apple Music Identity Guidelines](https://www.apple.com/itunes/marketing-on-music/identity-guidelines.html).
