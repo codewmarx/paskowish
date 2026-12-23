@@ -14,7 +14,7 @@ export default function Countdown() {
       <div
         role="timer"
         aria-label="Countdown to Christmas Day"
-        className="w-full max-w-[320px] rounded-[24px] border border-white/10 bg-[#141414] px-5 py-4 text-white shadow-[4px_4px_0_#141414]"
+        className="w-full max-w-[320px] rounded-[24px] border border-[#E9EBDB]/10 bg-[#272B1C] px-5 py-4 text-[#E9EBDB]"
       >
         <p className="font-display text-center text-lg leading-none font-extrabold">
           Merry Christmas!
@@ -40,9 +40,9 @@ export default function Countdown() {
     <div
       role="timer"
       aria-label="Countdown to Christmas Day"
-      className="w-full max-w-[320px] rounded-[24px] border border-white/10 bg-[#141414] px-5 py-3.5 text-white"
+      className="w-full max-w-[320px] rounded-[24px] border border-[#E9EBDB]/10 bg-[#272B1C] px-5 py-3.5 text-[#E9EBDB]"
     >
-      <p className="text-center text-[11px] font-medium text-white/50">
+      <p className="text-center text-[11px] font-medium text-[#A6AA94]">
         Until{" "}
         {state.target.toLocaleDateString(undefined, { dateStyle: "medium" })}
       </p>
@@ -53,7 +53,7 @@ export default function Countdown() {
         {units.map((unit, i) => (
           <div key={unit.label} className="flex items-start gap-2.5">
             {i > 0 && (
-              <span className="pt-0.5 text-lg leading-none font-bold text-white/35">
+              <span className="pt-0.5 text-lg leading-none font-bold text-[#B9C27E]/60">
                 :
               </span>
             )}
@@ -61,7 +61,7 @@ export default function Countdown() {
               <span className="font-display text-2xl leading-none font-extrabold tabular-nums">
                 {unit.value}
               </span>
-              <span className="mt-1 text-[10px] font-medium text-white/45">
+              <span className="mt-1 text-[10px] font-medium text-[#A6AA94]">
                 {unit.label}
               </span>
             </div>

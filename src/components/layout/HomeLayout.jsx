@@ -8,7 +8,7 @@ export default function HomeLayout() {
     document.title = "PaskoWish";
   }, []);
   return (
-    <div className="flex min-h-dvh flex-col bg-[#FFF6E5] text-[#141414]">
+    <div className="flex min-h-dvh flex-col bg-[#1E2115] text-[#E9EBDB]">
       <Header />
       <main className="flex-1">
         <Outlet />

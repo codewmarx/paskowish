@@ -1,5 +1,4 @@
 import { Check, Lock, Mail, Plus } from "lucide-react";
-import { brutalBorder } from "@/lib/brutalStyles";
 
 const steps = [
   {
@@ -7,7 +6,7 @@ const steps = [
     title: "Write a wish",
     text: "Add a message and an optional wishlist for someone you love.",
     cardClass: "bg-[#FFFBF0] text-[#141414]",
-    numberClass: "text-[#141414]",
+    numberClass: "text-[#3A3F2C]",
     positionClass: "-rotate-2 md:translate-y-6",
     mini: "wish",
   },
@@ -37,7 +36,7 @@ function DottedArrow({ className }) {
       viewBox="0 0 80 32"
       fill="none"
       aria-hidden="true"
-      className={`pointer-events-none absolute -top-9 hidden w-20 text-[#141414] lg:block ${className}`}
+      className={`pointer-events-none absolute -top-9 hidden w-20 text-[#E9EBDB]/40 lg:block ${className}`}
     >
       <path
         d="M4 24 C24 6 48 4 68 13"
@@ -61,16 +60,16 @@ function MiniWish() {
   return (
     <div
       aria-hidden="true"
-      className={`flex items-center gap-3 rounded-xl bg-white p-3 ${brutalBorder}`}
+      className="flex items-center gap-3 rounded-xl border border-[#E9EBDB]/15 bg-[#1E2115] p-3"
     >
-      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#E63946] text-white">
+      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#FFC300] text-[#141414]">
         <Mail className="size-4" />
       </span>
       <span className="flex-1 space-y-2">
-        <span className="block h-2.5 w-24 rounded-full bg-[#141414]/70" />
-        <span className="block h-2.5 w-14 rounded-full bg-[#141414]/30" />
+        <span className="block h-2.5 w-24 rounded-full bg-[#E9EBDB]/70" />
+        <span className="block h-2.5 w-14 rounded-full bg-[#E9EBDB]/35" />
       </span>
-      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#1D7874] text-white">
+      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#B9C27E] text-[#141414]">
         <Check className="size-3.5" />
       </span>
     </div>
@@ -123,12 +122,12 @@ function MiniVisual({ kind }) {
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="overflow-x-clip bg-[#FFF6E5]">
+    <section id="how-it-works" className="overflow-x-clip">
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
-        <h2 className="font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-5xl">
+        <h2 className="font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.04em] text-[#E9EBDB] sm:text-5xl">
           How it works
           <br />
-          in three steps.
+          in three steps<span className="text-[#B9C27E]">.</span>
         </h2>
 
         <div className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-6 lg:gap-8">
@@ -138,7 +137,7 @@ export default function HowItWorks() {
           {steps.map((step, i) => (
             <article
               key={step.title}
-              className={`rounded-2xl p-6 transition-transform duration-300 hover:rotate-0 sm:p-7 ${step.cardClass} ${step.positionClass} ${brutalBorder} shadow-[6px_6px_0_#141414]`}
+              className={`rounded-2xl border-2 border-[#E9EBDB]/10 p-6 transition-transform duration-300 hover:rotate-0 sm:p-7 ${step.cardClass} ${step.positionClass}`}
             >
               <span
                 aria-hidden="true"
