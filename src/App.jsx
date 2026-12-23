@@ -4,6 +4,8 @@ import ScrollToTop from "@/components/layout/ScrollToTop";
 import { Toaster } from "@/components/ui/toast";
 import CreateWish from "@/pages/CreateWish";
 import Home from "@/pages/Home";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
 import Wall from "@/pages/Wall";
 
 export default function App() {
@@ -16,6 +18,8 @@ export default function App() {
         </Route>
         <Route path="create" element={<CreateWish />} />
         <Route path="wall" element={<Wall />} />
+        <Route path="privacy" element={<PrivacyPolicy />} />
+        <Route path="terms" element={<TermsOfService />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Toaster />
