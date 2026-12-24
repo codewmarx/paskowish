@@ -1,6 +1,7 @@
 import { searchItunesSongs } from "../itunes";
 import { searchYouTubeSongs } from "../youtube";
 import { SONG_PROVIDERS } from "./config";
+import { SongSearchError } from "./errors";
 import { normalizeSong } from "./song";
 
 function normalizeSongs(songs) {
@@ -16,6 +17,9 @@ export async function searchSongs(rawQuery) {
   try {
     appleSongs = normalizeSongs(await searchItunesSongs(rawQuery));
   } catch (error) {
+    // Local cooldown/per-tab guards should surface immediately; only real
+    // upstream failures should spend YouTube's tiny daily quota.
+    if (error instanceof SongSearchError && error.local) throw error;
     appleError = error;
   }
 

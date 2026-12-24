@@ -25,6 +25,7 @@ export const YOUTUBE_LIMITS = {
   sessionLimit: 20,
   timeoutMs: 10000,
   cacheSize: 20,
+  quotaBlockMs: 60 * 60 * 1000,
 };
 
 export const YOUTUBE_STORAGE_KEYS = {

@@ -14,6 +14,8 @@ import { youtubeThumbnail } from "./thumbnail";
 
 const SEARCH_FIELDS = "items(id/videoId,snippet(title,channelTitle))";
 
+let quotaBlockedUntil = 0;
+
 const QUOTA_REASONS = ["quotaExceeded", "dailyLimitExceeded"];
 const CONFIG_REASONS = [
   "keyInvalid",
@@ -60,6 +62,10 @@ export async function searchYouTubeSongs(rawQuery) {
     return cache[cacheKey];
   }
 
+  if (Date.now() < quotaBlockedUntil) {
+    throw new SongSearchError(SONG_ERROR.QUOTA);
+  }
+
   beginSearch();
 
   const url = new URL(YOUTUBE_ENDPOINTS.search);
@@ -74,7 +80,11 @@ export async function searchYouTubeSongs(rawQuery) {
   completeSearch();
 
   if (!ok) {
-    throw new SongSearchError(searchErrorKind(status, data));
+    const kind = searchErrorKind(status, data);
+    if (kind === SONG_ERROR.QUOTA) {
+      quotaBlockedUntil = Date.now() + YOUTUBE_LIMITS.quotaBlockMs;
+    }
+    throw new SongSearchError(kind);
   }
 
   if (!data) {

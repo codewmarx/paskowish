@@ -26,10 +26,26 @@ const LOOKUP_FIXED_PARAMS = {
   country: "ph",
 };
 
-function sendJson(res, status, body) {
+// Apple allows roughly 20 calls/minute per IP. Each deployed function only
+// serves one resource (search or lookup), so keep separate conservative
+// budgets under that combined ceiling, plus short-lived public metadata caches
+// that also let Vercel's CDN absorb repeated queries.
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const STALE_CACHE_TTL_MS = 30 * 60 * 1000;
+const CACHE_MAX_ENTRIES = 200;
+const BUDGET_WINDOW_MS = 60 * 1000;
+const UPSTREAM_BUDGET = { search: 10, lookup: 8 };
+const PUBLIC_CACHE_CONTROL =
+  "public, max-age=0, s-maxage=300, stale-while-revalidate=600";
+
+const responseCache = new Map();
+const inFlight = new Map();
+const upstreamRequests = { search: [], lookup: [] };
+
+function sendJson(res, status, body, cacheControl = "no-store") {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Cache-Control", cacheControl);
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.end(JSON.stringify(body));
 }
@@ -66,6 +82,94 @@ function buildUpstreamParams(resource, params) {
   return new URLSearchParams({ ...LOOKUP_FIXED_PARAMS, id });
 }
 
+function readCache(key, now) {
+  const entry = responseCache.get(key);
+  if (!entry) return null;
+  if (now - entry.storedAt > STALE_CACHE_TTL_MS) {
+    responseCache.delete(key);
+    return null;
+  }
+  return entry;
+}
+
+function writeCache(key, status, data, now) {
+  if (responseCache.has(key)) responseCache.delete(key);
+  responseCache.set(key, { status, data, storedAt: now });
+  while (responseCache.size > CACHE_MAX_ENTRIES) {
+    responseCache.delete(responseCache.keys().next().value);
+  }
+}
+
+function reserveUpstreamCall(resource, now) {
+  const times = upstreamRequests[resource];
+  while (times.length > 0 && now - times[0] >= BUDGET_WINDOW_MS) {
+    times.shift();
+  }
+  if (times.length >= UPSTREAM_BUDGET[resource]) return false;
+  times.push(now);
+  return true;
+}
+
+async function fetchItunes(resource, params) {
+  const upstream = new URL(`${ITUNES_ORIGIN}/${resource}`);
+  upstream.search = params.toString();
+
+  let upstreamResponse;
+  try {
+    upstreamResponse = await fetch(upstream, {
+      method: "GET",
+      headers: {
+        accept: "application/json",
+        "user-agent": PROXY_USER_AGENT,
+      },
+      redirect: "manual",
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+  } catch {
+    return { error: "upstream_unreachable", status: 502 };
+  }
+
+  // Never forward an Apple redirect (e.g. Location: musics://...) to the browser.
+  if (upstreamResponse.status >= 300 && upstreamResponse.status < 400) {
+    return { error: "upstream_redirect", status: 502 };
+  }
+
+  const data = await upstreamResponse.json().catch(() => null);
+  if (data === null) {
+    return {
+      error: "upstream_invalid_response",
+      status: upstreamResponse.ok ? 502 : upstreamResponse.status,
+    };
+  }
+
+  return {
+    status: upstreamResponse.status,
+    ok: upstreamResponse.ok,
+    data,
+  };
+}
+
+function sendOutcome(res, outcome, cacheKey, cached) {
+  if (outcome.ok) {
+    writeCache(cacheKey, outcome.status, outcome.data, Date.now());
+    sendJson(res, outcome.status, outcome.data, PUBLIC_CACHE_CONTROL);
+    return;
+  }
+
+  // On upstream errors, keep serving recent public metadata when possible.
+  if (cached) {
+    sendJson(res, cached.status, cached.data, PUBLIC_CACHE_CONTROL);
+    return;
+  }
+
+  if (outcome.error) {
+    sendJson(res, outcome.status, { error: outcome.error });
+    return;
+  }
+
+  sendJson(res, outcome.status, outcome.data);
+}
+
 export function createItunesHandler(resource) {
   if (resource !== "search" && resource !== "lookup") {
     throw new Error(`Unsupported iTunes resource: ${resource}`);
@@ -92,39 +196,42 @@ export function createItunesHandler(resource) {
       return;
     }
 
-    const upstream = new URL(`${ITUNES_ORIGIN}/${resource}`);
-    upstream.search = params.toString();
+    const cacheKey = `${resource}:${params.toString().toLowerCase()}`;
+    const now = Date.now();
+    const cached = readCache(cacheKey, now);
 
-    let upstreamResponse;
+    if (cached && now - cached.storedAt < CACHE_TTL_MS) {
+      sendJson(res, cached.status, cached.data, PUBLIC_CACHE_CONTROL);
+      return;
+    }
+
+    const pending = inFlight.get(cacheKey);
+    if (pending) {
+      const outcome = await pending;
+      sendOutcome(res, outcome, cacheKey, cached);
+      return;
+    }
+
+    if (!reserveUpstreamCall(resource, now)) {
+      if (cached) {
+        sendJson(res, cached.status, cached.data, PUBLIC_CACHE_CONTROL);
+        return;
+      }
+      res.setHeader("Retry-After", "60");
+      sendJson(res, 429, { error: "rate_limited" });
+      return;
+    }
+
+    const request = fetchItunes(resource, params);
+    inFlight.set(cacheKey, request);
+
+    let outcome;
     try {
-      upstreamResponse = await fetch(upstream, {
-        method: "GET",
-        headers: {
-          accept: "application/json",
-          "user-agent": PROXY_USER_AGENT,
-        },
-        redirect: "manual",
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
-    } catch {
-      sendJson(res, 502, { error: "upstream_unreachable" });
-      return;
+      outcome = await request;
+    } finally {
+      inFlight.delete(cacheKey);
     }
 
-    // Never forward an Apple redirect (e.g. Location: musics://...) to the browser.
-    if (upstreamResponse.status >= 300 && upstreamResponse.status < 400) {
-      sendJson(res, 502, { error: "upstream_redirect" });
-      return;
-    }
-
-    const data = await upstreamResponse.json().catch(() => null);
-    if (data === null) {
-      sendJson(res, upstreamResponse.ok ? 502 : upstreamResponse.status, {
-        error: "upstream_invalid_response",
-      });
-      return;
-    }
-
-    sendJson(res, upstreamResponse.status, data);
+    sendOutcome(res, outcome, cacheKey, cached);
   };
 }

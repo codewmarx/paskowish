@@ -9,7 +9,7 @@ export function beginItunesSearch() {
   const now = Date.now();
 
   if (now - lastSearchAt < ITUNES_LIMITS.cooldownMs) {
-    throw new SongSearchError(SONG_ERROR.COOLDOWN);
+    throw new SongSearchError(SONG_ERROR.COOLDOWN, { local: true });
   }
 
   lastSearchAt = now;

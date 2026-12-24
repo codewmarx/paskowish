@@ -9,9 +9,10 @@ export const SONG_ERROR = {
 };
 
 export class SongSearchError extends Error {
-  constructor(kind) {
+  constructor(kind, { local = false } = {}) {
     super(`Song request failed: ${kind}`);
     this.name = "SongSearchError";
     this.kind = kind;
+    this.local = local;
   }
 }

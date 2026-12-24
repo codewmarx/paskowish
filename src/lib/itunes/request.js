@@ -33,7 +33,7 @@ export async function requestItunesJson(url, beforeSend) {
   pruneRequests(now);
 
   if (requestTimes.length >= ITUNES_LIMITS.minuteLimit) {
-    throw new SongSearchError(SONG_ERROR.QUOTA);
+    throw new SongSearchError(SONG_ERROR.QUOTA, { local: true });
   }
 
   beforeSend?.();
