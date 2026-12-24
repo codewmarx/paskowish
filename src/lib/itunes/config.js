@@ -1,7 +1,8 @@
 // Keyless iTunes Search API access (no API key, account, or login). Metadata
 // goes through the same-origin proxy because Apple intermittently redirects
 // browser/mobile User-Agent requests to musics://. Dev/preview use the Vite
-// proxy; Vercel serves api/itunes/search.js and lookup.js.
+// proxy; Vercel serves api/itunes/search.js and lookup.js. Apple's search
+// endpoint omits explicit tracks, so search falls back to artist lookup.
 export const ITUNES_ENDPOINTS = {
   search: "/api/itunes/search",
   lookup: "/api/itunes/lookup",
@@ -33,7 +34,6 @@ export const ITUNES_LOOKUP_PARAMS = {
 // Apple asks for ~20 calls/minute per client (search and lookup combined).
 export const ITUNES_LIMITS = {
   cooldownMs: 2000,
-  sessionLimit: 20,
   minuteLimit: 20,
   minuteWindowMs: 60000,
   timeoutMs: 10000,
@@ -42,6 +42,5 @@ export const ITUNES_LIMITS = {
 };
 
 export const ITUNES_STORAGE_KEYS = {
-  cache: "paskowish.itunesSearchCache.v2",
-  count: "paskowish.itunesSearchCount",
+  cache: "paskowish.itunesSearchCache.v3",
 };

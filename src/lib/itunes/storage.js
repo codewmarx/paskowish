@@ -1,18 +1,10 @@
 import { ITUNES_LIMITS, ITUNES_STORAGE_KEYS } from "./config";
 
-function readSession(key, fallback) {
-  try {
-    return window.sessionStorage.getItem(key) ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 function writeSession(key, value) {
   try {
     window.sessionStorage.setItem(key, value);
   } catch {
-    // Storage can be unavailable in private browsing. The guard fails open.
+    // Storage can be unavailable in private browsing; caching is best-effort.
   }
 }
 
@@ -37,11 +29,3 @@ export function writeItunesSearchCache(cache) {
   );
 }
 
-export function readItunesSearchCount() {
-  return Number(readSession(ITUNES_STORAGE_KEYS.count, "0")) || 0;
-}
-
-export function incrementItunesSearchCount() {
-  const next = readItunesSearchCount() + 1;
-  writeSession(ITUNES_STORAGE_KEYS.count, String(next));
-}

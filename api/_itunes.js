@@ -12,8 +12,8 @@ const SEARCH_LIMIT_MAX = 25;
 const SEARCH_LIMIT_DEFAULT = 15;
 const TRACK_ID_PATTERN = /^\d{1,12}$/;
 
-// Keep the proxy aligned with the picker's PH, non-explicit search. Fixed
-// params may be repeated with these values but are always sent upstream.
+// Keep the proxy aligned with the picker's PH search. Fixed params may be
+// repeated with these values but are always sent upstream.
 const SEARCH_FIXED_PARAMS = {
   media: "music",
   entity: "song",

@@ -23,10 +23,15 @@ const ERROR_COPY = {
 };
 
 function availabilityNotice(unavailable, hasResults) {
-  if (!unavailable.includes(SONG_PROVIDERS.ITUNES)) return "";
-  return hasResults
-    ? "Apple Music results are unavailable right now. Showing YouTube results."
-    : "Apple Music results are unavailable right now.";
+  if (unavailable.includes(SONG_PROVIDERS.ITUNES)) {
+    return hasResults
+      ? "Apple Music results are unavailable right now. Showing YouTube results."
+      : "Apple Music results are unavailable right now.";
+  }
+  if (!hasResults && unavailable.includes(SONG_PROVIDERS.YOUTUBE)) {
+    return "YouTube search is unavailable right now.";
+  }
+  return "";
 }
 
 export default function useSongSearch({ activeIndex, setActiveIndex, onSelect }) {
@@ -69,8 +74,8 @@ export default function useSongSearch({ activeIndex, setActiveIndex, onSelect })
     setActiveIndex(0);
   }
 
-  async function handleSubmit() {
-    const trimmed = query.trim();
+  async function runSearch(rawQuery) {
+    const trimmed = rawQuery.trim();
     if (!trimmed || isLoading) return;
 
     const requestId = requestRef.current + 1;
@@ -81,7 +86,7 @@ export default function useSongSearch({ activeIndex, setActiveIndex, onSelect })
     setResults([]);
 
     try {
-      if (isLink) {
+      if (isSongLink(trimmed)) {
         const song = await resolveSongLink(trimmed);
         if (requestId !== requestRef.current) return;
         if (!song) {
@@ -107,6 +112,16 @@ export default function useSongSearch({ activeIndex, setActiveIndex, onSelect })
       );
       setStatus("error");
     }
+  }
+
+  function handleSubmit() {
+    return runSearch(query);
+  }
+
+  function searchArtist(name) {
+    if (isLoading) return;
+    setQuery(name);
+    void runSearch(name);
   }
 
   function handleQueryChange(event) {
@@ -141,6 +156,7 @@ export default function useSongSearch({ activeIndex, setActiveIndex, onSelect })
     providerNotice,
     statusText,
     handleSubmit,
+    searchArtist,
     handleQueryChange,
     clearQuery,
     reset,
