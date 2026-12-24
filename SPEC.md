@@ -31,7 +31,7 @@ There is no Direct/private mode in v1. Every wish appears on the wall.
 - **Song (optional)**: one song per wish, YouTube or Apple Music (iTunes) by search or link paste, Spotify by pasting a track link; stored as provider and ID only. Search lists Apple Music results first and YouTube after; if Apple Music is unavailable, YouTube results still show with a muted notice, while a YouTube outage alone stays silent. YouTube search results preview on click inside the picker through the official embed; iTunes search results preview a 30-second clip on click in a pinned panel above the results (play/pause only, no segment choice; results scroll beneath), Clicking a result previews it without attaching; Done attaches the previewed song (X cancels), and the picked song shows on a fixed-width button on the form. One preview at a time, no autoplay, playlists, or multiple songs.
 - **Theme**: one named card theme (see `DESIGN.md`)
 - **Mode**: Open or Secret, chosen with segmented pills; Open is the default. No share toggle: copy and share are always available after posting.
-- **Card Preview**: desktop shows a live preview beside the form, mirroring theme, recipient, message, sender or codename, wishlist item, and song. Hidden below `lg`; not interactive.
+- **Card Preview**: desktop shows a live preview beside the form, mirroring theme, recipient, message, sender or codename, wishlist item, and song. Below `lg` it sits between the title and the form and scrolls with the page; not interactive.
 - **First-visit notice**: once per browser session (`sessionStorage`), a short dialog explains the kindness rule, that long messages scroll inside the card preview, and that Secret mode shows only a codename. The draft-restored toast defers to it and appears on the next load.
 
 Secret mode adds a live codename preview with regenerate. Open mode adds the required From field (max 20).
@@ -48,8 +48,9 @@ Secret mode adds a live codename preview with regenerate. Open mode adds the req
 
 ## Homepage sections (in order)
 
-Hero → How It Works → "Say It Out Loud. Or Keep It Secret." → FAQ → CTA panel → footer.
-- **Audience section**: 5-tile mosaic (1 list tile + 4 highlight tiles) by recipient type (crush, best friend, family & teachers, Secret Santa exchange, yourself), each showing a one-line example and a Secret/Open/Either badge. Static in v1 — no fake testimonials or stats.
+Hero → Features → How It Works → "Say It Out Loud. Or Keep It Secret." → FAQ → CTA panel → footer.
+- **Features**: right-aligned header and a compact phone-mockup showcase after the hero: song picker, live card preview, card themes.
+- **Audience section**: one framed panel ("Six ways to say it" with a supporting paragraph) and a black Secret/Open toggle that dims the other mode's cells; all six distinct examples (your crush, Secret Santa exchange, someone you miss, best friend, family & everyone, your list pinned) stay visible in an ink deck with mode badges. Static in v1 — no fake testimonials or stats.
 - **FAQ**: dark section, English only, 6 questions: account needed, Secret vs Open (include "don't put your real name in the message"), public visibility, wishlist one item, edit/delete limits, opening via link or wall search.
 - **Footer**: brand + tagline, Explore links (Home, Create, Wall, section anchors), Legal links, contact email, copyright bar.
 - **Legal pages**: `/privacy` and `/terms`, plain-language versions of how PaskoWish handles data and acceptable use (public wishes, no accounts or edits, browser-local drafts, third-party music services).
@@ -63,7 +64,7 @@ Hero → How It Works → "Say It Out Loud. Or Keep It Secret." → FAQ → CTA 
 - Optional wishlist item, copy-link and native share always available
 - Optional song (YouTube or Apple Music search or link paste, Spotify track link paste); wish page plays it on click, wall shows a badge only
 - Christmas countdown and Surprise Me
-- Homepage audience section ("Say It Out Loud. Or Keep It Secret.") and dark FAQ section
+- Homepage features showcase, audience section ("Say It Out Loud. Or Keep It Secret."), and dark FAQ section
 
 ## Explicit non-goals (v1)
 

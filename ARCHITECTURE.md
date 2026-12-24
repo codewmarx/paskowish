@@ -13,7 +13,7 @@
 
 | Route      | Purpose                                          |
 | ---------- | ------------------------------------------------ |
-| `/`        | Home: hero, countdown, how it works, audience, FAQ, CTA, footer |
+| `/`        | Home: hero, countdown, features, how it works, audience, FAQ, CTA, footer |
 | `/privacy` | Privacy Policy (plain-language legal page)        |
 | `/terms`   | Terms of Service (plain-language legal page)      |
 | `/create`  | Create Secret or Open wish                       |
@@ -32,7 +32,7 @@
 | `recipient_name`    | text        | Required                                             |
 | `sender_name`       | text null   | Required by UI for Open; always null for Secret      |
 | `codename`          | text null   | Generated for Secret only                            |
-| `message`           | text        | Required, max 500 chars (DB check)                   |
+| `message`           | text        | Required, max 1000 chars (DB check)                  |
 | `theme`             | text        | Named theme key only, never raw user colors          |
 | `song_provider`     | text null   | Optional song; `youtube`, `spotify`, or `itunes`    |
 | `song_id`           | text null   | Both null, or 11-char YouTube / 22-char Spotify / numeric iTunes ID (DB check below) |
@@ -69,7 +69,7 @@ No `is_public` column: in v1 every wish is on the wall. Song check: both null, o
 
 ```text
 src/main.jsx (BrowserRouter), src/App.jsx (routes)
-src/pages/ (Home, CreateWish, Wall; WishPage next)
+src/pages/ (Home, CreateWish, Wall, PrivacyPolicy, TermsOfService; WishPage next)
 src/components/ (home/ sections, layout/ chrome, create/ form, song/ card rows, ui/ shadcn)
 src/hooks/ (useCreateWishForm, useSongSearch)
 src/lib/ (codename, countdown, themes, wishValidation; songs/ public layer, youtube/, spotify/, and itunes/ providers)

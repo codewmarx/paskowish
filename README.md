@@ -2,7 +2,7 @@
 
 Create and share a Christmas message and optional wishlist by link, and browse all wishes on a public wall. No login needed.
 
-**Status:** Homepage skeleton is in the repo. The create flow, wish pages, wall search, and Supabase data layer are next in the build order (see `ARCHITECTURE.md`).
+**Status:** Homepage and create flow (with song picker) are built. Wish pages, wall data/search, and the Supabase data layer are next in the build order (see `ARCHITECTURE.md`).
 
 ## How it works
 
@@ -59,5 +59,5 @@ See `SPEC.md` (product), `ARCHITECTURE.md` (technical), and `DESIGN.md` (visual)
 
 ## Credits
 
-- Hero illustrations (`src/assets/illustrations/decorate.svg`, `santa-claus.svg`, `cat-human.svg`) are from [unDraw](https://undraw.co) by Katerina Limpitsouni — free to use with no attribution required.
+- Hero illustrations (`src/assets/illustrations/decorate-animated.svg`, `santa-claus-animated.svg`, `cat-human-animated.svg`) are from [GetIllustrations](https://getillustrations.com/); animations by [SketchValley](https://sketchvalley.com/).
 - The Listen on Apple Music badge (`src/assets/icons/listen-on-apple-music.svg`) is Apple's official artwork, stored unmodified. Usage follows Apple's [Apple Music Identity Guidelines](https://www.apple.com/itunes/marketing-on-music/identity-guidelines.html).
