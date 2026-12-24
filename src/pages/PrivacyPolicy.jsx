@@ -43,7 +43,7 @@ const sections = [
   {
     heading: "Keeping and removing data",
     paragraphs: [
-      "Posted wishes stay on the wall because there is no account system to edit or delete them with. If a wish contains private information about you and you want it reviewed, email garado602@gmail.com and I will do our best to help.",
+      "Posted wishes stay on the wall because there is no account system to edit or delete them with. If a wish contains private information about you and you want it reviewed, email garado602@gmail.com and I will do my best to help.",
     ],
   },
   {
