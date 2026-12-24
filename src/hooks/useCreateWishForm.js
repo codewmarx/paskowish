@@ -166,6 +166,23 @@ export default function useCreateWishForm() {
     setCodename(generateCodename());
   }
 
+  function resetDraft() {
+    if (isSubmitting) return;
+    clearDraft();
+    setRecipient("");
+    setSender("");
+    setMessage("");
+    setItems([]);
+    setSongState(null);
+    setErrors({});
+    setCodename(generateCodename());
+    window.requestAnimationFrame(() => {
+      formRef.current
+        ?.querySelector('input:not([type="radio"]), textarea')
+        ?.focus({ preventScroll: true });
+    });
+  }
+
   return {
     mode,
     recipient,
@@ -191,5 +208,6 @@ export default function useCreateWishForm() {
     regenerateCodename,
     handleSubmit,
     handleCreateAnother,
+    resetDraft,
   };
 }
