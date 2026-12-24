@@ -17,7 +17,7 @@ const sections = [
   {
     heading: "No edits or deletes after posting",
     paragraphs: [
-      "Because PaskoWish has no accounts or login, wishes cannot be edited or deleted after posting. Please double-check the recipient name, message, wishlist item, and song before you create a wish. If something private ends up in a posted wish, contact us at garado602@gmail.com and we will do our best to help.",
+      "Because PaskoWish has no accounts or login, wishes cannot be edited or deleted after posting. Please double-check the recipient name, message, wishlist item, and song before you create a wish. If something private ends up in a posted wish, contact me at garado602@gmail.com and I will do my best to help.",
     ],
   },
   {

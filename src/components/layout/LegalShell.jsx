@@ -41,7 +41,7 @@ export default function LegalShell({ title, updated, intro, sections }) {
       </div>
 
       <p className="mt-12 border-t border-[#E9EBDB]/10 pt-6 text-sm leading-relaxed font-medium text-[#A6AA94]">
-        Questions? Email us at{" "}
+        Questions? Email me at{" "}
         <a
           href="mailto:garado602@gmail.com"
           className="font-semibold text-[#E9EBDB] underline-offset-4 hover:underline"
