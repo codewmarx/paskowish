@@ -1,4 +1,5 @@
 import { Check, Lock, Mail, Plus } from "lucide-react";
+import { brutalBorder } from "@/lib/brutalStyles";
 
 const steps = [
   {
@@ -137,7 +138,7 @@ export default function HowItWorks() {
           {steps.map((step, i) => (
             <article
               key={step.title}
-              className={`rounded-2xl border-2 border-[#E9EBDB]/10 p-6 transition-transform duration-300 hover:rotate-0 sm:p-7 ${step.cardClass} ${step.positionClass}`}
+              className={`rounded-2xl p-6 transition-transform duration-300 hover:rotate-0 sm:p-7 ${step.cardClass} ${step.positionClass} ${brutalBorder} shadow-[6px_6px_0_#141414]`}
             >
               <span
                 aria-hidden="true"

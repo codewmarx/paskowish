@@ -39,7 +39,7 @@ export default function Header() {
           <Link to="/wall" className={navClass}>
             Browse
           </Link>
-          <a href="#audience" className={navClass}>
+          <a href="#features" className={navClass}>
             Features
           </a>
           <a href="#how-it-works" className={navClass}>
@@ -104,7 +104,7 @@ export default function Header() {
             />
           </Link>
           <a
-            href="#audience"
+            href="#features"
             onClick={() => setOpen(false)}
             className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-semibold text-[#E9EBDB] transition-colors hover:bg-[#272B1C] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none"
           >

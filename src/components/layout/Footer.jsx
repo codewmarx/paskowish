@@ -47,6 +47,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <a href="#features" className={linkClass}>
+                  Features
+                </a>
+              </li>
+              <li>
                 <a href="#how-it-works" className={linkClass}>
                   How It Works
                 </a>
