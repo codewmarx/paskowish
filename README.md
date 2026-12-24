@@ -2,19 +2,20 @@
 
 Create and share a Christmas message and optional wishlist by link, and browse all wishes on a public wall. No login needed.
 
-**Status:** Homepage and create flow (with song picker) are built. Wish pages, wall data/search, and the Supabase data layer are next in the build order (see `ARCHITECTURE.md`).
+**Status:** MVP flows are built: homepage, create form with live preview and song picker, public wall with recipient search and expanded-card modal, `/w/:slug` shared links, and Supabase-backed storage. Ready to deploy on Vercel.
 
 ## How it works
 
 - **Secret Wish** — your real name is never asked for or stored; your wish appears on the wall under a random codename.
 - **Open Wish** — your name appears with your wish, and share/copy-link buttons are always shown.
-- Wishes open as sealed cards. An optional wishlist item and optional song can be attached; songs come from YouTube or Apple Music search or pasted YouTube/Spotify/Apple Music track links.
+- **Wall** — every wish is public; compact fixed-height cards open a floating modal with the full message, wishlist item, song playback, date/time, and a share-link icon for `/w/:slug`.
+- An optional wishlist item and optional song can be attached; songs come from YouTube or Apple Music search or pasted YouTube/Spotify/Apple Music track links.
 
 ## Tech stack
 
 - Vite + React (JavaScript/JSX) + React Router
 - Tailwind CSS v4 + shadcn/ui (Base UI, Vega preset), neo-brutalist design
-- Supabase (Postgres + Row Level Security) — setup pending
+- Supabase (Postgres + Row Level Security)
 - OxLint
 
 ## Getting started
@@ -26,6 +27,8 @@ npm install
 cp .env.example .env.local   # then fill in your Supabase values
 npm run dev
 ```
+
+If you are using a fresh Supabase project, run `supabase/migrations/20261224120000_init.sql` in the Supabase SQL Editor before creating wishes.
 
 ## Commands
 
@@ -39,20 +42,28 @@ npm run dev
 
 | Variable | Required | Notes |
 | --- | --- | --- |
-| `VITE_SUPABASE_URL` | Yes (when data layer lands) | Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | Yes (when data layer lands) | Anon/public key only — never the service_role key |
-| `VITE_YOUTUBE_API_KEY` | No (search falls back to paste-a-link; Apple Music search is keyless) | Public in the bundle; restrict by HTTP referrer and to YouTube Data API v3 |
+| `VITE_SUPABASE_URL` | Yes | Supabase project URL (base `https://<ref>.supabase.co`, no `/rest/v1`) |
+| `VITE_SUPABASE_ANON_KEY` | Yes | Anon/publishable key only — never the service_role key |
+| `VITE_YOUTUBE_API_KEY` | No | YouTube Data API v3 search key; public in the bundle, so restrict by HTTP referrer and to YouTube Data API v3 |
 
-`.env.local` is git-ignored; never commit real values.
+`.env.local` is git-ignored; never commit real values. Vite bakes `VITE_*` variables into the build, so add them in Vercel and redeploy after changes.
+
+## Deploy on Vercel
+
+1. Import the repository into Vercel (Framework Preset **Vite**, build `npm run build`, output `dist`).
+2. Add `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_YOUTUBE_API_KEY` under Project → Settings → Environment Variables for Production (and Preview if needed), then redeploy.
+3. `vercel.json` rewrites non-API paths to `index.html` for React Router. `api/itunes/search.js` and `api/itunes/lookup.js` deploy automatically as Vercel Functions; Apple Music/iTunes needs no API key.
+4. Restrict the YouTube API key by HTTP referrer to your production domain (and `localhost` for dev) and to YouTube Data API v3 only.
 
 ## Project structure
 
 ```text
-src/pages/       Route pages (Home, CreateWish, WishPage, Wall)
+src/pages/       Route pages (Home, CreateWish, Wall)
 src/components/  home/ sections, layout/ chrome, create/ form, song/ card rows, ui/ shadcn
-src/hooks/       Form state (useCreateWishForm), song search (useSongSearch)
-src/lib/         Supabase client, style constants, validation, helpers, songs/ public layer, youtube/, spotify/, and itunes/ providers
-api/itunes/      Vercel functions (search.js, lookup.js) proxying Apple's metadata endpoints same-origin (dev uses the Vite proxy)
+src/hooks/       Form state, wall/shared-wish loading, draft notice
+src/lib/         Supabase client, wishes/, songs/, themes, validation, helpers
+api/itunes/      Vercel functions proxying Apple's metadata endpoints same-origin
+supabase/        Database migration (schema, constraints, RLS)
 ```
 
 See `SPEC.md` (product), `ARCHITECTURE.md` (technical), and `DESIGN.md` (visual) for the full plan.

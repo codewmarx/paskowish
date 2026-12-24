@@ -56,10 +56,6 @@ export function validateWish({
       next.name = `Use ${WISH_LIMITS.itemName} characters or less.`;
     }
 
-    if (item.link.trim() && !/^https?:\/\/\S+$/i.test(item.link.trim())) {
-      next.link = "Use a full link that starts with https://";
-    }
-
     if (Object.keys(next).length > 0) itemErrors[item.id] = next;
   });
 

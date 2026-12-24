@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { generateCodename, stripCodenameNumber } from "@/lib/codename";
 import { validateWish } from "@/lib/wishValidation";
 import { normalizeSong } from "@/lib/songs";
+import { createWish } from "@/lib/wishes";
 
 const DRAFT_KEY = "paskowish.create.draft";
 
@@ -48,6 +49,7 @@ export default function useCreateWishForm() {
   const [song, setSongState] = useState(draftSong);
   const [themeKey, setThemeKey] = useState(draft?.themeKey ?? "blue");
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(null);
   const formRef = useRef(null);
@@ -115,8 +117,9 @@ export default function useCreateWishForm() {
     setCodename(generateCodename());
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    if (isSubmitting) return;
 
     const nextErrors = validateWish({
       mode,
@@ -127,6 +130,7 @@ export default function useCreateWishForm() {
       song,
     });
     setErrors(nextErrors);
+    setSubmitError("");
 
     if (Object.keys(nextErrors).length > 0) {
       // Two frames so React has committed aria-invalid before querying.
@@ -147,14 +151,33 @@ export default function useCreateWishForm() {
     }
 
     setIsSubmitting(true);
-    window.setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const wish = await createWish({
+        mode,
+        recipient,
+        sender,
+        codename,
+        message,
+        items,
+        song,
+        themeKey,
+      });
       clearDraft();
-      setSubmitted({ mode, codename, sender, recipient, message, song });
-    }, 600);
+      setSubmitted(wish);
+    } catch (error) {
+      if (error?.fields) {
+        setErrors((current) => ({ ...current, ...error.fields }));
+      }
+      setSubmitError(
+        error?.message || "Could not save your wish. Try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
-  function handleCreateAnother() {
+  function handleSuccessDismiss() {
     clearDraft();
     setSubmitted(null);
     setRecipient("");
@@ -163,6 +186,7 @@ export default function useCreateWishForm() {
     setItems([]);
     setSong(null);
     setErrors({});
+    setSubmitError("");
     setCodename(generateCodename());
   }
 
@@ -175,6 +199,7 @@ export default function useCreateWishForm() {
     setItems([]);
     setSongState(null);
     setErrors({});
+    setSubmitError("");
     setCodename(generateCodename());
     window.requestAnimationFrame(() => {
       formRef.current
@@ -193,6 +218,7 @@ export default function useCreateWishForm() {
     song,
     themeKey,
     errors,
+    submitError,
     isSubmitting,
     submitted,
     draftRestored,
@@ -207,7 +233,7 @@ export default function useCreateWishForm() {
     handleItemsChange,
     regenerateCodename,
     handleSubmit,
-    handleCreateAnother,
+    handleSuccessDismiss,
     resetDraft,
   };
 }

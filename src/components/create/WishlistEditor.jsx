@@ -31,7 +31,7 @@ export default function WishlistEditor({ items, onChange, errors = {} }) {
     if (items.length >= WISH_LIMITS.items) return;
     onChange([
       ...items,
-      { id: createItemId(), name: "", link: "", price: "" },
+      { id: createItemId(), name: "", price: "" },
     ]);
   }
 

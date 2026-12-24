@@ -9,18 +9,95 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
-const navClass =
-  "text-sm font-semibold text-[#E9EBDB]/75 transition-colors hover:text-[#E9EBDB]";
+const desktopLinkClass =
+  "relative inline-flex items-center text-sm font-semibold transition-colors hover:text-white focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#1E2115] focus-visible:outline-none";
+
+const mobileLinkClass =
+  "flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none";
+
+function DesktopNavLink({ to, label, active, onClick, section = false }) {
+  return (
+    <Link
+      to={to}
+      onClick={onClick}
+      aria-current={active ? (section ? "location" : "page") : undefined}
+      className={`${desktopLinkClass} ${
+        active ? "text-white" : "text-[#E9EBDB]/75"
+      }`}
+    >
+      {label}
+    </Link>
+  );
+}
+
+function MobileNavLink({ to, label, icon: Icon, active, onClick }) {
+  return (
+    <Link
+      to={to}
+      onClick={onClick}
+      aria-current={
+        active ? (to.startsWith("/#") ? "location" : "page") : undefined
+      }
+      className={`${mobileLinkClass} ${
+        active
+          ? "bg-[#272B1C] text-white"
+          : "text-[#E9EBDB] hover:bg-[#272B1C]"
+      }`}
+    >
+      <span
+        className={`grid size-9 shrink-0 place-items-center rounded-full border ${
+          active
+            ? "border-[#E9EBDB]/30 bg-[#3A3F2C] text-white"
+            : "border-[#E9EBDB]/15 bg-[#272B1C] text-[#E9EBDB]"
+        }`}
+      >
+        <Icon className="size-4" aria-hidden="true" />
+      </span>
+      {label}
+      <ChevronRight
+        className={`ml-auto size-4 ${
+          active ? "text-white" : "text-[#A6AA94]"
+        }`}
+        aria-hidden="true"
+      />
+    </Link>
+  );
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const { pathname, hash } = useLocation();
+
+  const onHome = pathname === "/";
+  const homeActive = onHome && !hash;
+  const browseActive = pathname === "/wall";
+  const featuresActive = onHome && hash === "#features";
+  const howItWorksActive = onHome && hash === "#how-it-works";
+
+  function closeMenu() {
+    setOpen(false);
+  }
+
+  function handleSectionClick(event, sectionHash) {
+    closeMenu();
+    if (onHome && hash === sectionHash) {
+      event.preventDefault();
+      document
+        .getElementById(sectionHash.slice(1))
+        ?.scrollIntoView({ block: "start" });
+    }
+  }
 
   return (
-    <header className="border-b border-[#E9EBDB]/10 bg-[#1E2115] text-[#E9EBDB]">
+    <header className="sticky top-0 z-50 border-b border-[#E9EBDB]/10 bg-[#1E2115] text-[#E9EBDB]">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link to="/" className="flex items-center gap-2.5">
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className="flex items-center gap-2.5 focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#1E2115] focus-visible:outline-none"
+        >
           <span className="grid size-9 -rotate-3 place-items-center rounded-lg bg-[#272B1C] text-[#FFC300]">
             <Snowflake className="size-5" aria-hidden="true" />
           </span>
@@ -33,20 +110,35 @@ export default function Header() {
           className="hidden items-center gap-4 sm:gap-6 md:flex"
           aria-label="Primary"
         >
-          <Link to="/" className={navClass}>
-            Home
-          </Link>
-          <Link to="/wall" className={navClass}>
-            Browse
-          </Link>
-          <a href="#features" className={navClass}>
-            Features
-          </a>
-          <a href="#how-it-works" className={navClass}>
-            How It Works
-          </a>
+          <DesktopNavLink
+            to="/"
+            label="Home"
+            active={homeActive}
+            onClick={closeMenu}
+          />
+          <DesktopNavLink
+            to="/wall"
+            label="Browse"
+            active={browseActive}
+            onClick={closeMenu}
+          />
+          <DesktopNavLink
+            to="/#features"
+            label="Features"
+            active={featuresActive}
+            onClick={(event) => handleSectionClick(event, "#features")}
+            section
+          />
+          <DesktopNavLink
+            to="/#how-it-works"
+            label="How It Works"
+            active={howItWorksActive}
+            onClick={(event) => handleSectionClick(event, "#how-it-works")}
+            section
+          />
           <Link
             to="/create"
+            onClick={closeMenu}
             className="inline-flex h-9 items-center rounded-lg bg-[#E9EBDB] px-4 text-sm font-semibold text-[#1E2115] transition-colors hover:bg-[#D8DCC4] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none"
           >
             Wrap a wish
@@ -75,65 +167,37 @@ export default function Header() {
           aria-label="Mobile"
           className="border-t border-[#E9EBDB]/10 px-3 pt-2 pb-4 sm:px-4 md:hidden"
         >
-          <Link
+          <MobileNavLink
             to="/"
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-semibold text-[#E9EBDB] transition-colors hover:bg-[#272B1C] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none"
-          >
-            <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#E9EBDB]/15 bg-[#272B1C] text-[#E9EBDB]">
-              <HomeIcon className="size-4" aria-hidden="true" />
-            </span>
-            Home
-            <ChevronRight
-              className="ml-auto size-4 text-[#A6AA94]"
-              aria-hidden="true"
-            />
-          </Link>
-          <Link
+            label="Home"
+            icon={HomeIcon}
+            active={homeActive}
+            onClick={closeMenu}
+          />
+          <MobileNavLink
             to="/wall"
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-semibold text-[#E9EBDB] transition-colors hover:bg-[#272B1C] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none"
-          >
-            <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#E9EBDB]/15 bg-[#272B1C] text-[#E9EBDB]">
-              <Compass className="size-4" aria-hidden="true" />
-            </span>
-            Browse
-            <ChevronRight
-              className="ml-auto size-4 text-[#A6AA94]"
-              aria-hidden="true"
-            />
-          </Link>
-          <a
-            href="#features"
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-semibold text-[#E9EBDB] transition-colors hover:bg-[#272B1C] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none"
-          >
-            <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#E9EBDB]/15 bg-[#272B1C] text-[#E9EBDB]">
-              <Sparkles className="size-4" aria-hidden="true" />
-            </span>
-            Features
-            <ChevronRight
-              className="ml-auto size-4 text-[#A6AA94]"
-              aria-hidden="true"
-            />
-          </a>
-          <a
-            href="#how-it-works"
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-semibold text-[#E9EBDB] transition-colors hover:bg-[#272B1C] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none"
-          >
-            <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#E9EBDB]/15 bg-[#272B1C] text-[#E9EBDB]">
-              <ListOrdered className="size-4" aria-hidden="true" />
-            </span>
-            How It Works
-            <ChevronRight
-              className="ml-auto size-4 text-[#A6AA94]"
-              aria-hidden="true"
-            />
-          </a>
+            label="Browse"
+            icon={Compass}
+            active={browseActive}
+            onClick={closeMenu}
+          />
+          <MobileNavLink
+            to="/#features"
+            label="Features"
+            icon={Sparkles}
+            active={featuresActive}
+            onClick={(event) => handleSectionClick(event, "#features")}
+          />
+          <MobileNavLink
+            to="/#how-it-works"
+            label="How It Works"
+            icon={ListOrdered}
+            active={howItWorksActive}
+            onClick={(event) => handleSectionClick(event, "#how-it-works")}
+          />
           <Link
             to="/create"
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
             className="mt-3 flex h-11 items-center justify-center rounded-lg bg-[#E9EBDB] px-4 text-[15px] font-semibold text-[#1E2115] transition-colors hover:bg-[#D8DCC4] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none"
           >
             Wrap a wish

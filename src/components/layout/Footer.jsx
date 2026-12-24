@@ -47,24 +47,24 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#features" className={linkClass}>
+                <Link to="/#features" className={linkClass}>
                   Features
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#how-it-works" className={linkClass}>
+                <Link to="/#how-it-works" className={linkClass}>
                   How It Works
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#audience" className={linkClass}>
+                <Link to="/#audience" className={linkClass}>
                   Who It&apos;s For
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#faq" className={linkClass}>
+                <Link to="/#faq" className={linkClass}>
                   FAQ
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>

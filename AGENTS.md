@@ -9,7 +9,7 @@ This file (`AGENTS.md`) is the rulebook; the other three are the sources of trut
 
 - Folder: `paskowish` inside the user's `React Projects` folder.
 - Product: anonymous Christmas message/wishlist sharing with a public wall. Two modes only: Secret and Open.
-- Git and Supabase setup are deferred until the build phase — do not assume credentials exist.
+- Supabase credentials live only in `.env.local` (git-ignored); never assume they exist in the repo.
 
 ## Locked stack decisions
 
@@ -31,7 +31,7 @@ npm run lint     # oxlint src
 ## Code conventions
 
 - Pages in `src/pages/`, shared components in `src/components/`, shadcn components in `src/components/ui/`.
-- Single Supabase client in `src/lib/supabaseClient.js`, initialized from `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+- Supabase access is layered: single client in `src/lib/supabase/client.js` (from `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`); components and hooks import `@/lib/wishes` only (repository raw queries, service validation/slug retries/nested insert, mapper row/card shape); schema lives in `supabase/migrations/`.
 - All song access goes through `src/lib/songs/` (import from `@/lib/songs`); providers live in `src/lib/youtube/`, `src/lib/spotify/`, and `src/lib/itunes/` (YouTube search, keyless iTunes Search API, keyless oEmbed/lookup link paste; no Spotify search or login). Components never fetch music APIs directly. The YouTube key is public in the bundle, so restrict it by referrer. iTunes metadata calls use the same-origin `/api/itunes` proxy (Vite dev/preview proxy + `api/itunes/search.js` and `api/itunes/lookup.js` on Vercel); preview audio streams directly from Apple's CDN.
 - Import alias `@` → `src/` (Vite alias + `jsconfig.json` paths, no `baseUrl`).
 - Store theme keys (`classic`, `candy`, `pine`, `gold`, `frost`, `slate`, `ube`, `cocoa`, `parol`, `cranberry`, `blue`, `cornflower`), never raw user-supplied colors.
@@ -49,7 +49,7 @@ npm run lint     # oxlint src
 
 - `npm run lint` passes with no OxLint errors.
 - `npm run build` succeeds.
-- Manual check: create Secret wish (codename only, no real name anywhere), create Open wish (name + share buttons), open `/w/:slug`, reveal sealed gift, search wall by recipient, Surprise Me works.
+- Manual check: create Secret wish (codename only, no real name anywhere), create Open wish (name + share buttons), search wall by recipient, fixed-height wall card opens the floating modal and autoplays its song (iTunes/YouTube; Spotify display-only), audio stops on close, and the small share icon copies/shares a `/w/:slug` link that opens the wall with that wish modal already open.
 - `.env.local` is not committed; no secrets in code or docs.
 
 ## Documentation rules

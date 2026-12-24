@@ -26,8 +26,8 @@ Christmas season in the Philippines and among overseas Filipinos. Shared mostly 
 
 - v1 only: no accounts, editing, deleting, image uploads, comments, likes, payments, or private link-only wishes.
 - Every wish appears on the public wall. Secret mode hides the sender name in the database, not just in the UI; copy never promises total untraceability.
-- Optional song picker on create: one song per wish, YouTube or Apple Music (iTunes) by search or link paste, Spotify by pasting a track link.
-- Stack is locked: Vite, React JSX (no TypeScript), React Router, Tailwind CSS v4, Base UI shadcn, Supabase Postgres (deferred), OxLint, Vercel.
+- Optional song picker on create: one song per wish, YouTube or Apple Music (iTunes) by search or link paste, Spotify by pasting a track link; the saved song snapshot (thumbnail, title, artist) appears on compact wall cards and plays when the card opens in the floating expanded view, through the song layer.
+- Stack is locked: Vite, React JSX (no TypeScript), React Router, Tailwind CSS v4, Base UI shadcn, Supabase Postgres, OxLint, Vercel.
 - No new dependencies without need. Docs stay short, one fact per file.
 - Open decisions: final codename word lists, what the countdown shows after Dec 25.
 
@@ -41,7 +41,7 @@ Christmas season in the Philippines and among overseas Filipinos. Shared mostly 
 - `SPEC.md`: flows, homepage sections, MVP features, acceptance criteria.
 - `ARCHITECTURE.md`: routes, data model, security rules.
 - `DESIGN.md`: colors, type, shape, component rules.
-- Live routes: `/` home, `/create` form, `/wall` placeholder. `/w/:slug` not built yet. No fake testimonials or stats are used anywhere; keep it that way.
+- Live routes: `/` home, `/create` form, `/wall` public wall with Supabase data, `/w/:slug` shared link that opens the wall with that wish modal already open. No fake testimonials or stats are used anywhere; keep it that way.
 
 ## Product Principles
 

@@ -15,9 +15,10 @@ export default function App() {
       <Routes>
         <Route element={<HomeLayout />}>
           <Route index element={<Home />} />
+          <Route path="wall" element={<Wall />} />
+          <Route path="w/:slug" element={<Wall />} />
         </Route>
         <Route path="create" element={<CreateWish />} />
-        <Route path="wall" element={<Wall />} />
         <Route path="privacy" element={<PrivacyPolicy />} />
         <Route path="terms" element={<TermsOfService />} />
         <Route path="*" element={<Navigate to="/" replace />} />

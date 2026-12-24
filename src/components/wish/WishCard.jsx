@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Gift, Link2, Share2 } from "lucide-react";
+import { Gift, Share2 } from "lucide-react";
 import SongRow from "@/components/song/SongRow";
 import { getTheme } from "@/lib/themes";
 import { formatPeso } from "@/lib/format";
@@ -7,11 +7,21 @@ import { formatPeso } from "@/lib/format";
 function formatCardDate(value) {
   const date = value ? new Date(value) : new Date();
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", {
+
+  const day = date.toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
   });
+
+  if (!value) return day;
+
+  const time = date.toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+
+  return `${day} · ${time}`;
 }
 
 const actionClass =
@@ -30,6 +40,7 @@ export default function WishCard({
   className = "",
   messageScrollable = false,
   showShare = true,
+  renderSong,
 }) {
   const theme = getTheme(wish.themeKey);
   const recipient = wish.recipient?.trim() ?? "";
@@ -41,7 +52,7 @@ export default function WishCard({
   const from = isSecret
     ? (wish.codename?.trim() ?? "")
     : (wish.sender?.trim() ?? "");
-  const date = formatCardDate(wish.date);
+  const date = formatCardDate(wish.createdAt);
 
   const messageRef = useRef(null);
 
@@ -120,12 +131,6 @@ export default function WishCard({
                 <span className="min-w-0 truncate text-[13px] leading-snug">
                   {item.name}
                 </span>
-                {item.link && (
-                  <Link2
-                    className="size-3.5 shrink-0 text-[#141414]/70"
-                    aria-hidden="true"
-                  />
-                )}
               </p>
               {price && (
                 <span className="shrink-0 text-[12px] leading-snug font-medium tabular-nums">
@@ -135,15 +140,18 @@ export default function WishCard({
             </div>
           )}
 
-          {song && <SongRow song={song} />}
+          {song && (renderSong ? renderSong(song) : <SongRow song={song} />)}
         </div>
       )}
 
       {showShare ? (
         <div className="relative mt-auto flex shrink-0 items-center justify-end pt-3">
-          <span className="absolute left-1/2 -translate-x-1/2 text-center text-[10px] leading-snug text-[#141414]/90 tabular-nums">
+          <time
+            dateTime={wish.createdAt || undefined}
+            className="absolute left-1/2 -translate-x-1/2 text-center text-[10px] leading-snug text-[#141414]/90 tabular-nums"
+          >
             {date}
-          </span>
+          </time>
           <div className="flex shrink-0" aria-hidden="true">
             <span className={actionClass}>
               <Share2 className="size-4" />
@@ -151,9 +159,12 @@ export default function WishCard({
           </div>
         </div>
       ) : (
-        <p className="mt-auto shrink-0 pt-3 text-center text-[10px] leading-snug text-[#141414]/90 tabular-nums">
+        <time
+          dateTime={wish.createdAt || undefined}
+          className="mt-auto block shrink-0 pt-3 text-center text-[10px] leading-snug text-[#141414]/90 tabular-nums"
+        >
           {date}
-        </p>
+        </time>
       )}
     </article>
   );
