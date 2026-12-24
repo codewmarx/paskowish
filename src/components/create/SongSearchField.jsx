@@ -14,6 +14,8 @@ export default function SongSearchField({
   listboxId,
   optionId,
   onSelectSong,
+  onQueryChange,
+  onClear,
 }) {
   const hasQuery = search.query.length > 0;
 
@@ -42,7 +44,7 @@ export default function SongSearchField({
           enterKeyHint="search"
           maxLength={SONG_LIMITS.maxQueryLength}
           value={search.query}
-          onChange={search.handleQueryChange}
+          onChange={onQueryChange}
           onKeyDown={(event) =>
             nav.handleKeyDown(event, search.results.length, () => {
               if (search.activeSong) onSelectSong(search.activeSong);
@@ -64,7 +66,7 @@ export default function SongSearchField({
             type="button"
             aria-label="Clear search"
             onClick={() => {
-              search.clearQuery();
+              onClear();
               inputRef.current?.focus();
             }}
             className="absolute top-1/2 right-1.5 grid size-8 -translate-y-1/2 place-items-center rounded-full text-[#A6AA94] transition-colors hover:bg-white/10 hover:text-[#E9EBDB] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none"

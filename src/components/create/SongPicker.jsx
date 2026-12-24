@@ -19,7 +19,9 @@ import {
   dialogCloseClass,
   rowButtonClass,
 } from "@/components/create/formStyles";
+import useKeyboardViewport from "@/hooks/useKeyboardViewport";
 import useListboxNavigation from "@/hooks/useListboxNavigation";
+import usePopularArtists from "@/hooks/usePopularArtists";
 import useSongSearch from "@/hooks/useSongSearch";
 import { SONG_PROVIDERS, getSongDisplay, getSongKey } from "@/lib/songs";
 
@@ -30,7 +32,9 @@ export default function SongPicker({ value, onChange }) {
   const listboxId = useId();
   const selectedSong = value ? getSongDisplay(value) : null;
 
+  const keyboardViewport = useKeyboardViewport(open);
   const nav = useListboxNavigation();
+  const popular = usePopularArtists();
   const search = useSongSearch({
     activeIndex: nav.activeIndex,
     setActiveIndex: nav.setActiveIndex,
@@ -46,7 +50,23 @@ export default function SongPicker({ value, onChange }) {
     if (nextOpen) {
       search.reset();
       setPendingSong(null);
+      popular.refresh();
     } else search.invalidate();
+  }
+
+  function handleQueryChange(event) {
+    search.handleQueryChange(event);
+    if (!event.target.value.trim() && search.query) popular.refresh();
+  }
+
+  function handleClearSearch() {
+    search.clearQuery();
+    popular.refresh();
+  }
+
+  function handleArtistSelect(name) {
+    search.searchArtist(name);
+    searchRef.current?.focus();
   }
 
   // Row clicks and Enter only preview; Done attaches the pending song.
@@ -112,7 +132,19 @@ export default function SongPicker({ value, onChange }) {
 
           <DialogPortal>
             <DialogBackdrop />
-            <DialogPopup initialFocus={searchRef} className="max-w-lg overflow-hidden p-0 sm:max-w-[30rem]">
+            <DialogPopup
+              initialFocus={searchRef}
+              className="max-w-lg overflow-hidden p-0 sm:max-w-[30rem]"
+              style={
+                keyboardViewport
+                  ? {
+                      top: keyboardViewport.top,
+                      maxHeight: keyboardViewport.maxHeight,
+                      overflowY: "auto",
+                    }
+                  : undefined
+              }
+            >
               <div className="border-b border-[#E9EBDB]/10 transition-colors">
                 <div className="flex items-center justify-between pt-3.5 pr-2 pl-4">
                   <DialogTitle className="text-[14px] leading-[1.1] font-semibold tracking-[-0.01em] text-[#E9EBDB]">
@@ -133,6 +165,8 @@ export default function SongPicker({ value, onChange }) {
                     listboxId={listboxId}
                     optionId={optionId}
                     onSelectSong={handleEnterActive}
+                    onQueryChange={handleQueryChange}
+                    onClear={handleClearSearch}
                   />
                 </div>
               </div>
@@ -143,8 +177,10 @@ export default function SongPicker({ value, onChange }) {
                 nav={nav}
                 value={value}
                 pendingSong={pendingSong}
+                artists={popular.artists}
                 optionId={optionId}
                 onPendingChange={setPendingSong}
+                onSelectArtist={handleArtistSelect}
               />
 
               {search.status === "results" && (

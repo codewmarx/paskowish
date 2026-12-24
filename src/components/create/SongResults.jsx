@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import PopularArtists from "@/components/create/PopularArtists";
 import SongOption from "@/components/create/SongOption";
 import SongPreviewPanel from "@/components/create/SongPreviewPanel";
 import {
@@ -17,8 +18,10 @@ export default function SongResults({
   nav,
   value,
   pendingSong,
+  artists,
   optionId,
   onPendingChange,
+  onSelectArtist,
 }) {
   const listRef = useRef(null);
   const previewRequestRef = useRef(0);
@@ -120,8 +123,8 @@ export default function SongResults({
       <div
         ref={listRef}
         id={listboxId}
-        role="listbox"
-        aria-label="Songs"
+        role={search.status === "idle" ? undefined : "listbox"}
+        aria-label={search.status === "idle" ? undefined : "Songs"}
         className={
           search.status === "idle"
             ? "p-1.5"
@@ -129,11 +132,16 @@ export default function SongResults({
         }
       >
         {search.status === "idle" && (
-          <p className={messageClass}>
-            {search.isLink
-              ? "Press Enter to use this link."
-              : "Type a song title or artist, then press Enter to search."}
-          </p>
+          <>
+            <p className={messageClass}>
+              {search.isLink
+                ? "Press Enter to use this link."
+                : "Type a song title or artist, then press Enter to search."}
+            </p>
+            {!search.query && artists.length > 0 && (
+              <PopularArtists artists={artists} onSelect={onSelectArtist} />
+            )}
+          </>
         )}
 
         {search.status === "loading" && (
