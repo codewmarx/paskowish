@@ -74,6 +74,7 @@ export default function WishExpandedCard({
   const origin =
     typeof window !== "undefined" ? window.location.origin : "";
   const shareUrl = wish.slug && origin ? `${origin}/w/${wish.slug}` : "";
+  const hasExtra = Boolean(item || song);
 
   const [shareState, setShareState] = useState("idle");
   const timerRef = useRef(null);
@@ -158,8 +159,8 @@ export default function WishExpandedCard({
           {message}
         </p>
 
-        {(item || song) && (
-          <div className="mt-4 flex min-w-0 flex-col gap-3">
+        {hasExtra && (
+          <div className="mt-6 flex min-w-0 flex-col gap-3">
             {item && (
               <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[#141414]/20 bg-[#FFFBF0]/40 px-3 py-2">
                 <p className="flex min-w-0 items-center gap-1.5">
@@ -180,7 +181,7 @@ export default function WishExpandedCard({
           </div>
         )}
 
-        <div className="mt-5 flex items-center gap-3">
+        <div className={`${hasExtra ? "mt-3" : "mt-5"} flex items-center gap-3`}>
           <span className="size-8 shrink-0" aria-hidden="true" />
 
           <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5 text-[11px] leading-snug text-[#141414]/70 tabular-nums">
