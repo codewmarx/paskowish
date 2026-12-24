@@ -150,20 +150,6 @@ export default function Wall() {
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed font-medium text-balance text-[#A6AA94] sm:mt-5 sm:text-[15px]">
           Browse every wish by searching for a recipient name.
         </p>
-        <div className="mt-5 flex justify-center sm:mt-6">
-          <Link
-            to="/create"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border-2 border-[#141414] bg-[#E9EBDB] px-4 text-sm font-semibold text-[#1E2115] shadow-[3px_3px_0_#6B7452] transition-transform hover:-translate-y-0.5 hover:bg-[#D8DCC4] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1E2115] focus-visible:outline-none active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            <span
-              className="grid size-5 place-items-center rounded-full bg-[#1E2115] text-[#FFC300]"
-              aria-hidden="true"
-            >
-              <Plus className="size-3.5" strokeWidth={3} />
-            </span>
-            Create a wish
-          </Link>
-        </div>
       </section>
 
       <div className="mx-auto mt-6 max-w-xl sm:mt-7">
@@ -197,8 +183,17 @@ export default function Wall() {
         </div>
       </div>
 
-      <div className="mt-10 sm:mt-12">
-        <p className="text-sm font-medium text-[#A6AA94]">Recent wishes</p>
+      <div className="mt-10 flex items-center justify-between gap-3 sm:mt-12">
+        <p className="text-sm font-medium whitespace-nowrap text-[#A6AA94]">
+          Recent wishes
+        </p>
+        <Link
+          to="/create"
+          className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-[10px] border-2 border-[#141414] bg-[#E9EBDB] px-3 text-[13px] font-semibold whitespace-nowrap text-[#1E2115] shadow-[3px_3px_0_#6B7452] transition-transform hover:-translate-y-0.5 hover:bg-[#D8DCC4] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1E2115] focus-visible:outline-none active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:h-10 sm:px-4"
+        >
+          <Plus className="size-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+          New wish
+        </Link>
       </div>
 
       {sharedSlug && sharedStatus === "error" && (
