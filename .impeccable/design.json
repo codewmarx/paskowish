@@ -135,7 +135,7 @@
       { "name": "ease-out-150", "value": "150ms cubic-bezier(0, 0, 0.2, 1)", "purpose": "Dialog and backdrop enter and exit, scale from 0.98 with opacity." },
       { "name": "transition-colors", "value": "150ms ease", "purpose": "Hover and active color changes on buttons, rows, and inputs." },
       { "name": "press-shift", "value": "translateY(1px)", "purpose": "Buttons without a popup shift down 1px on active." },
-      { "name": "reveal-spring", "value": "scale and rotate, short", "purpose": "Sealed gift reveal on cards and wish pages; disabled under prefers-reduced-motion." }
+      { "name": "reveal-spring", "value": "scale and rotate, short", "purpose": "Wall modal opening pop and settle; disabled under prefers-reduced-motion." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -202,7 +202,7 @@
     {
       "name": "Wish Card Classic",
       "kind": "card",
-      "description": "Public wish card on the wall and wish page. Theme changes colors only.",
+      "description": "Public wish card on the wall and in the shared wish modal. Theme changes colors only.",
       "html": "<article class=\"ds-card\"><span class=\"ds-card-kicker\">Open Wish</span><h3 class=\"ds-card-title\">For Lola</h3><p class=\"ds-card-body\">Maligayang Pasko, Lola. Miss na miss kita.</p><button class=\"ds-card-cta\">Open gift</button></article>",
       "css": ".ds-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 2px solid #141414; border-radius: 8px; background: #FFF6E5; color: #141414; box-shadow: 4px 4px 0 #141414; font-family: Inter, sans-serif; } .ds-card-kicker { font-size: 11px; font-weight: 600; color: #E63946; text-transform: uppercase; letter-spacing: 0.04em; } .ds-card-title { margin: 0; font: 700 24px/1.15 Sora, sans-serif; letter-spacing: -0.025em; } .ds-card-body { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(20, 20, 20, 0.8); } .ds-card-cta { align-self: flex-start; height: 40px; padding: 0 16px; border: 2px solid #141414; border-radius: 999px; background: #E63946; color: #FFFFFF; font: 600 13px/1 Inter, sans-serif; cursor: pointer; box-shadow: 2px 2px 0 #141414; } .ds-card-cta:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }"
     }

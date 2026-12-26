@@ -16,7 +16,7 @@ const faqs = [
     value: "secret-open",
     question: "Difference between Secret and Open wishes?",
     answer:
-      "Secret hides your real name behind a codename. Your name is never asked for or stored. Open signs your name and always shows share buttons. One caution: don't put your real name inside the message if you want to stay secret.",
+      "Secret hides your real name behind a codename. Your name is never asked for or stored. Open puts your name on the wish. Either way it goes on the public wall, and the expanded wish card has a copy-link share icon. One caution: don't put your real name inside the message if you want to stay secret.",
   },
   {
     value: "visibility",
@@ -28,7 +28,7 @@ const faqs = [
     value: "wishlist",
     question: "Can I add a wishlist to my wish?",
     answer:
-      'Yes, you can add one item with an optional link and price note (e.g. "around \u20B1500").',
+      'Yes, you can add one gift idea with an optional price in pesos (digits only, e.g. "500").',
   },
   {
     value: "edit-delete",
@@ -40,7 +40,7 @@ const faqs = [
     value: "opening",
     question: "How does my recipient open my wish?",
     answer:
-      "Send them the wish link, or they can find it on the wall by searching their name. The card starts sealed. One tap reveals the message and wishlist.",
+      "Send them the wish link, or they can find it on the wall by searching their name. The wall card shows a short preview; click or tap it to open the full message, wishlist, and song.",
   },
 ];
 

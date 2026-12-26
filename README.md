@@ -2,12 +2,12 @@
 
 Create and share a Christmas message and optional wishlist by link, and browse all wishes on a public wall. No login needed.
 
-**Status:** MVP flows are built: homepage, create form with live preview and song picker, public wall with recipient search and expanded-card modal, `/w/:slug` shared links, and Supabase-backed storage. Ready to deploy on Vercel.
+**Status:** MVP flows are built and deployed on Vercel: homepage, create form with live preview and song picker, public wall with recipient search and expanded-card modal, `/w/:slug` shared links, and Supabase-backed storage.
 
 ## How it works
 
 - **Secret Wish** — your real name is never asked for or stored; your wish appears on the wall under a random codename.
-- **Open Wish** — your name appears with your wish, and share/copy-link buttons are always shown.
+- **Open Wish** — your name appears with your wish, and the copy-link share icon is always shown on the wish's wall modal.
 - **Wall** — every wish is public; compact fixed-height cards open a floating modal with the full message, wishlist item, song playback, date/time, and a share-link icon for `/w/:slug`.
 - An optional wishlist item and optional song can be attached; songs come from YouTube or Apple Music search or pasted YouTube/Spotify/Apple Music track links.
 
@@ -58,8 +58,8 @@ If you are using a fresh Supabase project, run `supabase/migrations/202612241200
 ## Project structure
 
 ```text
-src/pages/       Route pages (Home, CreateWish, Wall)
-src/components/  home/ sections, layout/ chrome, create/ form, song/ card rows, ui/ shadcn
+src/pages/       Route pages (Home, CreateWish, Wall, PrivacyPolicy, TermsOfService)
+src/components/  home/ sections, layout/ chrome, create/ form, wish/ cards and modal, song/ card rows, ui/ shadcn
 src/hooks/       Form state, wall/shared-wish loading, draft notice
 src/lib/         Supabase client, wishes/, songs/, themes, validation, helpers
 api/itunes/      Vercel functions proxying Apple's metadata endpoints same-origin

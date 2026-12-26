@@ -53,7 +53,7 @@ async function copyText(text) {
   return copyWithSelection(text);
 }
 
-// Full wish card shown in the wall modal and on the shared wish page.
+// Full wish card shown in the wall modal, including shared /w/:slug links.
 export default function WishExpandedCard({
   wish,
   autoPlaySong = true,

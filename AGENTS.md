@@ -49,7 +49,7 @@ npm run lint     # oxlint src
 
 - `npm run lint` passes with no OxLint errors.
 - `npm run build` succeeds.
-- Manual check: create Secret wish (codename only, no real name anywhere), create Open wish (name + share buttons), search wall by recipient, fixed-height wall card opens the floating modal and autoplays its song (iTunes/YouTube; Spotify display-only), audio stops on close, and the small share icon copies/shares a `/w/:slug` link that opens the wall with that wish modal already open.
+- Manual check: create Secret wish (codename only, no real name anywhere), create Open wish (name + copy-link share icon on the wall modal), search wall by recipient, fixed-height wall card opens the floating modal and autoplays its song (iTunes/YouTube; Spotify display-only), audio stops on close, and the small share icon copies a `/w/:slug` link that opens the wall with that wish modal already open.
 - `.env.local` is not committed; no secrets in code or docs.
 
 ## Documentation rules
@@ -57,4 +57,4 @@ npm run lint     # oxlint src
 - Update a `.md` file only when a product, architecture, or design decision actually changes.
 - Keep each doc brief — target under 100 lines. Cut detail instead of adding sections.
 - Each fact lives in exactly one doc; link to it instead of repeating it.
-- `README.md` has an interim version (pitch, setup, status); expand it after the app builds and deploys so setup steps stay accurate.
+- Keep `README.md` current with setup, environment variables, and deployment steps.

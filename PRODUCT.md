@@ -16,7 +16,7 @@ PaskoWish lets anyone create a Christmas message with an optional one-item wishl
 
 ## Positioning
 
-Secret or Open, always on a public wall. In Secret mode the sender's real name is never asked for or stored, only an auto-generated codename. In Open mode the sender's name shows with the wish. Either way the wish lands on a searchable public wall and can be shared as a sealed gift link. Generic e-cards have neither mode choice nor a public wall.
+Secret or Open, always on a public wall. In Secret mode the sender's real name is never asked for or stored, only an auto-generated codename. In Open mode the sender's name shows with the wish. Either way the wish lands on a searchable public wall and can be shared by link. Generic e-cards have neither mode choice nor a public wall.
 
 ## Operating Context
 
