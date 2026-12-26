@@ -308,7 +308,7 @@ export default function WallWishModal({ wish, onOpenChange }) {
     <Dialog open onOpenChange={onOpenChange}>
       <DialogPortal>
         <DialogBackdrop className="bg-black/55" />
-        <DialogPopup className="w-[calc(100%-1.5rem)] max-w-[34rem] rounded-none border-0 bg-transparent p-0 text-[#141414] shadow-none">
+        <DialogPopup className="inset-0 m-auto h-fit w-[calc(100%-1.5rem)] max-w-[34rem] translate-none rounded-none border-0 bg-transparent p-0 text-[#141414] shadow-none lg:max-w-[48rem]">
           <DialogTitle className="sr-only">Wish for {recipient}</DialogTitle>
           <DialogDescription className="sr-only">
             From {from}. Press Escape or click outside to close.

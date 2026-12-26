@@ -1,10 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import CardPreview from "@/components/create/CardPreview";
 import CreateNoticeDialog from "@/components/create/CreateNoticeDialog";
 import ModeSegmented from "@/components/create/ModeSegmented";
+import ResetConfirmDialog from "@/components/create/ResetConfirmDialog";
 import SendIcon from "@/components/icons/SendIcon";
 import WishFields from "@/components/create/WishFields";
 import WishSuccess from "@/components/create/WishSuccess";
@@ -18,6 +19,7 @@ export default function CreateWish() {
   const form = useCreateWishForm();
   const notice = useCreateNotice();
   const navigate = useNavigate();
+  const [resetOpen, setResetOpen] = useState(false);
   useDraftRestoredToast(form.draftRestored, { enabled: !notice.open });
 
   useEffect(() => {
@@ -78,7 +80,10 @@ export default function CreateWish() {
                 onChange={form.handleModeChange}
               />
 
-              <WishFields form={form} />
+              <WishFields
+                form={form}
+                onResetRequest={() => setResetOpen(true)}
+              />
 
               {form.submitError && (
                 <p
@@ -118,6 +123,11 @@ export default function CreateWish() {
         wish={submitted}
         onCancel={handleSuccessDismiss}
         onGoToWall={() => navigate("/wall")}
+      />
+      <ResetConfirmDialog
+        open={resetOpen}
+        onOpenChange={setResetOpen}
+        onConfirm={form.resetDraft}
       />
     </>
   );

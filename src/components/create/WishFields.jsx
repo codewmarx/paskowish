@@ -13,7 +13,7 @@ import {
 } from "@/components/create/formStyles";
 import { WISH_LIMITS as MAX } from "@/lib/wishValidation";
 
-export default function WishFields({ form }) {
+export default function WishFields({ form, onResetRequest }) {
   const {
     mode,
     recipient,
@@ -30,7 +30,6 @@ export default function WishFields({ form }) {
     clearError,
     handleItemsChange,
     regenerateCodename,
-    resetDraft,
   } = form;
 
   const hasDraft =
@@ -141,8 +140,9 @@ export default function WishFields({ form }) {
           <div className="flex justify-end">
             <button
               type="button"
-              onClick={resetDraft}
+              onClick={onResetRequest}
               aria-label="Reset all fields, wishlist, and song"
+              aria-haspopup="dialog"
               title="Reset all fields, wishlist, and song"
               className="relative inline-flex items-center gap-1 rounded text-[11px] leading-none font-medium text-[#A6AA94] transition-colors after:absolute after:-inset-x-2 after:-inset-y-4 after:content-[''] hover:text-[#E9EBDB] focus-visible:ring-2 focus-visible:ring-[#E9EBDB]/60 focus-visible:outline-none"
             >
