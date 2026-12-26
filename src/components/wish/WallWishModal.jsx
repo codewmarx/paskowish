@@ -295,9 +295,23 @@ function ModalBurst() {
   );
 }
 
+const NARROW_CHARS_PER_LINE = 50;
+const WIDE_MESSAGE_LINES = 4;
+
+function isLongMessage(message) {
+  const text = message?.trim() ?? "";
+  if (!text) return false;
+  const lines = text.split(/\r?\n/).reduce((total, line) => {
+    const length = line.trim().length;
+    return total + Math.max(1, Math.ceil(length / NARROW_CHARS_PER_LINE));
+  }, 0);
+  return lines > WIDE_MESSAGE_LINES;
+}
+
 export default function WallWishModal({ wish, onOpenChange }) {
   if (!wish) return null;
 
+  const wide = isLongMessage(wish.message);
   const recipient = wish.recipient?.trim() || "Someone special";
   const isSecret = wish.mode === "secret";
   const from = isSecret
@@ -308,7 +322,11 @@ export default function WallWishModal({ wish, onOpenChange }) {
     <Dialog open onOpenChange={onOpenChange}>
       <DialogPortal>
         <DialogBackdrop className="bg-black/55" />
-        <DialogPopup className="inset-0 m-auto h-fit w-[calc(100%-1.5rem)] max-w-[34rem] translate-none rounded-none border-0 bg-transparent p-0 text-[#141414] shadow-none lg:max-w-[48rem]">
+        <DialogPopup
+          className={`inset-0 m-auto h-fit w-[calc(100%-1.5rem)] max-w-[34rem] translate-none rounded-none border-0 bg-transparent p-0 text-[#141414] shadow-none ${
+            wide ? "lg:max-w-[48rem]" : ""
+          }`}
+        >
           <DialogTitle className="sr-only">Wish for {recipient}</DialogTitle>
           <DialogDescription className="sr-only">
             From {from}. Press Escape or click outside to close.
